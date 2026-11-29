@@ -156,7 +156,7 @@
 
   var languageSwitches = Array.from(document.querySelectorAll('.language-switch'));
   var locationMap = document.querySelector('.locations__map img');
-  copyBindings.push(function () { locationMap.src = 'assets/img/location-map-aligned-roads-' + language + '.webp'; });
+  copyBindings.push(function () { locationMap.src = 'assets/img/location-map-centred-labels-' + language + '.webp'; });
   function setDropdown(control, open) {
     control.querySelector('.language-switch__toggle').setAttribute('aria-expanded', String(open));
     control.querySelector('.language-switch__options').inert = !open;
