@@ -55,7 +55,7 @@
     ["Terrace Suite (in addition to the above)",["露台套房另備","露台套房另配"]],
     ["Outdoor dining table and sunbed",["戶外餐桌及躺椅","户外餐桌和躺椅"]],
     ["Enjoy effortless living with regular housekeeping, fresh linen changes, and attentive residential care.",["我們會定期打掃套房，換上潔淨的床單和毛巾。各類套房的清潔安排如下。","我们会定期打扫房间，更换干净的床单和毛巾。不同房型的清洁安排如下。"]],
-    ["CCTV surveillance",["閉路電視保安系統","视频安防系统"]],
+    ["Electronic door lock",["電子鎖","电子锁"]],
     ["Daily",["每日","每日"]],
     ["Daily housekeeping service",["每日打掃","每日清洁"]],
     ["for Standard Suites and Terrace Suites",["標準套房及露台套房","标准套房和露台套房"]],
