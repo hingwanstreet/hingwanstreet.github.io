@@ -73,8 +73,8 @@
     ["Email",["電郵","电子邮箱"]],
     ["Message",["留言","留言"]],
     ["Send",["送出","发送"]],
-    ["©2025 7 Hing Wan Street. All Rights Reserved.",["©2025 慶雲街7號。版權所有。","©2025 庆云街7号。版权所有。"]],
-    ["by",["由","由"]],
+    ["7 Hing Wan Street. All Rights Reserved.",["慶雲街7號。版權所有。","庆云街7号。版权所有。"]],
+    ["by Vervain Properties",["豐資源發展項目","丰资源发展项目"]],
     ["Please complete all fields with a valid email.",["請填寫所有欄位並輸入有效的電郵地址。","请填写所有字段并输入有效的电子邮箱地址。"]],
     ["Thank you – your email app should now open to send the enquiry.",["謝謝。請在開啟的電郵程式中送出查詢。","谢谢。请在打开的电子邮件应用中发送咨询。"]],
     ["Leasing enquiry",["租務查詢","租赁咨询"]],
@@ -115,6 +115,7 @@
   translations.set('Photo viewer', ['相片檢視器', '照片查看器']);
   translations.set('Close photo viewer', ['關閉相片檢視器', '关闭照片查看器']);
   translations.set('Enlarge photo', ['放大相片', '放大照片']);
+  document.querySelector('[data-year]').textContent = new Date().getFullYear();
   var language = 'en';
   var languageCodes = { en: 'EN', 'zh-Hant': '繁', 'zh-Hans': '简' };
   function translate(english) {
