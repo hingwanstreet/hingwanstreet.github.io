@@ -1164,3 +1164,18 @@ html[lang^="zh"] .gate__form :is(input, button), html[lang^="zh"] .gate__soon { 
   height: auto;
   margin: 0 auto clamp(20px, 1.65vw, 34px);
 }
+
+/* Neighbourhood */
+#neighbourhood { background: #f6f4ef; padding: clamp(56px, 6vw, 110px) 6vw; }
+#neighbourhood .label { text-align: center; margin-bottom: clamp(36px, 4vw, 72px); }
+.neighbourhood__grid { max-width: 1500px; margin: auto; columns: 3; column-gap: clamp(32px, 4.6vw, 88px); }
+.neighbourhood__grid article { display: inline-block; vertical-align: top; width: 100%; break-inside: avoid; margin-bottom: clamp(36px, 4vw, 70px); }
+.neighbourhood__grid img { width: 100%; aspect-ratio: var(--aspect); object-fit: cover; object-position: var(--focus); }
+.neighbourhood__category { margin: 1.25rem 0 .4rem; font-size: .76em; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; }
+.neighbourhood__grid h3 { font-size: clamp(19px, 1.55vw, 28px); line-height: 1.3; margin-bottom: .6rem; }
+:lang(en) .neighbourhood__grid h3 { font-family: var(--f-display); }
+.neighbourhood__grid a { text-decoration: none; }
+.neighbourhood__grid a:hover { text-decoration: underline; text-underline-offset: .2em; }
+.neighbourhood__grid p:last-child { line-height: 1.75; max-width: 43ch; }
+@media (max-width: 900px) { .neighbourhood__grid { columns: 2; } }
+@media (max-width: 560px) { .neighbourhood__grid { columns: 1; } #neighbourhood { padding-inline: var(--gutter); } }
