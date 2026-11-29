@@ -895,7 +895,7 @@
       if (hero) {
         var h = hero.offsetHeight || 1;
         var progress = Math.max(0, Math.min(window.scrollY / h, 1));
-        hero.style.setProperty('--hero-shift', (progress * Math.min(h * .15, 110)) + 'px');
+        hero.style.setProperty('--hero-shift', (progress * Math.min(h * .23, 165)) + 'px');
         hero.style.setProperty('--hero-dim', progress * .35);
       }
     }
