@@ -232,6 +232,17 @@ h1, h2, h3 { margin: 0; font-weight: 400; }
   top: calc(100% - var(--photo-height) * .92);
   object-position: 50% 50%;
 }
+.hero__title {
+  position: absolute;
+  z-index: 1;
+  inset: 81% 0 auto;
+  transform: translateY(-50%);
+  text-align: center;
+  color: var(--white);
+  font: 400 clamp(26px, 4vw, 76px)/1.1 "Aboreto", "Cinzel", serif;
+  letter-spacing: .06em;
+  text-shadow: 0 1px 5px rgb(0 0 0 / .55);
+}
 
 /* ---------- Intro ---------- */
 .intro {
@@ -665,6 +676,7 @@ h1, h2, h3 { margin: 0; font-weight: 400; }
   :root { --gutter: 16px; }
 
   .hero img { object-position: 74% 50%; }
+  .hero__title { top: min(81%, calc(100% - 124px - env(safe-area-inset-bottom))); }
   .intro { padding: 80px var(--gutter); }
   .intro__title { margin-bottom: 24px; }
   .intro__body { text-align: left; }
@@ -785,13 +797,15 @@ main > :where(section:not(.hero)), .site-footer { position: relative; z-index: 1
 .anim.st-image .loader { opacity: 0; visibility: hidden; }
 
 /* Hero image waits for the intro, then fades in and zooms very slowly in place */
-.anim .hero img {
-  transform-origin: 50% 92%;
+.anim .hero :is(img, .hero__title) {
   opacity: 0;
   transition: opacity 1.6s var(--ease);
 }
-.anim.st-image .hero img {
+.anim.st-image .hero :is(img, .hero__title) {
   opacity: 1;
+}
+.anim.st-image .hero img {
+  transform-origin: 50% 92%;
   animation: hero-zoom 16s var(--ease-slow) both;
 }
 
