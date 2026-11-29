@@ -1,12 +1,12 @@
 (function () {
   'use strict';
 
-  /* ---------- Header shadow on scroll ---------- */
+  /* ---------- Compact header ---------- */
   var header = document.querySelector('.site-header');
   var headerHover = false;
   function onScroll() {
     header.classList.toggle('is-scrolled', window.scrollY > 10);
-    header.classList.toggle('is-compact', window.scrollY > 40 && !headerHover && !header.matches(':focus-within') && toggle.getAttribute('aria-expanded') !== 'true');
+    header.classList.toggle('is-compact', window.scrollY > 88 && !headerHover && !header.matches(':focus-within') && toggle.getAttribute('aria-expanded') !== 'true');
   }
   header.addEventListener('pointerenter', function (e) { if (e.pointerType !== 'touch') { headerHover = true; onScroll(); } });
   header.addEventListener('pointerleave', function () { headerHover = false; onScroll(); });
@@ -18,14 +18,27 @@
   /* ---------- Mobile menu ---------- */
   var toggle = document.querySelector('.nav-toggle');
   var menu = document.getElementById('mobile-menu');
-  var lenis = window.Lenis ? new Lenis({ autoRaf: true, lerp: .085, smoothWheel: true, syncTouch: false, anchors: { offset: -parseFloat(getComputedStyle(header).height) }, prevent: function (node) { return node.classList && (node.classList.contains('suite__track') || node.classList.contains('features__track')); } }) : null;
+  var page = document.documentElement;
+  var lenis = window.Lenis ? new Lenis({
+    autoRaf: true,
+    lerp: .085,
+    syncTouch: false,
+    anchors: { offset: -parseFloat(getComputedStyle(header).height) }
+  }) : null;
+  var scrollLocked;
   function syncScrollLock() {
     if (!lenis) return;
-    if (document.documentElement.classList.contains('locked') || document.documentElement.classList.contains('is-intro') || !menu.hidden) lenis.stop();
-    else { lenis.start(); lenis.resize(); }
+    var locked = page.classList.contains('locked') || page.classList.contains('is-intro') || !menu.hidden;
+    // Lenis updates its own classes while scrolling; only react to a change in the site's lock state.
+    if (locked === scrollLocked) return;
+    scrollLocked = locked;
+    if (locked) lenis.stop();
+    else lenis.start();
   }
-  new MutationObserver(syncScrollLock).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
-  syncScrollLock();
+  if (lenis) {
+    new MutationObserver(syncScrollLock).observe(page, { attributes: true, attributeFilter: ['class'] });
+    syncScrollLock();
+  }
   onScroll();
   document.querySelectorAll('a[href="#top"]').forEach(function (link) {
     link.addEventListener('click', function (e) {
@@ -268,7 +281,7 @@
     function startIntro() {
       if (!short) step('st-logo-in', T.logoIn);
       if (!short) step('st-logo-out', T.logoOut);
-      step('st-image', T.image, function () { root.classList.remove('is-intro'); window.scrollTo(window.scrollX, window.scrollY); });
+      step('st-image', T.image, function () { root.classList.remove('is-intro'); });
       // content reveals start once the image is up, so the intro text animates in after it
       step('st-menu', T.menu, function () {
         observing = true;
