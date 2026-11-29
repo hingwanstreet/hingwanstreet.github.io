@@ -3,6 +3,30 @@
 
   /* ---------- Language copy and switcher ---------- */
   var translations = new Map([
+    ["The Neighbourhood", ["漫遊灣仔", "漫游湾仔"]],
+    ["Shopping", ["購物", "购物"]],
+    ["Hopewell Mall", ["合和商場", "合和商场"]],
+    ["Head in from Queen’s Road East to browse homeware and lifestyle shops, then stop for lunch under the light-filled atrium.", ["從皇后大道東走進合和商場，可以逛逛家品店和生活選物店。挑好心頭好，再找間餐廳坐下來吃午飯。", "从皇后大道东走进合和商场，先逛逛家居和生活用品店，再找家餐厅坐下来吃午饭。"]],
+    ["Thai kitchen", ["泰國菜", "泰国菜"]],
+    ["Beside the Blue House, Samsen serves Thai boat noodles in a deep, rich broth. The Wagyu beef version is the dish to start with.", ["藍屋旁的 Samsen 主打泰式街頭菜。初次來，不妨點一碗招牌和牛船麵，先嚐一口濃湯，再拌開碗裡的米粉。", "蓝屋旁的 Samsen 主打泰式街头菜。初次来，可以点一碗招牌和牛船面，先尝一口浓汤，再拌开碗里的米粉。"]],
+    ["Architecture", ["建築", "建筑"]],
+    ["Old Wan Chai Post Office", ["舊灣仔郵政局", "旧湾仔邮政局"]],
+    ["Look for green shutters and a low tiled roof at the corner of Wan Chai Gap Road. This is Hong Kong’s oldest surviving post office building.", ["沿灣仔峽道走到皇后大道東，街角一排綠色窗扇格外顯眼。這座瓦頂小樓是香港現存最古老的郵政局建築。", "沿湾仔峡道走到皇后大道东，街角一排绿色百叶窗格外显眼。这座瓦顶小楼是香港现存最古老的邮局建筑。"]],
+    ["Lee Tung Avenue", ["利東街", "利东街"]],
+    ["Take the tree-lined pedestrian street off Queen’s Road East. Boutiques and cafés open onto the avenue, with plenty of reasons to linger over coffee.", ["利東街是一條林蔭步行街，兩旁是小店和咖啡館。從皇后大道東拐進來，買杯咖啡，沿途慢慢逛。", "利东街是一条林荫步行街，两旁是小店和咖啡馆。从皇后大道东拐进来，买杯咖啡，沿街慢慢逛。"]],
+    ["Neighbourhood culture", ["社區文化", "街区文化"]],
+    ["Blue House Cluster", ["藍屋建築群", "蓝屋建筑群"]],
+    ["Colour is the easiest way to find your bearings here. Start at the blue balconies on Stone Nullah Lane and turn into Hing Wan Street to see the yellow façades.", ["石水渠街的藍色露台是這一帶最易認的路標。從藍屋轉入慶雲街，眼前換成一排黃屋，兩種顏色只隔一個街角。", "石水渠街上的蓝色阳台是这一带最醒目的路标。从蓝屋拐入庆云街，迎面就是一排黄屋，两种颜色只隔一个街角。"]],
+    ["Italian kitchen", ["意大利菜", "意大利菜"]],
+    ["On Ship Street, pizzas are shaped to order and baked in a Neapolitan oven. Share a Margherita while the crust is still warm.", ["船街的 Motorino 即席製作拿坡里薄餅，揉好的麵糰入爐烤至餅邊微焦。約朋友來，點一個經典瑪格麗特趁熱分着吃。", "船街的 Motorino 做的是那不勒斯披萨，面团现做现烤，饼边带一点焦香。约上朋友，点一份经典玛格丽特趁热分享。"]],
+    ["Bakery", ["烘焙", "烘焙"]],
+    ["Follow the smell of baking along Tai Wong Street East. Pick up a sourdough egg tart for its crisp layers and soft custard, or settle in for breakfast.", ["大王東街的 Bakehouse 以酸種蛋撻聞名，酥皮層層鬆脆，襯着軟滑蛋餡。時間充裕的話，也可以坐下來吃一頓早餐。", "大王东街的 Bakehouse 以酸种蛋挞闻名，酥皮层层松脆，配上细滑的蛋奶馅。时间充裕的话，也可以坐下来吃顿早餐。"]],
+    ["Heritage", ["古蹟", "古迹"]],
+    ["Pak Tai Temple", ["灣仔北帝廟", "湾仔北帝庙"]],
+    ["Turn into Lung On Street for a closer look at this 19th-century temple. Above the entrance, the three characters on its plaque read “Yuk Hui Kung”.", ["轉入隆安街，抬頭便見北帝廟門上的「玉虛宮」匾額。這座廟宇由灣仔居民於十九世紀集資興建。", "拐进隆安街，抬头便能看见北帝庙门上的“玉虚宫”匾额。这座庙宇由湾仔居民于十九世纪集资兴建。"]],
+    ["Harbour walks", ["海旁漫步", "海滨漫步"]],
+    ["Wan Chai Ferry Pier", ["灣仔渡輪碼頭", "湾仔渡轮码头"]],
+    ["End a walk by the water watching the ferries come and go. For a view of both shores, board the Star Ferry to Tsim Sha Tsui.", ["沿海旁散步至灣仔碼頭，可以停下來看天星小輪靠岸。也可以登船前往尖沙咀，在甲板上欣賞維港兩岸的景色。", "沿海滨漫步到湾仔码头，停下来看看天星小轮靠岸，或搭船前往尖沙咀，在甲板上欣赏维港两岸的风景。"]],
     ["7 Hing Wan Street | Serviced Apartments in Wan Chai, Hong Kong",["慶雲街7號｜香港灣仔服務式住宅","庆云街7号｜香港湾仔服务式公寓"]],
     ["7 Hing Wan Street – 16 fully fitted serviced apartments in the heritage heart of Wan Chai, Hong Kong. Flexible terms from 1 month.",["慶雲街7號位於香港灣仔，提供16間服務式套房，租期由一個月起。步行約三分鐘即達皇后大道東。","香港湾仔庆云街7号设有16套服务式公寓，一个月起租，步行约三分钟即可到达皇后大道东。"]],
     ["Coming soon",["即將推出","即将推出"]],
@@ -895,7 +919,7 @@
       if (hero) {
         var h = hero.offsetHeight || 1;
         var progress = Math.max(0, Math.min(window.scrollY / h, 1));
-        hero.style.setProperty('--hero-shift', (progress * Math.min(h * .23, 165)) + 'px');
+        hero.style.setProperty('--hero-shift', (progress * Math.min(h * .33, 240)) + 'px');
         hero.style.setProperty('--hero-dim', progress * .35);
       }
     }
