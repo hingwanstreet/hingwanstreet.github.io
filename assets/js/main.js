@@ -4,7 +4,7 @@
   /* ---------- Language copy and switcher ---------- */
   var translations = new Map([
     ["7 Hing Wan Street | Serviced Apartments in Wan Chai, Hong Kong",["慶雲街7號｜香港灣仔服務式住宅","庆云街7号｜香港湾仔服务式公寓"]],
-    ["7 Hing Wan Street – 16 fully fitted serviced apartments in the heritage heart of Wan Chai, Hong Kong. Flexible terms from 1 month.",["香港灣仔慶雲街7號是一幢中式唐樓，活化後設有16間服務式套房，租期由一個月起。","香港湾仔庆云街7号是一栋中式唐楼，现有16套服务式公寓，最短可租一个月。"]],
+    ["7 Hing Wan Street – 16 fully fitted serviced apartments in the heritage heart of Wan Chai, Hong Kong. Flexible terms from 1 month.",["慶雲街7號位於香港灣仔，提供16間服務式套房，租期由一個月起。步行約三分鐘即達皇后大道東。","香港湾仔庆云街7号设有16套服务式公寓，一个月起租，步行约三分钟即可到达皇后大道东。"]],
     ["Coming soon",["即將推出","即将推出"]],
     ["Preview password",["預覽密碼","预览密码"]],
     ["Password",["密碼","密码"]],
@@ -20,9 +20,9 @@
     ["Leasing Enquires",["租務查詢","租赁咨询"]],
     ["Leasing",["租務","租赁"]],
     ["Enquires",["查詢","咨询"]],
-    ["Refined living in the heart of Wan Chai",["在灣仔，住進一幢唐樓","在湾仔，住进一栋唐楼"]],
-    ["7 Hing Wan Street a Chinese styled tenement block located within the heritage area and right opposite to a historical building. Within 3 minutes walk from the modern shopping and dining hub along Queen’s Road East, residents can access main office towers, parks, hotels and international conference and exhibition center in town through various means of public transport within stone’s throw.",["慶雲街7號位於灣仔舊區，唐樓對面就是一座歷史建築。從寓所步行約三分鐘，便到皇后大道東，沿街有餐廳，也有各式商店。附近有多種公共交通，方便住客前往灣仔商業區及香港會議展覽中心。","庆云街7号坐落在湾仔老街，与一座历史建筑隔街相望。从公寓步行约三分钟便是皇后大道东，街边餐厅和商店林立。从这里搭乘公共交通，可轻松前往湾仔商业区和香港会议展览中心。"]],
-    ["By exercising best practices in conservation and adaptive reuse, the building is refurbished into 16 spacious and fully fitted apartments with modern provisions and housekeeping services. Flexible term from 1 month is available.",["這幢唐樓經保育活化，成為今天的16間服務式套房。每間套房均備有傢俬及家電，並提供定期清潔服務。租期靈活，一個月起租。","这栋唐楼经过修缮，改建为16套服务式公寓。每套公寓均配备家具和家电，并提供定期清洁服务，最短可租一个月。"]],
+    ["Refined living in the heart of Wan Chai",["優雅生活於灣仔核心","优雅生活于湾仔核心"]],
+    ["7 Hing Wan Street a Chinese styled tenement block located within the heritage area and right opposite to a historical building. Within 3 minutes walk from the modern shopping and dining hub along Queen’s Road East, residents can access main office towers, parks, hotels and international conference and exhibition center in town through various means of public transport within stone’s throw.",["從慶雲街7號步行約三分鐘，便是皇后大道東。沿街有各式餐廳和商店，用餐、購物都方便。灣仔站亦在步行範圍之內，乘港鐵往金鐘或中環都很便捷。","从庆云街7号步行约三分钟便是皇后大道东，沿街有各式餐厅和商店，吃饭、购物都很方便。湾仔站也在步行范围内，搭乘地铁即可前往金钟或中环。"]],
+    ["By exercising best practices in conservation and adaptive reuse, the building is refurbished into 16 spacious and fully fitted apartments with modern provisions and housekeeping services. Flexible term from 1 month is available.",["寓所設有16間服務式套房，由小巧的迷你套房，以至連私人露台的房型，各有特色。所有套房均備有傢俬及家電，並提供定期清潔服務。租期由一個月起。","公寓共有16套客房，可选择小巧的迷你套房，也可选择带私人露台的房型。所有套房均配备家具和家电，并提供定期清洁服务，一个月起租。"]],
     ["Enjoy thoughtful, complimentary touches for an effortless stay.",["備好一室所需，讓你安心住下。","日常所需一应俱全，只等你入住。"]],
     ["Standard Suite",["標準套房","标准套房"]],
     ["Mini Suite",["迷你套房","迷你套房"]],
