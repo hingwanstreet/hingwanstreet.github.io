@@ -508,7 +508,7 @@ h1, h2, h3 { margin: 0; font-weight: 400; }
   margin-bottom: calc(32 * var(--s));
 }
 .amen-icon img { width: auto; height: calc(var(--h, 91) / 102 * 100%); }
-.amenities__grid li:nth-child(1) .amen-icon img { --h: 78.5; }
+.amen-icon--lock img { --h: 102; }
 .amenities__grid li:nth-child(4) .amen-icon img { --h: 101.5; }
 .amenities__grid li:nth-child(5) .amen-icon img { --h: 97.5; }
 .amenities__grid li:nth-child(6) .amen-icon img { --h: 99; }
