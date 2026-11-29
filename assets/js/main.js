@@ -44,13 +44,13 @@
     ["From bespoke comforts to everyday essentials, every detail is curated to deliver the refined standards of hotel hospitality alongside the warmth and independence of home.",["清晨可用房內的 Nespresso 咖啡機沖杯咖啡，夜裡則有柔軟的 Frette 寢具伴你入眠。","房内备有 Nespresso 咖啡机和 Frette 床上用品。清早冲杯咖啡，晚上舒舒服服睡一觉，在外也能延续平日的生活习惯。"]],
     ["Electronic card access",["房卡門禁系統","房卡门禁系统"]],
     ["Electronic safe",["電子保險箱","电子保险箱"]],
-    ["Entertainment system with DVD player",["影音組合連 DVD 播放機","影音系统及 DVD 播放机"]],
+    ["Entertainment system",["影音組合","影音组合"]],
     ["Frette bed linens",["Frette 寢具","Frette 床上用品"]],
     ["Fully-equipped kitchenette (except Mini Suites*)",["小廚房連全套煮食設備（迷你套房除外*）","配备全套厨具的小厨房（迷你套房除外*）"]],
     ["In-suite washing & drying machine (except Mini suites)",["套房內設洗衣乾衣機（迷你套房除外）","房内配有洗烘一体机（迷你套房除外）"]],
     ["Nespresso coffee machine",["Nespresso 咖啡機","Nespresso 咖啡机"]],
     ["Rainforest shower",["雨淋花灑","雨淋花洒"]],
-    ["Wireless internet access",["無線網絡","无线网络"]],
+    ["Wireless internet access",["無線WIFI網絡","无线WIFI网络"]],
     ["*Mini Suites are equipped with fridge & microwave oven",["* 迷你套房設雪櫃及微波爐。","* 迷你套房配有冰箱和微波炉。"]],
     ["Terrace Suite (in addition to the above)",["露台套房另備","露台套房另配"]],
     ["Outdoor dining table and sunbed",["戶外餐桌及躺椅","户外餐桌和躺椅"]],
@@ -895,7 +895,7 @@
       if (hero) {
         var h = hero.offsetHeight || 1;
         var progress = Math.max(0, Math.min(window.scrollY / h, 1));
-        hero.style.setProperty('--hero-shift', (progress * Math.min(h * .06, 42)) + 'px');
+        hero.style.setProperty('--hero-shift', (progress * Math.min(h * .15, 110)) + 'px');
         hero.style.setProperty('--hero-dim', progress * .35);
       }
     }
