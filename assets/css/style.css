@@ -28,7 +28,7 @@
   --fs-cta:     calc(max(14px, calc(22.4 * var(--s))) * 1.15);  /* Aboreto 44.8 */
   --fs-label:   calc(max(14px, calc(19.6 * var(--s))) * 1.15);  /* Montserrat Bold 39.2, +100 */
   --fs-sizeline:calc(max(13px, calc(16.8 * var(--s))) * 1.15);  /* Montserrat Medium 33.6 */
-  --fs-body:    calc(max(13px, calc(15.4 * var(--s))) * 1.15);  /* Montserrat SemiBold 30.8 */
+  --fs-body:    calc(max(13px, calc(15.4 * var(--s))) * 1.035);
   --fs-tab:     calc(max(11px, calc(14 * var(--s))) * 1.15);    /* Montserrat Bold 28 */
   --fs-small:   calc(max(11px, calc(12.6 * var(--s))) * 1.15);  /* Montserrat 25.2 */
   --fs-nav:     calc(max(10px, calc(11.2 * var(--s))) * 1.15);  /* Montserrat Bold 22.4, +150 */
@@ -47,7 +47,7 @@ body {
   font-family: var(--f-body);
   font-weight: 400;
   font-size: var(--fs-body);
-  line-height: 1.4;
+  line-height: 1.6;
   letter-spacing: .04em;
   -webkit-font-smoothing: antialiased;
 }
