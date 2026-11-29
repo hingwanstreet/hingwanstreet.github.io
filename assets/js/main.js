@@ -83,38 +83,107 @@
     idle = setTimeout(function () { cta.classList.remove('is-tucked'); }, 1200);
   }, { passive: true });
 
-  /* ---------- Horizontal scroller helper ---------- */
-  function scroller(track, prev, next, onUpdate) {
-    function step() {
-      var first = track.children[0];
-      var gap = parseFloat(getComputedStyle(track).columnGap) || 0;
-      return Math.min(track.clientWidth, first ? first.getBoundingClientRect().width + gap : track.clientWidth);
+  var reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  var slideDuration = 3000;
+
+  /* ---------- Horizontal galleries ---------- */
+  function scroller(track, prev, next, onUpdate, autoplay) {
+    var photos = Array.from(track.children);
+    var targetIndex = null;
+    var visible = false;
+    var timer;
+    var pointerDown = false;
+    var featureTrack = track.classList.contains('features__track');
+
+    function position(index) {
+      return featureTrack ? photos[index].offsetLeft - photos[0].offsetLeft : index * track.clientWidth;
+    }
+    function nearest() {
+      return photos.reduce(function (best, photo, index) {
+        return Math.abs(position(index) - track.scrollLeft) < Math.abs(position(best) - track.scrollLeft) ? index : best;
+      }, 0);
     }
     function update() {
-      var max = track.scrollWidth - track.clientWidth;
-      prev.disabled = track.scrollLeft <= 2;
-      next.disabled = track.scrollLeft >= max - 2;
+      var max = Math.max(0, track.scrollWidth - track.clientWidth);
+      var current = targetIndex === null ? nearest() : targetIndex;
+      prev.disabled = current === 0 && track.scrollLeft <= 2;
+      next.disabled = current === photos.length - 1 && track.scrollLeft >= max - 2;
       if (onUpdate) onUpdate(max);
     }
-    prev.addEventListener('click', function () { track.scrollBy({ left: -step(), behavior: 'smooth' }); });
-    next.addEventListener('click', function () { track.scrollBy({ left: step(), behavior: 'smooth' }); });
+    function measure() {
+      if (featureTrack) {
+        var last = photos[photos.length - 1];
+        track.style.setProperty('--gallery-tail', Math.max(0, track.clientWidth - last.getBoundingClientRect().width + 1) + 'px');
+      }
+      update();
+    }
+    function goTo(index) {
+      targetIndex = index;
+      track.scrollTo({ left: position(index), behavior: reducedMotion.matches ? 'instant' : 'smooth' });
+      update();
+    }
+    function step(direction) {
+      var current = targetIndex === null ? nearest() : targetIndex;
+      if (featureTrack && targetIndex === null) {
+        var left = track.scrollLeft;
+        var nextIndex = direction > 0
+          ? photos.findIndex(function (photo, index) { return position(index) > left + 2; })
+          : photos.findLastIndex(function (photo, index) { return position(index) < left - 2; });
+        if (nextIndex !== -1) goTo(nextIndex);
+      } else {
+        var index = Math.max(0, Math.min(photos.length - 1, current + direction));
+        if (index !== current) goTo(index);
+      }
+      schedule();
+    }
+    function schedule() {
+      clearTimeout(timer);
+      if (!autoplay || !visible || document.hidden || reducedMotion.matches || pointerDown) return;
+      timer = setTimeout(function () {
+        if (!autoplay.querySelector(':focus-visible')) goTo((nearest() + 1) % photos.length);
+        schedule();
+      }, slideDuration);
+    }
+    prev.addEventListener('click', function () { step(-1); });
+    next.addEventListener('click', function () { step(1); });
     track.addEventListener('scroll', update, { passive: true });
-    window.addEventListener('resize', update);
-    Array.prototype.forEach.call(track.querySelectorAll('img'), function (img) {
-      if (!img.complete) img.addEventListener('load', update);
-    });
-    update();
-    return update;
+    track.addEventListener('scrollend', function () { targetIndex = null; update(); });
+    track.addEventListener('wheel', function (event) {
+      if (event.deltaX || event.shiftKey) { targetIndex = null; schedule(); }
+    }, { passive: true });
+    track.addEventListener('pointerdown', function () { targetIndex = null; pointerDown = true; schedule(); });
+    window.addEventListener('pointerup', release);
+    window.addEventListener('pointercancel', release);
+    function release() {
+      if (!pointerDown) return;
+      pointerDown = false;
+      schedule();
+    }
+    track.addEventListener('gallerydragstart', function () { targetIndex = null; });
+    if ('ResizeObserver' in window) {
+      var sizes = new ResizeObserver(measure);
+      sizes.observe(track);
+      if (featureTrack) sizes.observe(photos[photos.length - 1]);
+    } else window.addEventListener('resize', measure);
+    if (autoplay && 'IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) {
+        visible = entries[0].intersectionRatio >= 0.25;
+        schedule();
+      }, { threshold: 0.25 }).observe(track);
+      document.addEventListener('visibilitychange', schedule);
+      reducedMotion.addEventListener('change', schedule);
+    }
+    measure();
+    return measure;
   }
 
-  /* Suite galleries (one image per view + counter) */
   var galleryUpdaters = [];
   document.querySelectorAll('[data-gallery]').forEach(function (g) {
     var track = g.querySelector('.suite__track');
     var cur = g.querySelector('[data-current]');
     galleryUpdaters.push(scroller(track, g.querySelector('.arrow--prev'), g.querySelector('.arrow--next'), function () {
       cur.textContent = Math.round(track.scrollLeft / Math.max(1, track.clientWidth)) + 1;
-    }));
+    }, g));
   });
 
   /* Features carousel (progress bar) */
@@ -146,6 +215,7 @@
       progress.classList.add('is-dragging');
       track.classList.add('is-dragging');
       progress.setPointerCapture(e.pointerId);
+      track.dispatchEvent(new Event('gallerydragstart'));
       progress.focus({ preventScroll: true });
       movePointer(e);
     });
@@ -203,6 +273,67 @@
       if (d) { e.preventDefault(); selectTab(tabs[(i + d + tabs.length) % tabs.length], true); }
     });
   });
+
+  /* ---------- Reserve slideshow and caption ---------- */
+  var reserve = document.querySelector('.reserve__media');
+  if (reserve && 'IntersectionObserver' in window) {
+    var slides = Array.from(reserve.querySelectorAll('img'));
+    var caption = reserve.querySelector('figcaption');
+    var captionText = caption.textContent.trim();
+    var readableCaption = document.createElement('span');
+    readableCaption.className = 'reserve__accessible';
+    readableCaption.textContent = captionText;
+    var animatedCaption = document.createElement('span');
+    animatedCaption.setAttribute('aria-hidden', 'true');
+    var letterIndex = 0;
+    captionText.split(/\s+/).forEach(function (word, wordIndex) {
+      if (wordIndex) animatedCaption.append(' ');
+      var group = document.createElement('span');
+      group.className = 'reserve__word';
+      Array.from(word).forEach(function (character) {
+        var letter = document.createElement('span');
+        letter.className = 'reserve__letter';
+        letter.style.setProperty('--letter', letterIndex++);
+        letter.textContent = character;
+        group.append(letter);
+      });
+      animatedCaption.append(group);
+    });
+    caption.replaceChildren(readableCaption, animatedCaption);
+
+    var active = 0;
+    var reserveVisible = false;
+    var reserveTimer;
+    function scheduleReserve() {
+      clearTimeout(reserveTimer);
+      if (!reserveVisible || document.hidden || reducedMotion.matches) return;
+      reserveTimer = setTimeout(function () {
+        var following = (active + 1) % slides.length;
+        if (slides[following].complete && slides[following].naturalWidth) {
+          var outgoing = slides[active];
+          outgoing.classList.replace('is-current', 'is-leaving');
+          slides[following].classList.add('is-current');
+          setTimeout(function () { outgoing.classList.remove('is-leaving'); }, 600);
+          active = following;
+          if (active === 1) caption.classList.add('is-fading');
+        }
+        scheduleReserve();
+      }, slideDuration);
+    }
+    new IntersectionObserver(function (entries) {
+      reserveVisible = entries[0].intersectionRatio >= 0.25;
+      if (reserveVisible) {
+        reserve.classList.add('has-started');
+        slides.forEach(function (slide) { slide.loading = 'eager'; });
+      }
+      scheduleReserve();
+    }, { threshold: 0.25 }).observe(reserve);
+    document.addEventListener('visibilitychange', scheduleReserve);
+    reducedMotion.addEventListener('change', function () {
+      if (reducedMotion.matches) caption.classList.remove('is-fading');
+      scheduleReserve();
+    });
+  }
 
   /* =========================================================
      Motion: scroll reveals, banner parallax, hero dim
