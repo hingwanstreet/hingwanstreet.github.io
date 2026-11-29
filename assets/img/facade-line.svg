@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 108" fill="none" stroke="#9b8975" stroke-linejoin="round">
+  <defs>
+    <g id="window"><rect width="24" height="13"/><path d="M8 0v13"/></g>
+    <g id="bay"><rect width="20" height="26"/><path d="M0 12h20M6 12v14"/></g>
+    <g id="fins"><path d="M0 0v31m2.5-31v31m2.5-31v31"/></g>
+  </defs>
+  <g stroke-width="1.2">
+    <path d="M3 103V5h154v98M3 43h154M65 5v38m30-38v38M73 5l7 38 7-38" />
+    <use href="#window" x="8" y="22"/><use href="#window" x="36" y="22"/>
+    <use href="#window" x="100" y="22"/><use href="#window" x="128" y="22"/>
+    <path d="M75 28h10v7H75zM3 79h62v10H3m92-10h62v10H95M65 43v60m30-60v60"/>
+    <use href="#bay" x="7" y="48"/><use href="#bay" x="35" y="48"/>
+    <use href="#bay" x="104" y="48"/><use href="#bay" x="132" y="48"/>
+    <use href="#fins" x="28" y="46"/><use href="#fins" x="57" y="46"/>
+    <use href="#fins" x="97" y="46"/><use href="#fins" x="125" y="46"/>
+    <path d="M71 103V74h18v29m-18-20h18m-16 20V89h14v14M75 56h10v7H75zM78 74l2-31 2 31M4 103h152"/>
+  </g>
+</svg>
