@@ -30,14 +30,13 @@
   --fs-label:   calc(max(14px, calc(19.6 * var(--s))) * 1.15);  /* Montserrat Bold 39.2, +100 */
   --fs-sizeline:calc(max(13px, calc(16.8 * var(--s))) * 1.15);  /* Montserrat Medium 33.6 */
   --fs-body:    calc(max(13px, calc(15.4 * var(--s))) * 1.035);
-  --fs-tab:     calc(max(11px, calc(14 * var(--s))) * 1.15);    /* Montserrat Bold 28 */
   --fs-small:   calc(max(11px, calc(12.6 * var(--s))) * 1.15);  /* Montserrat 25.2 */
   --fs-nav:     calc(max(10px, calc(11.2 * var(--s))) * 1.15);  /* Montserrat Bold 22.4, +150 */
   --fs-micro:   calc(max(9px,  calc(9.8 * var(--s))) * 1.15);   /* Montserrat 19.6 */
 
   --gutter: max(16px, calc(25 * var(--s)));
   --header-base-h: max(64px, calc(105 * var(--s)));
-  --header-h: calc(var(--header-base-h) + 12px);
+  --header-h: calc(var(--header-base-h) + 20px);
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -290,7 +289,7 @@ h1, h2, h3 { margin: 0; font-weight: 400; }
   background: none;
   border: 0;
   font-weight: 700;
-  font-size: var(--fs-tab);
+  font-size: var(--fs-nav);
   letter-spacing: .1em;
   line-height: 1.2;
   text-transform: uppercase;
@@ -669,7 +668,6 @@ h1, h2, h3 { margin: 0; font-weight: 400; }
   .suite__incl { margin-top: 28px; }
   .suite__info .btn { margin-top: 20px; }
   .suite__note { margin-top: 20px; }
-  .suite__note br { display: none; }
 
   .features { padding: 96px var(--gutter) 56px; }
   .features::before { top: 56px; }
@@ -905,7 +903,7 @@ main > :where(section:not(.hero)), .site-footer { position: relative; z-index: 1
 }
 body {
   --header-scale: 1;
-  --visible-header-h: calc(var(--header-base-h) * var(--header-scale) + (var(--header-scale) - .75) * 48px);
+  --visible-header-h: calc(var(--header-h) + (var(--header-scale) - 1) * (var(--header-base-h) + 48px));
   transition: --header-scale .85s cubic-bezier(.25, .65, .3, 1);
 }
 body:has(.site-header.is-compact) { --header-scale: .75; }
