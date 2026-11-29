@@ -1088,7 +1088,7 @@ html.lenis.lenis-smooth { scroll-behavior: auto !important; }
 
 :lang(zh-Hant) { --f-body: "Noto Sans CJK HK", "Microsoft JhengHei", "PingFang HK", sans-serif; --f-display: var(--f-body); }
 :lang(zh-Hans) { --f-body: "Noto Sans CJK SC", "Microsoft YaHei", "PingFang SC", sans-serif; --f-display: var(--f-body); }
-html:lang(zh) { --display-scale: 1; }
+html:lang(zh) { --display-scale: .88; }
 html[lang^="zh"] .gate__form :is(input, button), html[lang^="zh"] .gate__soon { font-family: var(--f-body); }
 
 @media (max-width: 900px) {
