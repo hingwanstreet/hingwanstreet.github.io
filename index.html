@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Aboreto&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=40">
+  <link rel="stylesheet" href="assets/css/style.css?v=41">
   <style>
 /* =========================================================
    Preview password gate — black, white logo, glass dock
@@ -215,7 +215,9 @@ html.locked .gate {
         input.blur();
         setTimeout(function () {
           d.classList.remove('locked');
-          window.scrollTo(0, 0);
+          var destination = document.getElementById(window.location.hash.slice(1));
+          if (destination) destination.scrollIntoView({ behavior: 'instant' });
+          else window.scrollTo(0, 0);
           document.dispatchEvent(new Event('hws:unlocked'));
           if (window.hwsFailsafe) window.hwsFailsafe();
           gate.remove();
@@ -461,6 +463,66 @@ html.locked .gate {
     </a>
   </section>
 
+  <section id="neighbourhood" aria-labelledby="neighbourhood-title">
+    <h2 class="label" id="neighbourhood-title">The Neighbourhood</h2>
+    <div class="neighbourhood__grid">
+      <article style="--aspect: 4 / 5; --focus: 54% 50%">
+        <img referrerpolicy="no-referrer" src="https://s3.ap-east-1.amazonaws.com/resources.hopewellmall.com.hk/malls/building/cover_image_3033e643da9655d10eee0fd8235287d761c0eada.jpeg" loading="lazy" decoding="async" alt="">
+        <p class="neighbourhood__category">Shopping</p>
+        <h3><a href="https://www.hopewellhill.com.hk/zh-hk/about" target="_blank" rel="noopener">Hopewell Mall</a></h3>
+        <p>Head in from Queen’s Road East to browse homeware and lifestyle shops, then stop for lunch under the light-filled atrium.</p>
+      </article>
+      <article style="--aspect: 3 / 2; --focus: 50% 50%">
+        <img referrerpolicy="no-referrer" src="https://cdn.prod.website-files.com/5f367d6c3a168c5274a2eff1/5f69c264bcaae8041535018a_WC-WagyuBoatNoodleSoupLunchDinner.avif" loading="lazy" decoding="async" alt="">
+        <p class="neighbourhood__category">Thai kitchen</p>
+        <h3><a href="https://www.samsen-hk.com/wan-chai" target="_blank" rel="noopener">Samsen</a></h3>
+        <p>Beside the Blue House, Samsen serves Thai boat noodles in a deep, rich broth. The Wagyu beef version is the dish to start with.</p>
+      </article>
+      <article style="--aspect: 4 / 3; --focus: 50% 48%">
+        <img referrerpolicy="no-referrer" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Old_Wan_Chai_Post_Office.jpg/960px-Old_Wan_Chai_Post_Office.jpg" loading="lazy" decoding="async" alt="">
+        <p class="neighbourhood__category">Architecture</p>
+        <h3><a href="https://ddhk.designdistrict.hk/en/web2019_ddwalker/" target="_blank" rel="noopener">Old Wan Chai Post Office</a></h3>
+        <p>Look for green shutters and a low tiled roof at the corner of Wan Chai Gap Road. This is Hong Kong’s oldest surviving post office building.</p>
+      </article>
+      <article style="--aspect: 4 / 3; --focus: 53% 50%">
+        <img referrerpolicy="no-referrer" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Lee_Tung_Avenue_view_201701.jpg/960px-Lee_Tung_Avenue_view_201701.jpg" loading="lazy" decoding="async" alt="">
+        <p class="neighbourhood__category">Shopping</p>
+        <h3><a href="https://www.discoverhongkong.com/eng/place-to-go/travel.guide-lee-tung-avenue.html" target="_blank" rel="noopener">Lee Tung Avenue</a></h3>
+        <p>Take the tree-lined pedestrian street off Queen’s Road East. Boutiques and cafés open onto the avenue, with plenty of reasons to linger over coffee.</p>
+      </article>
+      <article style="--aspect: 4 / 5; --focus: 52% 50%">
+        <img referrerpolicy="no-referrer" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Blue_House%2C_Hong_Kong.jpg/960px-Blue_House%2C_Hong_Kong.jpg" loading="lazy" decoding="async" alt="">
+        <p class="neighbourhood__category">Neighbourhood culture</p>
+        <h3><a href="https://ddhk.designdistrict.hk/en/web2019_ddwalker/" target="_blank" rel="noopener">Blue House Cluster</a></h3>
+        <p>Colour is the easiest way to find your bearings here. Start at the blue balconies on Stone Nullah Lane and turn into Hing Wan Street to see the yellow façades.</p>
+      </article>
+      <article style="--aspect: 3 / 2; --focus: 50% 55%">
+        <img referrerpolicy="no-referrer" src="https://images.squarespace-cdn.com/content/v1/5ca187c0ca525b30559b51e6/1682677383542-FXCDDBCUUJIZ9CHI5TQR/Motorino-Pizzeria-Napoletana-Pizze-01.jpg" loading="lazy" decoding="async" alt="">
+        <p class="neighbourhood__category">Italian kitchen</p>
+        <h3><a href="https://www.motorinohongkong.com/" target="_blank" rel="noopener">Motorino</a></h3>
+        <p>On Ship Street, pizzas are shaped to order and baked in a Neapolitan oven. Share a Margherita while the crust is still warm.</p>
+      </article>
+      <article style="--aspect: 1 / 1; --focus: 52% 50%">
+        <img referrerpolicy="no-referrer" src="https://cdn.prod.website-files.com/5f3cf08a203847e03aec14f9/64f029e8fa28e75aaf621b85_5f3f5f8bf79ef61c1cb752ce_Bakehouse2-p-800.webp" loading="lazy" decoding="async" alt="">
+        <p class="neighbourhood__category">Bakery</p>
+        <h3><a href="https://www.bakehouse.hk/wanchai-cafe-menu" target="_blank" rel="noopener">Bakehouse</a></h3>
+        <p>Follow the smell of baking along Tai Wong Street East. Pick up a sourdough egg tart for its crisp layers and soft custard, or settle in for breakfast.</p>
+      </article>
+      <article style="--aspect: 4 / 3; --focus: 50% 48%">
+        <img referrerpolicy="no-referrer" src="https://www.amo.gov.hk/filemanager/amo/en/content_231/DM122_1.jpg" loading="lazy" decoding="async" alt="">
+        <p class="neighbourhood__category">Heritage</p>
+        <h3><a href="https://www.amo.gov.hk/en/historic-buildings/monuments/hong-kong-island/monuments_122/index.html" target="_blank" rel="noopener">Pak Tai Temple</a></h3>
+        <p>Turn into Lung On Street for a closer look at this 19th-century temple. Above the entrance, the three characters on its plaque read “Yuk Hui Kung”.</p>
+      </article>
+      <article style="--aspect: 3 / 2; --focus: 45% 50%">
+        <img referrerpolicy="no-referrer" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/New_Wan_Chai_Pier_201408.jpg/960px-New_Wan_Chai_Pier_201408.jpg" loading="lazy" decoding="async" alt="">
+        <p class="neighbourhood__category">Harbour walks</p>
+        <h3><a href="https://www.gohk.gov.hk/en/search/spot.php" target="_blank" rel="noopener">Wan Chai Ferry Pier</a></h3>
+        <p>End a walk by the water watching the ferries come and go. For a view of both shores, board the Star Ferry to Tsim Sha Tsui.</p>
+      </article>
+    </div>
+  </section>
+
   <!-- ============ Leasing Enquires ============ -->
   <section class="enquiries" id="enquiries">
     <h2 class="label">Leasing Enquires</h2>
@@ -515,6 +577,6 @@ html.locked .gate {
 </dialog>
 
 <script src="https://unpkg.com/lenis@1.3.29/dist/lenis.min.js"></script>
-<script src="assets/js/main.js?v=43"></script>
+<script src="assets/js/main.js?v=44"></script>
 </body>
 </html>
