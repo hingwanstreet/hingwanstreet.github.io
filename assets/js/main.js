@@ -74,7 +74,7 @@
     ["Message",["查詢內容","咨询内容"]],
     ["Send",["送出查詢","提交咨询"]],
     ["7 Hing Wan Street. All Rights Reserved.",["慶雲街7號。版權所有。","庆云街7号。版权所有。"]],
-    ["by Vervain Properties",["豐資源發展項目","丰资源发展项目"]],
+    ["by Vervain Resources",["豐資源發展項目","丰资源发展项目"]],
     ["Please complete all fields with a valid email.",["請填妥姓名、電郵及查詢內容，並確認電郵地址正確。","请填写姓名、邮箱和咨询内容，并确认邮箱地址正确。"]],
     ["Thank you – your email app should now open to send the enquiry.",["請在電郵程式內確認內容，再寄出查詢。","请在邮件应用中确认内容，然后发送咨询邮件。"]],
     ["Leasing enquiry",["租務查詢","租赁咨询"]],
