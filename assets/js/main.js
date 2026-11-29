@@ -23,7 +23,7 @@
     ["Located at the heart of Wan Chai",["優雅生活於灣仔核心","优雅生活于湾仔核心"]],
     ["7 Hing Wan Street a Chinese styled tenement block located within the heritage area and right opposite to a historical building. Within 3 minutes walk from the modern shopping and dining hub along Queen’s Road East, residents can access main office towers, parks, hotels and international conference and exhibition center in town through various means of public transport within stone’s throw.",["慶雲街7號是一幢經翻新的中式唐樓，與街對面的歷史建築相望。走約三分鐘便到皇后大道東，沿途是灣仔的街巷日常。附近有多種公共交通，前往商廈、公園、酒店及會展中心都很方便。","庆云街7号是一栋翻新后的中式唐楼，与街对面的历史建筑相望。步行约三分钟便到皇后大道东，沿途是湾仔的街巷日常。附近有多种公共交通，前往写字楼、公园、酒店及会展中心都很方便。"]],
     ["By exercising best practices in conservation and adaptive reuse, the building is refurbished into 16 spacious and fully fitted apartments with modern provisions and housekeeping services. Flexible term from 1 month is available.",["唐樓經保育活化，現設16間服務式住宅，備有日常起居所需，並提供定期清潔。租期由一個月起，可以按自己的步調，在香港住上一段日子。","唐楼经保护和改造，现设16间服务式公寓，日常起居所需一应俱全，并提供定期清洁服务。一个月起租，可以按自己的节奏，在香港住上一段日子。"]],
-    ["Reserve your suite today and enjoy curated, complimentary touches designed to make your stay effortless and memorable.",["留一段日子，慢慢住進灣仔。","留一段日子，慢慢住进湾仔。"]],
+    ["Enjoy thoughtful, complimentary touches for an effortless stay.",["留一段日子，慢慢住進灣仔。","留一段日子，慢慢住进湾仔。"]],
     ["Standard Suite",["標準套房","标准套房"]],
     ["Mini Suite",["迷你套房","迷你套房"]],
     ["Terrace Suite",["露台套房","露台套房"]],
