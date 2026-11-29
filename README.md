@@ -20,3 +20,5 @@ Fonts: Aboreto + Montserrat (Google Fonts).
   remembered in the browser for 24 hours.
 - GitHub Pages caches CSS/JS for ~10 minutes. When `style.css` or `main.js` change, bump the `?v=` number on
   their links in `index.html` so visitors never get new HTML with an old stylesheet.
+
+- After deploying, confirm that wheel scrolling stays smooth over the photo gallery and the hero remains flush with the shrinking header.
