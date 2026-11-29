@@ -231,6 +231,10 @@ h1, h2, h3 { margin: 0; font-weight: 400; }
   text-align: center;
 }
 .intro__title { margin-bottom: calc(54 * var(--s)); }
+.intro__title-break { display: none; }
+@media (min-width: 960px) {
+  .intro__title-break { display: inline; }
+}
 .intro__body { max-width: max(0px, calc(845 * var(--s))); margin: 0 auto; }
 
 /* ---------- Reserve banner (1870×907, inset 25) ---------- */
