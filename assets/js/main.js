@@ -154,7 +154,7 @@
 
   var languageSwitches = Array.from(document.querySelectorAll('.language-switch'));
   var locationMap = document.querySelector('.locations__map img');
-  copyBindings.push(function () { locationMap.src = 'assets/img/location-map-shoreline-' + language + '.webp'; });
+  copyBindings.push(function () { locationMap.src = 'assets/img/location-map-round-exits-' + language + '.webp'; });
   function setDropdown(control, open) {
     control.querySelector('.language-switch__toggle').setAttribute('aria-expanded', String(open));
     control.querySelector('.language-switch__options').inert = !open;
