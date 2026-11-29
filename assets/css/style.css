@@ -45,10 +45,10 @@ body {
   background: var(--white);
   color: var(--ink);
   font-family: var(--f-body);
-  font-weight: 600;
+  font-weight: 400;
   font-size: var(--fs-body);
-  line-height: 1.2;                 /* Photoshop auto leading */
-  letter-spacing: .05em;            /* tracking 50 */
+  line-height: 1.4;
+  letter-spacing: .04em;
   -webkit-font-smoothing: antialiased;
 }
 img { display: block; max-width: 100%; height: auto; }
@@ -96,18 +96,18 @@ h1, h2, h3 { margin: 0; font-weight: 400; }
   text-decoration: none;
   transition: color .45s var(--ease, ease) .1s;
 }
-/* hover: peach fills in from left to right, leaves to the right */
+/* Peach rises from the bottom on rollover. */
 .btn { position: relative; isolation: isolate; overflow: hidden; }
 .btn::before {
   content: "";
   position: absolute; inset: 0;
   z-index: -1;
   background: var(--peach);
-  transform: scaleX(0);
-  transform-origin: 100% 50%;
+  transform: scaleY(0);
+  transform-origin: 50% 100%;
   transition: transform .6s cubic-bezier(.7, 0, .2, 1);
 }
-.btn:hover::before, .btn:focus-visible::before { transform: scaleX(1); transform-origin: 0 50%; }
+.btn:hover::before, .btn:focus-visible::before { transform: scaleY(1); transform-origin: 50% 100%; }
 .btn:hover, .btn:focus-visible { color: var(--black); }
 
 /* ---------- Header ---------- */
@@ -234,8 +234,7 @@ h1, h2, h3 { margin: 0; font-weight: 400; }
 
 /* ---------- Reserve banner (1870×907, inset 25) ---------- */
 .reserve { padding: 0 var(--gutter); }
-/* The frame scrolls with the page; the photo stays pinned to the window and zooms in
-   very slowly. Pure CSS (no scroll JS): the photo is position:fixed and the frame's
+/* The frame scrolls with the page. The photos stay pinned to the window as the frame's
    clip-path cuts it to the frame — runs on the compositor, so it never lags the scroll.
    Note: no transform / will-change:transform on .reserve__media or its ancestors,
    or the fixed photo would start scrolling with them. */
@@ -616,7 +615,6 @@ h1, h2, h3 { margin: 0; font-weight: 400; }
 /* Phone */
 @media (max-width: 640px) {
   :root { --gutter: 16px; }
-  body { line-height: 1.45; }
 
   .hero img { object-position: 50% 30%; }
   .intro { padding: 40px var(--gutter) 40px; }
@@ -808,8 +806,6 @@ main > .enquiries { background: var(--grey); }
 .anim [data-reveal].is-in { opacity: 1; transform: none; }
 .anim [data-reveal="img"].is-in img { clip-path: inset(0 0 0 0); transform: scale(1); }
 
-/* Reserve banner: pinned photo zooms in slowly once the banner is on screen */
-.anim .reserve__media.is-in img { animation: hero-zoom 30s var(--ease-slow) both; }
 /* the frame only fades in (a transform here would un-pin the photo) */
 .anim .reserve__media[data-reveal] { transform: none; will-change: opacity; }
 
@@ -882,9 +878,17 @@ body:has(.site-header.is-compact) { --header-scale: .75; }
 .progress { height: 44px; margin-top: calc(70 * var(--s) - 20px); background: transparent; cursor: grab; touch-action: pan-y; }
 .progress::before { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: max(3px, calc(5 * var(--s))); transform: translateY(-50%); background: var(--bar-track); }
 .progress__bar { top: 50%; bottom: auto; height: max(3px, calc(5 * var(--s))); transform: translateY(-50%); transition: none; pointer-events: none; }
-.progress:focus-visible { outline: 2px solid var(--peach-dark); outline-offset: 3px; }
+.progress:focus, .arrow:focus { outline: none; }
+.progress:focus-visible .progress__bar { background: var(--peach-dark); }
+.arrow:focus-visible { filter: drop-shadow(0 0 3px #000) drop-shadow(0 0 4px var(--peach)); }
 .progress.is-dragging { cursor: grabbing; user-select: none; }
-.features__track { scroll-snap-type: none; }
+.features__track { position: relative; scroll-snap-type: none; }
+/* Enough room for the final image to reach the left edge at any width. */
+.features__track::after {
+  content: "";
+  flex: 0 0 var(--gallery-tail, 0px);
+  margin-inline-start: calc(-8.5 * var(--s));
+}
 .features__track.is-dragging { scroll-behavior: auto; }
 @media (max-width: 640px) { .progress { margin-top: 4px; } }
 /* Lenis and the native galleries have independent scroll handling. */
@@ -895,3 +899,28 @@ html.lenis.lenis-smooth { scroll-behavior: auto !important; }
 
 
 
+
+/* Reserve images remain pinned inside their original crop. */
+.reserve__media > img { opacity: 0; transition: opacity .55s ease; }
+.reserve__media > img.is-current { opacity: 1; }
+.reserve__media.has-started > img:is(.is-current, .is-leaving) {
+  animation: reserve-zoom-out 3.55s linear both;
+}
+.reserve__media > img.is-leaving { z-index: 1; }
+.reserve__media::after { z-index: 2; }
+.reserve__text { z-index: 3; }
+.reserve__word { display: inline-block; }
+.reserve__text.is-fading .reserve__letter {
+  animation: reserve-letter-out .24s ease forwards;
+  animation-delay: calc(2.2s + var(--letter) * 5ms);
+}
+.reserve__accessible {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@keyframes reserve-zoom-out { from { transform: scale(1.09); } to { transform: scale(1); } }
+@keyframes reserve-letter-out { to { opacity: 0; } }
