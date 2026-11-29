@@ -13,12 +13,16 @@
     <path id="fins" d="M0 0v31m3-31v31m3-31v31"/>
   </defs>
 
+  <g stroke-linecap="butt">
+    <path d="M8 4v6h24V4m4 0v6h24V4m40 0v6h24V4m4 0v6h24V4"/>
+  </g>
+
   <!-- Upper storey and the V-shaped metalwork above the entrance -->
   <use href="#upper-window" x="8" y="21"/>
   <use href="#upper-window" x="36" y="21"/>
   <use href="#upper-window" x="100" y="21"/>
   <use href="#upper-window" x="128" y="21"/>
-  <path d="M65 11v32m30-33v33M73 4l7 39 7-39"/>
+  <path d="M65 4v39M95 4v39M73 4l7 39 7-39"/>
   <path d="M75 28h10v7H75z"/>
   <path fill="currentColor" stroke="none" d="M3 42h154v2H3z"/>
 
@@ -37,6 +41,6 @@
     <path d="M2 78h63v7H5zM95 78h63l-3 7H95z"/>
     <path d="M73 90h14v13H73z"/>
   </g>
-  <path d="M65 44v46m30-46v46M75 54h10v7H75zM80 44l-2 29h4z"/>
+  <path d="M9 85v18m25-18v18m92-18v18m25-18v18M65 44v59m30-59v59M75 54h10v7H75zM80 44l-2 29h4z"/>
   <path d="M70 103V74h20v29M70 86h20m-17-11v7m3-7v7m4-7v7m4-7v7m3-7v7"/>
 </svg>
