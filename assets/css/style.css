@@ -944,6 +944,13 @@ html:has(.photo-lightbox[open]) { overflow: hidden; }
   max-height: calc(100dvh - clamp(80px, 12vw, 180px));
   object-fit: contain;
 }
+@media (prefers-reduced-motion: no-preference) {
+  .photo-lightbox[open] { animation: photo-viewer-in .35s var(--ease) both; }
+  .photo-lightbox[open]::backdrop { animation: photo-viewer-in .35s var(--ease) both; }
+  .photo-lightbox[open] img { animation: photo-viewer-scale .45s var(--ease) both; }
+}
+@keyframes photo-viewer-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes photo-viewer-scale { from { transform: scale(.955); } to { transform: scale(1); } }
 .photo-lightbox .arrow, .photo-lightbox__close {
   position: absolute;
   cursor: pointer;
