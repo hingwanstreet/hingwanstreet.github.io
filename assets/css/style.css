@@ -898,7 +898,58 @@ body:has(.site-header.is-compact) { --header-scale: .75; }
 .arrow:focus-visible { filter: drop-shadow(0 0 3px #000) drop-shadow(0 0 4px var(--peach)); }
 .progress.is-dragging { cursor: grabbing; user-select: none; }
 .features__track { position: relative; scroll-snap-type: none; }
-.features__track.is-dragging { scroll-behavior: auto; }
+.features__track.is-dragging { scroll-behavior: auto; cursor: grabbing; user-select: none; }
+.features__track img { cursor: grab; }
+.features__track.is-dragging img { cursor: grabbing; }
+.suite__track img { cursor: zoom-in; }
+.features__track img:focus-visible, .suite__track img:focus-visible {
+  outline: 2px solid white;
+  outline-offset: -4px;
+}
+
+html:has(.photo-lightbox[open]) { overflow: hidden; }
+.photo-lightbox {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: clamp(16px, 6vw, 90px);
+  border: 0;
+  background: transparent;
+  color: white;
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+.photo-lightbox[open] { display: grid; place-items: center; }
+.photo-lightbox::backdrop { background: rgb(0 0 0 / .92); }
+.photo-lightbox img {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: calc(100dvh - clamp(80px, 12vw, 180px));
+  object-fit: contain;
+}
+.photo-lightbox .arrow, .photo-lightbox__close {
+  position: absolute;
+  cursor: pointer;
+}
+.photo-lightbox .arrow { top: calc(50% - 24px); width: 38px; height: 48px; background-size: 21px auto; }
+.photo-lightbox .arrow--prev { left: 6px; }
+.photo-lightbox .arrow--next { right: 6px; }
+.photo-lightbox__close {
+  top: 12px;
+  right: 12px;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: rgb(0 0 0 / .45);
+  border-radius: 50%;
+  color: inherit;
+  font: 32px/1 sans-serif;
+}
 @media (max-width: 640px) { .progress { margin-top: 4px; } }
 /* Lenis and the native galleries have independent scroll handling. */
 html.lenis, html.lenis body { height: auto; }
