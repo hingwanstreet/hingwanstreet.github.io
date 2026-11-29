@@ -806,6 +806,11 @@ main > :where(section:not(.hero)), .site-footer { position: relative; z-index: 1
   transition-delay: var(--d, 0ms);
   will-change: opacity, transform;
 }
+.anim .suite__info .btn[data-reveal] {
+  transition: color .38s ease-in-out,
+              opacity 1.2s var(--ease) var(--d, 0ms),
+              transform 1.4s var(--ease) var(--d, 0ms);
+}
 .anim [data-reveal="right"] { transform: translate3d(80px, 0, 0); }
 .anim [data-reveal="fade"]  { transform: none; transition-duration: 1.6s; }
 /* Images: curtain wipe up while the photo eases out of a zoom */
