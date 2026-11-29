@@ -230,7 +230,6 @@ h1, h2, h3 { margin: 0; font-weight: 400; }
 }
 .intro__title { margin-bottom: calc(54 * var(--s)); }
 .intro__body { max-width: max(0px, calc(845 * var(--s))); margin: 0 auto; }
-.intro__body p + p { margin-top: calc(14.6 * var(--s)); }
 
 /* ---------- Reserve banner (1870×907, inset 25) ---------- */
 .reserve { padding: 0 var(--gutter); }
@@ -269,6 +268,7 @@ h1, h2, h3 { margin: 0; font-weight: 400; }
 
 /* ---------- Suites ---------- */
 .suites { padding: calc(92 * var(--s)) var(--gutter) 0; }
+.suites__intro { text-align: center; margin: 0 auto clamp(32px, 4vw, 68px); }
 .tabs {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, clamp(140px, 15vw, 270px)));
@@ -636,7 +636,6 @@ h1, h2, h3 { margin: 0; font-weight: 400; }
   .intro { padding: 80px var(--gutter); }
   .intro__title { margin-bottom: 24px; }
   .intro__body { text-align: left; }
-  .intro__body p + p { margin-top: 1em; }
 
   .reserve { padding: 0; }
   .reserve__media { aspect-ratio: 4 / 5; }
@@ -649,6 +648,7 @@ h1, h2, h3 { margin: 0; font-weight: 400; }
   .reserve__text { z-index: 1; left: 16px; right: 16px; width: auto; bottom: 24px; font-size: 23px; line-height: 1.25; }
 
   .suites { padding: 64px 0 0; }
+  .suites__intro { margin-inline: var(--gutter); }
   .suites .label { padding: 0 var(--gutter); }
   .tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 24px var(--gutter) 0; }
   .tabs__btn { font-size: clamp(9px, 3vw, 12.075px); letter-spacing: .06em; padding-bottom: 12px; }
@@ -808,10 +808,19 @@ main > .enquiries { background: var(--grey); }
 /* Images: curtain wipe up while the photo eases out of a zoom */
 /* (clip lives on the <img>, not the observed box — IntersectionObserver ignores fully clipped boxes) */
 .anim [data-reveal="img"] { opacity: 1; transform: none; }
-.anim [data-reveal="img"] img {
+.anim [data-reveal="img"]:not(.suite__gallery) img {
   clip-path: inset(100% 0 0 0);
   transform: scale(1.25);
   transition: clip-path 1.5s cubic-bezier(.7, 0, .2, 1), transform 2.4s var(--ease);
+  transition-delay: var(--d, 0ms);
+}
+.anim .suite__gallery[data-reveal="img"] .suite__track {
+  clip-path: inset(100% 0 0 0);
+  transition: clip-path 1.5s cubic-bezier(.7, 0, .2, 1);
+}
+.anim .suite__gallery[data-reveal="img"] .suite__track img:first-child {
+  transform: scale(1.25);
+  transition: transform 2.4s var(--ease);
   transition-delay: var(--d, 0ms);
 }
 /* Rules draw across */
@@ -819,7 +828,9 @@ main > .enquiries { background: var(--grey); }
 .anim .features.is-in::before { transform: scaleX(1); }
 
 .anim [data-reveal].is-in { opacity: 1; transform: none; }
-.anim [data-reveal="img"].is-in img { clip-path: inset(0 0 0 0); transform: scale(1); }
+.anim [data-reveal="img"]:not(.suite__gallery).is-in img { clip-path: inset(0); transform: scale(1); }
+.anim .suite__gallery[data-reveal="img"].is-in .suite__track { clip-path: inset(0); }
+.anim .suite__gallery[data-reveal="img"].is-in .suite__track img:first-child { transform: scale(1); }
 
 /* the frame only fades in (a transform here would un-pin the photo) */
 .anim .reserve__media[data-reveal] { transform: none; will-change: opacity; }
