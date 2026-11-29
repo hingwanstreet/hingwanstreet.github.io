@@ -256,7 +256,7 @@ h1, h2, h3 { margin: 0; font-weight: 400; }
 .intro__title-break { display: none; }
 @media (min-width: 960px) {
   .intro__title-break { display: inline; }
-  .intro__title:lang(zh), .intro__body p:lang(zh) { white-space: pre-line; }
+  .intro__title:lang(zh), .intro__body p:lang(zh), .suites__intro:lang(zh) { white-space: pre-line; }
 }
 .intro__body { max-width: max(0px, calc(845 * var(--s))); margin: 0 auto; }
 
@@ -550,7 +550,8 @@ h1, h2, h3 { margin: 0; font-weight: 400; }
 /* ---------- Locations ---------- */
 .locations { padding: calc(80 * var(--s)) var(--gutter) 0; text-align: center; }
 .locations__address { font-size: var(--fs-address); margin-top: calc(59.5 * var(--s)); }
-.locations__map { display: block; width: 90%; margin: calc(60.5 * var(--s)) auto calc(-7.5 * var(--s)); }
+.locations__map-viewport { width: 90%; margin: calc(60.5 * var(--s)) auto calc(-7.5 * var(--s)); }
+.locations__map { display: block; }
 .locations__map-art { display: block; position: relative; }
 .locations__map img { width: 100%; }
 .locations__route { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
@@ -727,7 +728,19 @@ h1, h2, h3 { margin: 0; font-weight: 400; }
 
   .locations { padding-top: 56px; }
   .locations__address { margin-top: 16px; font-size: calc(20.7px * var(--display-scale)); }
-  .locations__map { margin: 28px auto 0; }
+  .locations__map-viewport {
+    width: auto;
+    margin: 28px calc(-1 * var(--gutter)) 0;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+  .locations__map-viewport::-webkit-scrollbar { display: none; }
+  .locations__map {
+    /* Keep both the station and the travel times in the opening view on tall phones. */
+    width: clamp(100%, calc((100vh - var(--header-h)) * 1600 / 1112), 225vw);
+    width: clamp(100%, calc((100svh - var(--header-h)) * 1600 / 1112), 225vw);
+  }
 
   .enquiries { padding: 56px var(--gutter) 64px; }
   .enquiries__contact { flex-direction: column; margin-top: 24px; letter-spacing: .04em; }
