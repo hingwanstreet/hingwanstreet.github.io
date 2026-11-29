@@ -30,7 +30,7 @@
     ["— of —",["／","／"]],
     ["Approx.",["約","约"]],
     ["square feet",["平方呎","平方英尺"]],
-    ["plus approx.",["，另設約","，另有约"]],
+    ["Plus approx.",["另設約","另有约"]],
     ["square feet of terrace",["平方呎露台","平方英尺露台"]],
     ["Thoughtfully designed with clean lines and warm textures, our Standard Suite is a quiet sanctuary above the bustling street. An efficient, light-filled layout pairs restful comfort with functional living, making it an effortless home base in the city.",["自然光灑進室內，俐落的線條襯著溫暖的材質。街上是灣仔的熱鬧，回到套房，便有一處安靜的地方歇息。","自然光洒进室内，利落的线条衬着温暖的材质。街上是湾仔的热闹，回到套房，便有一处安静的地方歇息。"]],
     ["A compact, smartly planned retreat with everything you need for city living. Equipped with fridge and microwave oven, the Mini Suite offers comfort and convenience at the heart of Wan Chai.",["小巧的套房，日常起居所需都已備妥。房內設有雪櫃和微波爐，早出晚歸，也能按自己的時間用餐。","套房小巧，日常起居所需都已备好。房内配有冰箱和微波炉，早出晚归，也能按自己的时间用餐。"]],
