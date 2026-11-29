@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 108" fill="none"
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 14 160 92" fill="none"
      color="#a38a60" stroke="currentColor" stroke-width="1.15" stroke-linejoin="round">
   <defs>
     <g id="upper-window">
@@ -12,11 +12,7 @@
     <path id="fins" d="M0 0v31m3-31v31m3-31v31"/>
   </defs>
 
-  <g stroke-linecap="butt">
-    <path d="M8 4v6h24V4m4 0v6h24V4m40 0v6h24V4m4 0v6h24V4"/>
-  </g>
-
-  <!-- Upper storey and the V-shaped metalwork above the entrance -->
+<!-- Upper storey and the V-shaped metalwork above the entrance -->
   <use href="#upper-window" x="8" y="21"/>
   <use href="#upper-window" x="36" y="21"/>
   <use href="#upper-window" x="100" y="21"/>
