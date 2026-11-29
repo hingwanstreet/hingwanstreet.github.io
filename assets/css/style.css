@@ -229,7 +229,7 @@ h1, h2, h3 { margin: 0; font-weight: 400; }
   /* Keep the frame bottom halfway down the neon lettering in the source photograph. */
   --photo-height: max(128%, calc(100vw * 1950 / 2967));
   height: var(--photo-height);
-  top: calc(100% - var(--photo-height) * .916);
+  top: calc(100% - var(--photo-height) * .92);
   object-position: 50% 50%;
 }
 
@@ -785,13 +785,13 @@ main > :where(section:not(.hero)), .site-footer { position: relative; z-index: 1
 
 /* Hero image waits for the intro, then fades in and zooms very slowly in place */
 .anim .hero img {
-  transform-origin: 50% 91.6%;
+  transform-origin: 50% 92%;
   opacity: 0;
   transition: opacity 1.6s var(--ease);
 }
 .anim.st-image .hero img {
   opacity: 1;
-  animation: hero-zoom 28s var(--ease-slow) both;
+  animation: hero-zoom 16s var(--ease-slow) both;
 }
 
 @media (prefers-reduced-motion: no-preference) {
