@@ -107,7 +107,7 @@
     ["Bathroom",["浴室","浴室"]],
     ["Wall clock detail",["掛牆時鐘細節","挂钟细节"]],
     ["Open 7 Hing Wan Street in Google Maps",["在 Google 地圖開啟慶雲街7號","在 Google 地图打开庆云街7号"]],
-    ["Location map: 6 minutes walk to Wan Chai MTR, 15 minutes to Pacific Place; 5 minutes to Admiralty, 10 minutes to Central and Causeway Bay by transport",["位置地圖：步行6分鐘到港鐵灣仔站，15分鐘到太古廣場；乘車5分鐘到金鐘，10分鐘到中環及銅鑼灣。","位置地图：步行6分钟到港铁湾仔站，15分钟到太古广场；乘车5分钟到金钟，10分钟到中环及铜锣湾。"]],
+    ["Map of 7 Hing Wan Street, Hopewell Centre II and Victoria Harbour. Walk 6 minutes to Wan Chai MTR or 15 minutes to Pacific Place. By transport, 5 minutes to Admiralty and 10 minutes to Central or Causeway Bay.",["慶雲街7號、合和中心二期及維多利亞港地圖。步行約6分鐘到灣仔港鐵站，15分鐘到太古廣場。乘車約5分鐘到金鐘，10分鐘到中環或銅鑼灣。","庆云街7号、合和中心二期及维多利亚港地图。步行约6分钟到湾仔港铁站，15分钟到太古广场。乘车约5分钟到金钟，10分钟到中环或铜锣湾。"]],
     ["Features photo gallery",["特色及設備相片集","特色及设施照片集"]]
   ]);
 
@@ -148,6 +148,8 @@
   });
 
   var languageSwitches = Array.from(document.querySelectorAll('.language-switch'));
+  var locationMap = document.querySelector('.locations__map img');
+  copyBindings.push(function () { locationMap.src = 'assets/img/location-map-' + language + '.webp'; });
   function setDropdown(control, open) {
     control.querySelector('.language-switch__toggle').setAttribute('aria-expanded', String(open));
     control.querySelector('.language-switch__options').inert = !open;
