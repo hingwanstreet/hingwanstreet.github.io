@@ -324,8 +324,13 @@
     var pointerDown = false;
     var featureTrack = track.classList.contains('features__track');
 
+    function scrollLimit() {
+      return Math.max(0, track.scrollWidth - track.clientWidth);
+    }
     function position(index) {
-      return featureTrack ? photos[index].offsetLeft - photos[0].offsetLeft : index * track.clientWidth;
+      if (!featureTrack) return index * track.clientWidth;
+      var limit = scrollLimit();
+      return index === photos.length - 1 ? limit : Math.min(photos[index].offsetLeft - photos[0].offsetLeft, limit);
     }
     function nearest() {
       return photos.reduce(function (best, photo, index) {
@@ -333,18 +338,11 @@
       }, 0);
     }
     function update() {
-      var max = Math.max(0, track.scrollWidth - track.clientWidth);
+      var max = scrollLimit();
       var current = targetIndex === null ? nearest() : targetIndex;
-      prev.disabled = current === 0 && track.scrollLeft <= 2;
-      next.disabled = current === photos.length - 1 && track.scrollLeft >= max - 2;
+      prev.disabled = (featureTrack || current === 0) && track.scrollLeft <= 2;
+      next.disabled = (featureTrack || current === photos.length - 1) && track.scrollLeft >= max - 2;
       if (onUpdate) onUpdate(max);
-    }
-    function measure() {
-      if (featureTrack) {
-        var last = photos[photos.length - 1];
-        track.style.setProperty('--gallery-tail', Math.max(0, track.clientWidth - last.getBoundingClientRect().width + 1) + 'px');
-      }
-      update();
     }
     function cancelTravel() {
       cancelAnimationFrame(frameId);
@@ -352,9 +350,9 @@
       targetIndex = null;
       track.classList.remove('is-sliding');
     }
-    function goTo(index) {
+    function goTo(index, instant) {
       cancelTravel();
-      if (reducedMotion.matches) {
+      if (instant || reducedMotion.matches) {
         track.scrollLeft = position(index);
         update();
         return;
@@ -372,35 +370,39 @@
       }
       frameId = requestAnimationFrame(advance);
     }
-    function step(direction) {
-      var current = targetIndex === null ? nearest() : targetIndex;
-      if (featureTrack && targetIndex === null) {
-        var left = track.scrollLeft;
+    function move(direction) {
+      if (featureTrack) {
+        var left = targetIndex === null ? track.scrollLeft : position(targetIndex);
         var nextIndex = direction > 0
           ? photos.findIndex(function (photo, index) { return position(index) > left + 2; })
           : photos.findLastIndex(function (photo, index) { return position(index) < left - 2; });
         if (nextIndex !== -1) goTo(nextIndex);
       } else {
+        var current = targetIndex === null ? nearest() : targetIndex;
         var index = Math.max(0, Math.min(photos.length - 1, current + direction));
         if (index !== current) goTo(index);
       }
-      schedule();
     }
     function schedule() {
       clearTimeout(timer);
       if (!autoplay || !visible || document.hidden || reducedMotion.matches || pointerDown) return;
       timer = setTimeout(function () {
         if (!autoplay.querySelector(':focus-visible')) {
-          var current = nearest();
-          if (current === photos.length - 1) autoDirection = -1;
-          else if (current === 0) autoDirection = 1;
-          goTo(current + autoDirection);
+          if (featureTrack) {
+            if (track.scrollLeft >= scrollLimit() - 2) goTo(0, true);
+            else move(1);
+          } else {
+            var current = nearest();
+            if (current === photos.length - 1) autoDirection = -1;
+            else if (current === 0) autoDirection = 1;
+            goTo(current + autoDirection);
+          }
         }
         schedule();
       }, galleryInterval);
     }
-    prev.addEventListener('click', function () { step(-1); });
-    next.addEventListener('click', function () { step(1); });
+    prev.addEventListener('click', function () { move(-1); schedule(); });
+    next.addEventListener('click', function () { move(1); schedule(); });
     track.addEventListener('scroll', update, { passive: true });
     track.addEventListener('wheel', function (event) {
       if (event.deltaX || event.shiftKey) { cancelTravel(); schedule(); }
@@ -416,10 +418,9 @@
     track.addEventListener('gallerydragstart', function () { cancelTravel(); pointerDown = true; schedule(); });
     track.addEventListener('gallerydragend', release);
     if ('ResizeObserver' in window) {
-      var sizes = new ResizeObserver(measure);
+      var sizes = new ResizeObserver(update);
       sizes.observe(track);
-      if (featureTrack) sizes.observe(photos[photos.length - 1]);
-    } else window.addEventListener('resize', measure);
+    } else window.addEventListener('resize', update);
     if (autoplay && 'IntersectionObserver' in window) {
       new IntersectionObserver(function (entries) {
         visible = entries[0].intersectionRatio >= 0.25;
@@ -428,8 +429,8 @@
       document.addEventListener('visibilitychange', schedule);
       reducedMotion.addEventListener('change', schedule);
     }
-    measure();
-    return measure;
+    update();
+    return update;
   }
 
   var galleryUpdaters = [];
