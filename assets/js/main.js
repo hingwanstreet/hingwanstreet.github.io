@@ -894,7 +894,9 @@
       var vh = window.innerHeight;
       if (hero) {
         var h = hero.offsetHeight || 1;
-        hero.style.setProperty('--hero-dim', Math.min(window.scrollY / h, 1) * 0.35);
+        var progress = Math.max(0, Math.min(window.scrollY / h, 1));
+        hero.style.setProperty('--hero-shift', (progress * Math.min(h * .06, 42)) + 'px');
+        hero.style.setProperty('--hero-dim', progress * .35);
       }
     }
     function onTick() { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }
