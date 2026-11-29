@@ -242,6 +242,7 @@ h1, h2, h3 { margin: 0; font-weight: 400; }
 .intro__title-break { display: none; }
 @media (min-width: 960px) {
   .intro__title-break { display: inline; }
+  .intro__body p:lang(zh) { white-space: pre-line; }
 }
 .intro__body { max-width: max(0px, calc(845 * var(--s))); margin: 0 auto; }
 
