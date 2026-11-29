@@ -133,10 +133,16 @@
   }
   var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   for (let node = walker.nextNode(); node; node = walker.nextNode()) {
-    if (!node.parentElement.closest('script, style, svg, .language-switch, .reserve__text')) {
+    if (!node.parentElement.closest('script, style, svg, .language-switch, .reserve__text, .intro__title')) {
       bindCopy(node.nodeValue, function (value) { node.nodeValue = value; });
     }
   }
+  var introTitle = document.querySelector('.intro__title');
+  var englishIntroTitle = Array.from(introTitle.childNodes);
+  bindCopy(introTitle.textContent, function (value) {
+    if (language === 'en') introTitle.replaceChildren(...englishIntroTitle);
+    else introTitle.textContent = value;
+  });
   bindCopy(document.title, function (value) { document.title = value; });
   document.querySelectorAll('[alt], [aria-label], meta[name="description"]').forEach(function (element) {
     if (element.closest('.language-switch') || element.matches('.nav-toggle')) return;
