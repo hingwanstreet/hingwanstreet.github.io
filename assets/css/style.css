@@ -23,16 +23,16 @@
   --f-body: "Montserrat", "Helvetica Neue", Arial, sans-serif;
 
   /* Type scale (PSD pt ÷ 2) with readable floors */
-  --fs-display: max(24px, calc(42 * var(--s)));    /* Aboreto 84.1 */
-  --fs-address: max(17px, calc(28 * var(--s)));    /* Aboreto 56.1 */
-  --fs-cta:     max(14px, calc(22.4 * var(--s)));  /* Aboreto 44.8 */
-  --fs-label:   max(14px, calc(19.6 * var(--s)));  /* Montserrat Bold 39.2, +100 */
-  --fs-sizeline:max(13px, calc(16.8 * var(--s)));  /* Montserrat Medium 33.6 */
-  --fs-body:    max(13px, calc(15.4 * var(--s)));  /* Montserrat SemiBold 30.8 */
-  --fs-tab:     max(11px, calc(14 * var(--s)));    /* Montserrat Bold 28 */
-  --fs-small:   max(11px, calc(12.6 * var(--s)));  /* Montserrat 25.2 */
-  --fs-nav:     max(10px, calc(11.2 * var(--s)));  /* Montserrat Bold 22.4, +150 */
-  --fs-micro:   max(9px,  calc(9.8 * var(--s)));   /* Montserrat 19.6 */
+  --fs-display: calc(max(24px, calc(42 * var(--s))) * 1.15);    /* Aboreto 84.1 */
+  --fs-address: calc(max(17px, calc(28 * var(--s))) * 1.15);    /* Aboreto 56.1 */
+  --fs-cta:     calc(max(14px, calc(22.4 * var(--s))) * 1.15);  /* Aboreto 44.8 */
+  --fs-label:   calc(max(14px, calc(19.6 * var(--s))) * 1.15);  /* Montserrat Bold 39.2, +100 */
+  --fs-sizeline:calc(max(13px, calc(16.8 * var(--s))) * 1.15);  /* Montserrat Medium 33.6 */
+  --fs-body:    calc(max(13px, calc(15.4 * var(--s))) * 1.15);  /* Montserrat SemiBold 30.8 */
+  --fs-tab:     calc(max(11px, calc(14 * var(--s))) * 1.15);    /* Montserrat Bold 28 */
+  --fs-small:   calc(max(11px, calc(12.6 * var(--s))) * 1.15);  /* Montserrat 25.2 */
+  --fs-nav:     calc(max(10px, calc(11.2 * var(--s))) * 1.15);  /* Montserrat Bold 22.4, +150 */
+  --fs-micro:   calc(max(9px,  calc(9.8 * var(--s))) * 1.15);   /* Montserrat 19.6 */
 
   --gutter: max(16px, calc(25 * var(--s)));
   --header-h: max(64px, calc(105 * var(--s)));
@@ -179,7 +179,7 @@ h1, h2, h3 { margin: 0; font-weight: 400; }
 .mobile-menu[hidden] { display: none; }
 .mobile-menu a {
   font-weight: 700;
-  font-size: 13px;
+  font-size: 14.95px;
   letter-spacing: .15em;
   text-transform: uppercase;
   text-decoration: none;
@@ -484,7 +484,7 @@ h1, h2, h3 { margin: 0; font-weight: 400; }
   top: 15.2%;
   left: 47.8%;
   font-weight: 800;
-  font-size: max(8px, calc(11.2 * var(--s)));
+  font-size: calc(max(8px, calc(11.2 * var(--s))) * 1.15);
   letter-spacing: .02em;
   line-height: 1;
   text-transform: uppercase;
@@ -632,12 +632,12 @@ h1, h2, h3 { margin: 0; font-weight: 400; }
     background: linear-gradient(to bottom, transparent, rgba(0,0,0,.45));
     pointer-events: none;
   }
-  .reserve__text { z-index: 1; left: 16px; right: 16px; width: auto; bottom: 24px; font-size: 20px; line-height: 1.25; }
+  .reserve__text { z-index: 1; left: 16px; right: 16px; width: auto; bottom: 24px; font-size: 23px; line-height: 1.25; }
 
   .suites { padding: 64px 0 0; }
   .suites .label { padding: 0 var(--gutter); }
   .tabs { gap: 0; justify-content: space-between; margin: 24px var(--gutter) 0; }
-  .tabs__btn { flex: 1; font-size: 10.5px; letter-spacing: .06em; padding-bottom: 12px; }
+  .tabs__btn { flex: 1; font-size: 12.075px; letter-spacing: .06em; padding-bottom: 12px; }
   .suite__track { aspect-ratio: 4 / 3; }
   .suite__count { margin-left: var(--gutter); margin-top: 10px; }
   .suite__info { padding: 32px var(--gutter) 8px; }
@@ -662,12 +662,12 @@ h1, h2, h3 { margin: 0; font-weight: 400; }
   .amenities__lead { margin-top: 20px; }
   .amenities__grid { margin: 48px 0 0; grid-template-columns: 1fr 1fr; column-gap: 12px; row-gap: 44px; }
   .amen-icon { margin-bottom: 16px; }
-  .amenities__grid p { font-size: 12.5px; line-height: 1.3; }
+  .amenities__grid p { font-size: 14.375px; line-height: 1.3; }
   .amenities__grid p br { display: none; }
-  .amenities__grid small { margin-top: 8px; font-size: 11px; }
+  .amenities__grid small { margin-top: 8px; font-size: 12.65px; }
 
   .locations { padding-top: 56px; }
-  .locations__address { margin-top: 16px; font-size: 18px; }
+  .locations__address { margin-top: 16px; font-size: 20.7px; }
   .locations__map { width: auto; margin: 28px calc(var(--gutter) * -1) 0; }
 
   .enquiries { padding: 56px var(--gutter) 64px; }
@@ -686,7 +686,7 @@ h1, h2, h3 { margin: 0; font-weight: 400; }
     width: 92px;
     right: 14px;
     bottom: calc(14px + env(safe-area-inset-bottom));
-    font-size: 12px;
+    font-size: 13.8px;
     line-height: 1.4;
   }
 }
@@ -861,4 +861,30 @@ main > .enquiries { background: var(--grey); }
   *, *::before, *::after { transition: none !important; animation: none !important; }
   .hero { position: relative; top: 0; }
 }
+
+
+/* Interactive header keeps its original layout slot to avoid scroll jumps. */
+ .header-slot { height: var(--header-h); position: sticky; top: 0; z-index: 50; pointer-events: none; }
+.header-slot .site-header { pointer-events: auto; top: 0; position: absolute; width: 100%; }
+
+.site-header { height: var(--header-h); margin-bottom: 0; transition: height .35s var(--ease), margin-bottom .35s var(--ease), box-shadow .3s; }
+.site-header.is-compact { height: calc(var(--header-h) * .75); margin-bottom: 0; }
+.site-header.is-compact .nav__logo img { transform: scale(.75); }
+.nav__logo img { transform-origin: center; transition: transform .35s var(--ease); }
+/* Keep the thin visual rule, with 44px of pointer/touch space around it. */
+.progress { height: 44px; margin-top: calc(70 * var(--s) - 20px); background: transparent; cursor: grab; touch-action: pan-y; }
+.progress::before { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: max(3px, calc(5 * var(--s))); transform: translateY(-50%); background: var(--bar-track); }
+.progress__bar { top: 50%; bottom: auto; height: max(3px, calc(5 * var(--s))); transform: translateY(-50%); transition: none; pointer-events: none; }
+.progress:focus-visible { outline: 2px solid var(--peach-dark); outline-offset: 3px; }
+.progress.is-dragging { cursor: grabbing; user-select: none; }
+.features__track { scroll-snap-type: none; }
+.features__track.is-dragging { scroll-behavior: auto; }
+@media (max-width: 640px) { .progress { margin-top: 4px; } }
+/* Lenis and the native galleries have independent scroll handling. */
+html.lenis, html.lenis body { height: auto; }
+html.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: clip; }
+.lenis.lenis-smooth iframe { pointer-events: none; }
+
+
 
