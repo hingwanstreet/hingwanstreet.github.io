@@ -1105,15 +1105,17 @@ html.lenis.lenis-smooth { scroll-behavior: auto !important; }
   background: transparent;
 }
 .language-switch__code { min-width: 1.4em; text-align: center; font-size: 9px; font-weight: 500; }
+.language-switch__code:lang(en) { text-box: trim-both cap alphabetic; }
 .language-switch__chevron {
-  width: 5px;
+  width: 8px;
   height: 5px;
-  border-right: 1px solid;
-  border-bottom: 1px solid;
-  transform: translateY(-1px) rotate(45deg);
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
   transition: transform .25s var(--ease);
 }
-.language-switch.is-open .language-switch__chevron { transform: translateY(2px) rotate(225deg); }
+.language-switch.is-open .language-switch__chevron { transform: rotate(180deg); }
 .language-switch__options {
   position: absolute;
   top: calc(100% + 4px);
