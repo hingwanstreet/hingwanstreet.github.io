@@ -1142,3 +1142,11 @@ html[lang^="zh"] .gate__form :is(input, button), html[lang^="zh"] .gate__soon { 
   /* Center the copy against the photo, excluding the counter underneath. */
   .suite__info { margin-bottom: calc(11 * var(--s) + 1.333 * var(--fs-small)); }
 }
+
+.intro .intro__title { margin-bottom: clamp(16px, 1.4vw, 28px); }
+.intro__facade {
+  display: block;
+  width: clamp(70px, 5.7vw, 124px);
+  height: auto;
+  margin: 0 auto clamp(20px, 1.65vw, 34px);
+}
