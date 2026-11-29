@@ -216,10 +216,13 @@ h1, h2, h3 { margin: 0; font-weight: 400; }
 /* ---------- Hero (visible area 1920×895 under header) ---------- */
 /* First screen = full image. Grows with the window up to 1150px tall;
    only on taller screens does the next section start to show. */
-.hero img {
-  width: 100%;
+.hero {
   height: calc(min(100vh, 1150px) - var(--header-h));
   height: calc(min(100svh, 1150px) - var(--header-h));
+}
+.hero img {
+  width: 100%;
+  height: 100%;
   object-fit: cover;
   object-position: 50% 35%;
 }
@@ -730,10 +733,9 @@ h1, h2, h3 { margin: 0; font-weight: 400; }
    ========================================================= */
 :root { --ease: cubic-bezier(.2, .7, .2, 1); --ease-slow: cubic-bezier(.25, .6, .3, 1); }
 
-/* Hero: sticks under the header while the page slides over it */
+/* The frame scrolls with the page. Only the photo moves inside it. */
 .hero {
-  position: sticky;
-  top: var(--visible-header-h, var(--header-h));
+  position: relative;
   z-index: 0;
   overflow: hidden;
 }
@@ -784,6 +786,16 @@ main > :where(section:not(.hero)), .site-footer { position: relative; z-index: 1
 .anim.st-image .hero img {
   opacity: 1;
   animation: hero-zoom 28s var(--ease-slow) both;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .anim .hero img {
+    position: absolute;
+    left: 0;
+    top: max(-6%, -42px);
+    height: calc(100% + min(6%, 42px));
+    translate: 0 var(--hero-shift, 0px);
+  }
 }
 
 /* Header items drop in (uses `translate` so existing transforms stay intact) */
@@ -901,11 +913,11 @@ main > :where(section:not(.hero)), .site-footer { position: relative; z-index: 1
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
-  .hero { position: relative; top: 0; }
+
 }
 
 
-/* The header and sticky hero share the same animated edge while the header's layout slot stays fixed. */
+/* The header shrinks within its original layout slot. */
 @property --header-scale {
   syntax: "<number>";
   inherits: true;
