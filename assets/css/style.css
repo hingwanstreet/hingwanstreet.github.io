@@ -424,26 +424,31 @@ h1, h2, h3 { margin: 0; font-weight: 400; }
 .features__sub strong { font-weight: 700; }
 .features__sub + .dash-list { margin-top: 0; }
 
-.features__gallery { position: relative; min-width: 0; padding-top: calc(4.5 * var(--s)); }
+.features__gallery {
+  --feature-photo-height: calc(626.5 * var(--s));
+  --feature-arrow-offset: calc(72.5 * var(--s));
+  position: relative;
+  min-width: 0;
+  padding-top: calc(4.5 * var(--s));
+}
 .features__track {
   display: flex;
   gap: calc(8.5 * var(--s));
   overflow-x: auto;
   scroll-snap-type: x mandatory;
   scrollbar-width: none;
-  height: calc(626.5 * var(--s));
+  height: calc(1.2 * var(--feature-photo-height));
 }
 .features__track::-webkit-scrollbar { display: none; }
 .features__track img {
   flex: 0 0 auto;
   height: 100%;
-  width: auto;
-  aspect-ratio: 937.5 / 626.5;
+  width: calc(var(--feature-photo-height) * 937.5 / 626.5);
   object-fit: cover;
   scroll-snap-align: start;
 }
-.features__track img.is-portrait { aspect-ratio: 420.5 / 626.5; }
-.features__gallery .arrow { top: calc(554 * var(--s)); }
+.features__track img.is-portrait { width: calc(var(--feature-photo-height) * 420.5 / 626.5); }
+.features__gallery .arrow { top: calc(1.2 * var(--feature-photo-height) - var(--feature-arrow-offset)); }
 .features__gallery .arrow--next { right: calc(29.5 * var(--s)); }
 .features__gallery .arrow--prev { left: calc(15 * var(--s)); }
 .progress {
@@ -613,8 +618,7 @@ h1, h2, h3 { margin: 0; font-weight: 400; }
   .suite__info { padding: 40px var(--gutter) 8px; }
 
   .features__grid { grid-template-columns: 1fr; row-gap: 40px; }
-  .features__track { height: 420px; }
-  .features__gallery .arrow { top: calc(420px - 80px); }
+  .features__gallery { --feature-photo-height: 420px; --feature-arrow-offset: 80px; }
   .amenities__grid { margin-left: 0; margin-right: 0; grid-template-columns: repeat(3, 31%); }
 }
 
@@ -661,8 +665,7 @@ h1, h2, h3 { margin: 0; font-weight: 400; }
   .features { padding: 96px var(--gutter) 56px; }
   .features::before { top: 56px; }
   .features__grid { margin-top: 24px; }
-  .features__track { height: 300px; }
-  .features__gallery .arrow { top: calc(300px - 70px); }
+  .features__gallery { --feature-photo-height: 300px; --feature-arrow-offset: 70px; }
   .dash-list { margin-top: 20px; }
   .dash-list li, .features__note, .features__sub { margin-bottom: 10px; }
   .features__note { margin-bottom: 28px; }
@@ -895,12 +898,6 @@ body:has(.site-header.is-compact) { --header-scale: .75; }
 .arrow:focus-visible { filter: drop-shadow(0 0 3px #000) drop-shadow(0 0 4px var(--peach)); }
 .progress.is-dragging { cursor: grabbing; user-select: none; }
 .features__track { position: relative; scroll-snap-type: none; }
-/* Enough room for the final image to reach the left edge at any width. */
-.features__track::after {
-  content: "";
-  flex: 0 0 var(--gallery-tail, 0px);
-  margin-inline-start: calc(-8.5 * var(--s));
-}
 .features__track.is-dragging { scroll-behavior: auto; }
 @media (max-width: 640px) { .progress { margin-top: 4px; } }
 /* Lenis and the native galleries have independent scroll handling. */
