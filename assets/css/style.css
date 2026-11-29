@@ -1104,7 +1104,7 @@ html.lenis.lenis-smooth { scroll-behavior: auto !important; }
   border: 0;
   background: transparent;
 }
-.language-switch__code { min-width: 1.4em; text-align: center; }
+.language-switch__code { min-width: 1.4em; text-align: center; font-size: 9px; font-weight: 500; }
 .language-switch__chevron {
   width: 5px;
   height: 5px;
