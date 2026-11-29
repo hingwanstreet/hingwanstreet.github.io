@@ -790,8 +790,8 @@
 
     // [selector, reveal type, stagger ms, group-size for stagger reset]
     var plan = [
-      ['.intro__title', ''],
-      ['.intro__body p, .suites__intro', ''],
+      ['.intro__content', ''],
+      ['.suites__intro', ''],
       ['.reserve__media', 'fade'],
       ['.reserve__text', '', 0, 0, 500],
       ['.suites > .label', ''],
