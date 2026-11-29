@@ -520,18 +520,32 @@
   document.querySelectorAll('.features__track').forEach(function (track) {
     var pointerId = null;
     var startX, startScroll;
+    var lastX, lastMove, velocity;
+    var glideFrame = 0;
     var dragged = false;
+    function stopGlide() {
+      cancelAnimationFrame(glideFrame);
+      glideFrame = 0;
+    }
+    track.closest('[data-carousel]').addEventListener('pointerdown', stopGlide, true);
+    track.addEventListener('wheel', stopGlide, { passive: true });
     track.addEventListener('pointerdown', function (e) {
       if (!e.isPrimary || e.button !== 0) return;
       dragged = false;
       if (e.pointerType === 'touch') return;
       pointerId = e.pointerId;
-      startX = e.clientX;
+      startX = lastX = e.clientX;
       startScroll = track.scrollLeft;
+      lastMove = e.timeStamp;
+      velocity = 0;
     });
     window.addEventListener('pointermove', function (e) {
       if (e.pointerId !== pointerId) return;
       var delta = e.clientX - startX;
+      var elapsed = Math.max(16, e.timeStamp - lastMove);
+      velocity = velocity * .35 + ((lastX - e.clientX) / elapsed) * .65;
+      lastX = e.clientX;
+      lastMove = e.timeStamp;
       if (!dragged) {
         if (Math.abs(delta) < 6) return;
         dragged = true;
@@ -544,6 +558,18 @@
       if (e.pointerId !== pointerId) return;
       pointerId = null;
       track.classList.remove('is-dragging');
+      if (!dragged || e.type !== 'pointerup' || reducedMotion.matches || e.timeStamp - lastMove > 85) return;
+      var origin = track.scrollLeft;
+      var distance = Math.max(-180, Math.min(180, velocity * 150));
+      var target = Math.max(0, Math.min(track.scrollWidth - track.clientWidth, origin + distance));
+      if (Math.abs(target - origin) < 4) return;
+      var start = performance.now();
+      function glide(now) {
+        var progress = Math.min(1, (now - start) / 320);
+        track.scrollLeft = origin + (target - origin) * (1 - Math.pow(1 - progress, 3));
+        glideFrame = progress < 1 ? requestAnimationFrame(glide) : 0;
+      }
+      glideFrame = requestAnimationFrame(glide);
     }
     window.addEventListener('pointerup', finishDrag);
     window.addEventListener('pointercancel', finishDrag);
