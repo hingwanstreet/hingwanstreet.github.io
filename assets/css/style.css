@@ -932,3 +932,76 @@ html.lenis.lenis-smooth { scroll-behavior: auto !important; }
 }
 @keyframes reserve-zoom-out { from { transform: scale(1.09); } to { transform: scale(1); } }
 @keyframes reserve-letter-in { from { opacity: 0; } to { opacity: 1; } }
+
+/* Header language chooser */
+.language-switch {
+  position: absolute;
+  z-index: 3;
+  top: 2px;
+  right: max(12px, calc(28.5 * var(--s)));
+  color: var(--ink);
+  font: 700 10px/1.2 var(--f-body);
+}
+.language-switch__toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 30px;
+  min-height: 21px;
+  padding: 0 2px;
+  border: 0;
+  background: transparent;
+}
+.language-switch__code { min-width: 1.4em; text-align: center; border-bottom: 1px solid currentColor; padding-bottom: 1px; }
+.language-switch__chevron {
+  width: 5px;
+  height: 5px;
+  border-right: 1px solid;
+  border-bottom: 1px solid;
+  transform: translateY(-1px) rotate(45deg);
+  transition: transform .25s var(--ease);
+}
+.language-switch.is-open .language-switch__chevron { transform: translateY(2px) rotate(225deg); }
+.language-switch__options {
+  position: absolute;
+  top: calc(100% + 4px);
+  right: 0;
+  display: grid;
+  min-width: 108px;
+  padding: 4px;
+  background: #fff;
+  color: #262626;
+  border: 1px solid #e7e2df;
+  box-shadow: 0 6px 18px rgb(0 0 0 / .07);
+  opacity: 0;
+  transform: translateY(-6px) scaleY(.94);
+  transform-origin: top right;
+  pointer-events: none;
+  transition: opacity .24s ease, transform .28s var(--ease);
+}
+.language-switch.is-open .language-switch__options { opacity: 1; transform: none; pointer-events: auto; }
+.language-switch__options button {
+  min-height: 34px;
+  padding: 6px 10px;
+  border: 0;
+  background: transparent;
+  text-align: start;
+  white-space: nowrap;
+  font: 500 12px/1.3 var(--f-body);
+}
+.language-switch__options button:hover,
+.language-switch__options button:focus-visible,
+.language-switch__options button[aria-pressed="true"] { background: #f3eeec; }
+.anim:not(.st-menu) .site-header .language-switch { visibility: hidden; }
+.gate .language-switch { top: max(16px, env(safe-area-inset-top)); color: #fff; }
+
+:lang(zh-Hant) { --f-body: "Noto Sans CJK HK", "Microsoft JhengHei", "PingFang HK", sans-serif; --f-display: "Noto Serif CJK HK", "Songti TC", "MingLiU", serif; }
+:lang(zh-Hans) { --f-body: "Noto Sans CJK SC", "Microsoft YaHei", "PingFang SC", sans-serif; --f-display: "Noto Serif CJK SC", "Songti SC", "SimSun", serif; }
+html[lang^="zh"] .gate__form :is(input, button), html[lang^="zh"] .gate__soon { font-family: var(--f-body); }
+
+@media (max-width: 900px) {
+  .site-header .language-switch { top: 50%; left: 12px; right: auto; transform: translateY(-50%); }
+  .site-header .language-switch__toggle { min-width: 44px; min-height: 44px; }
+  .site-header .language-switch__options { left: 0; right: auto; transform-origin: top left; }
+}
