@@ -342,6 +342,7 @@ h1, h2, h3 { margin: 0; font-weight: 400; }
   text-transform: uppercase;
 }
 .suite__size strong { font-weight: 700; }
+.suite__size--terrace { font-size: var(--fs-body); }
 .suite__desc { max-width: max(0px, calc(572 * var(--s))); margin: calc(41 * var(--s)) auto 0; }
 .suite__incl {
   margin-top: calc(74 * var(--s));
