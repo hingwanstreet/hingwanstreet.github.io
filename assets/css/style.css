@@ -280,7 +280,7 @@ h1, h2, h3 { margin: 0; font-weight: 400; }
   justify-content: center;
   justify-items: center;
   gap: clamp(12px, 2vw, 32px);
-  margin-top: calc(38 * var(--s));
+  margin-top: calc(38 * var(--s) + 12px);
   border-bottom: 1.5px solid var(--black);
 }
 .tabs__btn {
@@ -672,7 +672,7 @@ h1, h2, h3 { margin: 0; font-weight: 400; }
   .suites { padding: 64px 0 0; }
   .suites__intro { margin-inline: var(--gutter); }
   .suites .label { padding: 0 var(--gutter); }
-  .tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 24px var(--gutter) 0; }
+  .tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 32px var(--gutter) 0; }
   .tabs__btn { font-size: clamp(9px, 3vw, 12.075px); letter-spacing: .06em; padding-bottom: 12px; }
   .suite__track { aspect-ratio: 10 / 9; }
   .suite__count { margin-left: var(--gutter); margin-top: 10px; }
@@ -991,6 +991,26 @@ html:has(.photo-lightbox[open]) { overflow: hidden; }
   color: inherit;
   font: 32px/1 sans-serif;
 }
+.plan-lightbox { padding: clamp(12px, 3vw, 36px); }
+.plan-lightbox__content {
+  display: flex;
+  flex-direction: column;
+  width: min(100%, 860px);
+  max-height: 100%;
+  min-height: 0;
+}
+.plan-lightbox__toolbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 12px;
+}
+.plan-lightbox__toolbar h2 { margin-right: auto; font-size: var(--fs-body); }
+.plan-lightbox__download { min-width: 0; height: 44px; padding-inline: 14px; font-size: var(--fs-micro); white-space: nowrap; }
+.plan-lightbox .photo-lightbox__close { position: static; flex: 0 0 44px; }
+.plan-lightbox__pages { min-height: 0; overflow: auto; overscroll-behavior: contain; }
+.plan-lightbox__pages img { width: 100%; max-height: none; background: #fff; }
+.plan-lightbox__pages img + img { margin-top: 12px; }
 @media (max-width: 640px) { .progress { margin-top: 4px; } }
 /* Lenis and the native galleries have independent scroll handling. */
 html.lenis, html.lenis body { height: auto; }
@@ -1004,7 +1024,7 @@ html.lenis.lenis-smooth { scroll-behavior: auto !important; }
 /* Reserve images remain pinned inside their original crop. */
 .reserve__media > img { opacity: 0; }
 .reserve__media > img.is-current { opacity: 1; }
-.reserve__media { --reserve-hold: 6s; --reserve-fade: 1.4s; }
+.reserve__media { --reserve-hold: 5s; --reserve-fade: 1.4s; }
 .reserve__media.has-started > img.is-current {
   animation: reserve-zoom-out calc(var(--reserve-hold) + var(--reserve-fade) + .15s) linear both,
              reserve-hold var(--reserve-hold) linear both;
