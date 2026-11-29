@@ -873,8 +873,6 @@ main > :where(section:not(.hero)), .site-footer { position: relative; z-index: 1
 /* Gentle hovers */
 .features__track img, .suite__track img { transition: filter .6s var(--ease); }
 .features__track img:hover { filter: brightness(1.06); }
-.locations__map-art { transition: transform 1.2s var(--ease); }
-.locations__map:hover .locations__map-art { transform: scale(1.015); }
 .amen-icon img { transition: transform .6s var(--ease); }
 .amenities__grid li:hover .amen-icon img { transform: translateY(-4px); }
 .nav__link::after {
