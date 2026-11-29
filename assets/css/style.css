@@ -519,7 +519,7 @@ h1, h2, h3 { margin: 0; font-weight: 400; }
 /* ---------- Locations ---------- */
 .locations { padding: calc(80 * var(--s)) var(--gutter) 0; text-align: center; }
 .locations__address { font-size: var(--fs-address); margin-top: calc(59.5 * var(--s)); }
-.locations__map { display: block; width: calc(1585 * var(--s)); max-width: 100%; margin: calc(60.5 * var(--s)) auto calc(-7.5 * var(--s)); }
+.locations__map { display: block; width: 90%; margin: calc(60.5 * var(--s)) auto calc(-7.5 * var(--s)); }
 .locations__map img { width: 100%; }
 
 /* ---------- Enquiries ---------- */
@@ -682,7 +682,7 @@ h1, h2, h3 { margin: 0; font-weight: 400; }
 
   .locations { padding-top: 56px; }
   .locations__address { margin-top: 16px; font-size: 20.7px; }
-  .locations__map { width: auto; margin: 28px calc(var(--gutter) * -1) 0; }
+  .locations__map { margin: 28px auto 0; }
 
   .enquiries { padding: 56px var(--gutter) 64px; }
   .enquiries__contact { flex-direction: column; margin-top: 24px; letter-spacing: .04em; }
