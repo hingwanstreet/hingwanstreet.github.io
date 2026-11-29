@@ -154,7 +154,7 @@
 
   var languageSwitches = Array.from(document.querySelectorAll('.language-switch'));
   var locationMap = document.querySelector('.locations__map img');
-  copyBindings.push(function () { locationMap.src = 'assets/img/location-map-round-exits-' + language + '.webp'; });
+  copyBindings.push(function () { locationMap.src = 'assets/img/location-map-centred-harbour-' + language + '.webp'; });
   function setDropdown(control, open) {
     control.querySelector('.language-switch__toggle').setAttribute('aria-expanded', String(open));
     control.querySelector('.language-switch__options').inert = !open;
@@ -779,7 +779,6 @@
       ['.amenities__grid li', '', 140, 3],
       ['.locations > .label', ''],
       ['.locations__address', '', 0, 0, 120],
-      ['.locations__map', '', 0, 0, 200],
       ['.enquiries > .label', ''],
       ['.enquiries__contact', '', 0, 0, 120],
       ['.form .field, .form .btn--send', '', 110],
