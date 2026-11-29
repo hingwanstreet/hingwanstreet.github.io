@@ -527,7 +527,21 @@ h1, h2, h3 { margin: 0; font-weight: 400; }
 .locations { padding: calc(80 * var(--s)) var(--gutter) 0; text-align: center; }
 .locations__address { font-size: var(--fs-address); margin-top: calc(59.5 * var(--s)); }
 .locations__map { display: block; width: 90%; margin: calc(60.5 * var(--s)) auto calc(-7.5 * var(--s)); }
+.locations__map-art { display: block; position: relative; }
 .locations__map img { width: 100%; }
+.locations__route { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.locations__route path {
+  fill: none;
+  stroke: #aa4a39;
+  stroke-width: 3px;
+  stroke-linecap: round;
+  stroke-dasharray: 1px 7px;
+  filter: drop-shadow(0 0 1px #fff);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .locations__route path { animation: route-dots .65s linear infinite; }
+}
+@keyframes route-dots { to { stroke-dashoffset: -8px; } }
 
 /* ---------- Enquiries ---------- */
 .enquiries {
@@ -859,8 +873,8 @@ main > :where(section:not(.hero)), .site-footer { position: relative; z-index: 1
 /* Gentle hovers */
 .features__track img, .suite__track img { transition: filter .6s var(--ease); }
 .features__track img:hover { filter: brightness(1.06); }
-.locations__map img { transition: transform 1.2s var(--ease); }
-.locations__map:hover img { transform: scale(1.015); }
+.locations__map-art { transition: transform 1.2s var(--ease); }
+.locations__map:hover .locations__map-art { transform: scale(1.015); }
 .amen-icon img { transition: transform .6s var(--ease); }
 .amenities__grid li:hover .amen-icon img { transform: translateY(-4px); }
 .nav__link::after {
