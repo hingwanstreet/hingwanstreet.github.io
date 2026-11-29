@@ -54,7 +54,7 @@
     ["Leasing",["租務","租赁"]],
     ["Enquires",["查詢","咨询"]],
     ["Bespoke Living",["品味細意生活","品味细意生活"]],
-    ["Your Home in the Heart of Wan Chai",["家在灣仔","家在湾仔"]],
+    ["Serviced Apartment in the heart of Wanchai",["港島灣仔區\n標誌性服務式住宅","港岛湾仔区\n标志性服务式住宅"]],
     ["The shops and restaurants of Queen’s Road East are a three-minute walk from 7 Hing Wan Street. Stop for coffee on tree-lined Lee Tung Avenue, or head to the waterfront for an exhibition at the Hong Kong Convention and Exhibition Centre. From nearby Wan Chai station, the MTR runs directly to Admiralty and Central.",["從慶雲街7號步行約三分鐘，便到皇后大道東，沿街餐廳與小店林立。\n閒時可到利東街喝杯咖啡，或到海旁的香港會議展覽中心看展覽。\n從附近的灣仔站乘港鐵，可直達金鐘和中環。","从庆云街7号步行约三分钟，便到皇后大道东，街道两旁开着餐厅和小店。\n闲时可以到利东街喝杯咖啡，或去海边的香港会议展览中心看展览。\n从附近的湾仔站搭乘地铁，可直达金钟和中环。"]],
     ["By exercising best practices in conservation and adaptive reuse, the building is refurbished into 16 spacious and fully fitted apartments with modern provisions and housekeeping services. Flexible term from 1 month is available.",["寓所設有16間服務式套房，由小巧的迷你套房，以至連私人露台的房型，各有特色。所有套房均備有傢俬及家電，並提供定期清潔服務。租期由一個月起。","公寓共有16套客房，可选择小巧的迷你套房，也可选择带私人露台的房型。所有套房均配备家具和家电，并提供定期清洁服务，一个月起租。"]],
     ["Enjoy thoughtful, complimentary touches for an effortless stay.",["備好一室所需，讓你安心住下。","日常所需一应俱全，只等你入住。"]],
