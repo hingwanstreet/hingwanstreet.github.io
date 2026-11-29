@@ -3,18 +3,37 @@
 
   /* ---------- Header shadow on scroll ---------- */
   var header = document.querySelector('.site-header');
-  function onScroll() { header.classList.toggle('is-scrolled', window.scrollY > 10); }
+  var headerHover = false;
+  function onScroll() {
+    header.classList.toggle('is-scrolled', window.scrollY > 10);
+    header.classList.toggle('is-compact', window.scrollY > 40 && !headerHover && !header.matches(':focus-within') && toggle.getAttribute('aria-expanded') !== 'true');
+  }
+  header.addEventListener('pointerenter', function (e) { if (e.pointerType !== 'touch') { headerHover = true; onScroll(); } });
+  header.addEventListener('pointerleave', function () { headerHover = false; onScroll(); });
+  header.addEventListener('focusin', onScroll);
+  header.addEventListener('focusout', function () { requestAnimationFrame(onScroll); });
   window.addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
+
 
   /* ---------- Mobile menu ---------- */
   var toggle = document.querySelector('.nav-toggle');
   var menu = document.getElementById('mobile-menu');
+  var lenis = window.Lenis ? new Lenis({ autoRaf: true, lerp: .085, smoothWheel: true, syncTouch: false, anchors: { offset: -parseFloat(getComputedStyle(header).height) }, prevent: function (node) { return node.classList && (node.classList.contains('suite__track') || node.classList.contains('features__track')); } }) : null;
+  function syncScrollLock() {
+    if (!lenis) return;
+    if (document.documentElement.classList.contains('locked') || document.documentElement.classList.contains('is-intro') || !menu.hidden) lenis.stop();
+    else { lenis.start(); lenis.resize(); }
+  }
+  new MutationObserver(syncScrollLock).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+  syncScrollLock();
+  onScroll();
   function setMenu(open) {
     toggle.setAttribute('aria-expanded', String(open));
     toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
     menu.hidden = !open;
     document.body.style.overflow = open ? 'hidden' : '';
+    syncScrollLock();
+    onScroll();
   }
   toggle.addEventListener('click', function () { setMenu(menu.hidden); });
   menu.addEventListener('click', function (e) { if (e.target.tagName === 'A') setMenu(false); });
@@ -81,10 +100,59 @@
   document.querySelectorAll('[data-carousel]').forEach(function (c) {
     var track = c.querySelector('.features__track');
     var bar = c.querySelector('.progress__bar');
+    var progress = c.querySelector('.progress');
+    var dragging = false, grabOffset = 0;
+    progress.tabIndex = 0;
+    progress.setAttribute('role', 'scrollbar');
+    progress.setAttribute('aria-label', 'Features photo gallery');
+    progress.setAttribute('aria-orientation', 'horizontal');
+    progress.setAttribute('aria-valuemin', '0');
+    progress.setAttribute('aria-valuemax', '100');
+    track.id = track.id || 'features-photo-track';
+    progress.setAttribute('aria-controls', track.id);
+    function movePointer(e) {
+      var rect = progress.getBoundingClientRect();
+      var travel = Math.max(1, rect.width - bar.getBoundingClientRect().width);
+      var position = Math.max(0, Math.min(1, (e.clientX - rect.left - grabOffset) / travel));
+      track.scrollLeft = position * (track.scrollWidth - track.clientWidth);
+    }
+    progress.addEventListener('pointerdown', function (e) {
+      if (!e.isPrimary || (e.pointerType === 'mouse' && e.button !== 0)) return;
+      e.preventDefault();
+      var thumb = bar.getBoundingClientRect();
+      grabOffset = e.clientX >= thumb.left && e.clientX <= thumb.right ? e.clientX - thumb.left : thumb.width / 2;
+      dragging = true;
+      progress.classList.add('is-dragging');
+      track.classList.add('is-dragging');
+      progress.setPointerCapture(e.pointerId);
+      progress.focus({ preventScroll: true });
+      movePointer(e);
+    });
+    progress.addEventListener('pointermove', function (e) { if (dragging) movePointer(e); });
+    function endDrag() {
+      if (!dragging) return;
+      dragging = false;
+      progress.classList.remove('is-dragging');
+      track.classList.remove('is-dragging');
+    }
+    progress.addEventListener('pointerup', endDrag);
+    progress.addEventListener('pointercancel', endDrag);
+    progress.addEventListener('lostpointercapture', endDrag);
+    progress.addEventListener('keydown', function (e) {
+      var max = track.scrollWidth - track.clientWidth;
+      var target;
+      if (e.key === 'Home') target = 0;
+      else if (e.key === 'End') target = max;
+      else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') target = track.scrollLeft + (e.key === 'ArrowRight' ? 1 : -1) * track.clientWidth * .25;
+      else return;
+      e.preventDefault();
+      track.scrollTo({ left: target, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+    });
     scroller(track, c.querySelector('.arrow--prev'), c.querySelector('.arrow--next'), function (max) {
       var ratio = track.clientWidth / Math.max(track.scrollWidth, 1);
       var w = Math.max(ratio * 100, 12);
       var pos = max > 0 ? track.scrollLeft / max : 0;
+      progress.setAttribute('aria-valuenow', String(Math.round(pos * 100)));
       bar.style.width = w + '%';
       bar.style.left = (pos * (100 - w)) + '%';
     });
