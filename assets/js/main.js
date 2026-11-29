@@ -20,7 +20,7 @@
     ["Leasing Enquires",["租務查詢","租赁咨询"]],
     ["Leasing",["租務","租赁"]],
     ["Enquires",["查詢","咨询"]],
-    ["Located at the heart of Wan Chai",["坐落灣仔核心地段","坐落湾仔核心地段"]],
+    ["Located at the heart of Wan Chai",["優雅生活於灣仔核心","优雅生活于湾仔核心"]],
     ["7 Hing Wan Street a Chinese styled tenement block located within the heritage area and right opposite to a historical building. Within 3 minutes walk from the modern shopping and dining hub along Queen’s Road East, residents can access main office towers, parks, hotels and international conference and exhibition center in town through various means of public transport within stone’s throw.",["興灣街7號是一幢中式唐樓，位於歷史街區，正對一座歷史建築。步行約3分鐘即可抵達皇后大道東的購物及餐飲熱點。附近公共交通選擇多，住戶可輕鬆前往主要商廈、公園、酒店及香港會議展覽中心。","兴湾街7号是一栋中式唐楼，位于历史街区，正对一座历史建筑。步行约3分钟即可到达皇后大道东的购物及餐饮热点。附近公共交通选择丰富，住户可轻松前往主要写字楼、公园、酒店及香港会议展览中心。"]],
     ["By exercising best practices in conservation and adaptive reuse, the building is refurbished into 16 spacious and fully fitted apartments with modern provisions and housekeeping services. Flexible term from 1 month is available.",["大樓按照文物保育與活化再用的良好做法翻新，改建成16間寬敞、設備齊全的住宅，配備現代化設施及提供客房清潔服務。租期靈活，一個月起租。","大楼按照建筑保护与适应性再利用的良好实践翻新，改建为16间宽敞、设施齐全的公寓，配备现代化设施并提供客房清洁服务。租期灵活，一个月起租。"]],
     ["Reserve your suite today and enjoy curated, complimentary touches designed to make your stay effortless and memorable.",["立即預訂套房，享受精心準備的免費禮遇，讓住宿輕鬆而難忘。","立即预订套房，享受精心准备的免费礼遇，让住宿轻松而难忘。"]],
