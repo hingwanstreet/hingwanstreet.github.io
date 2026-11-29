@@ -109,6 +109,9 @@
     ["Features photo gallery",["特色及設備相片集","特色及设施照片集"]]
   ]);
 
+  translations.set('Photo viewer', ['相片檢視器', '照片查看器']);
+  translations.set('Close photo viewer', ['關閉相片檢視器', '关闭照片查看器']);
+  translations.set('Enlarge photo', ['放大相片', '放大照片']);
   var language = 'en';
   var languageCodes = { en: 'EN', 'zh-Hant': '繁', 'zh-Hans': '简' };
   function translate(english) {
@@ -245,6 +248,7 @@
   /* ---------- Mobile menu ---------- */
   var toggle = document.querySelector('.nav-toggle');
   var menu = document.getElementById('mobile-menu');
+  var lightbox = document.querySelector('.photo-lightbox');
   var page = document.documentElement;
   var lenis = window.Lenis ? new Lenis({
     autoRaf: true,
@@ -255,7 +259,7 @@
   var scrollLocked;
   function syncScrollLock() {
     if (!lenis) return;
-    var locked = page.classList.contains('locked') || page.classList.contains('is-intro') || !menu.hidden;
+    var locked = page.classList.contains('locked') || page.classList.contains('is-intro') || !menu.hidden || lightbox.open;
     // Lenis updates its own classes while scrolling; only react to a change in the site's lock state.
     if (locked === scrollLocked) return;
     scrollLocked = locked;
@@ -386,7 +390,7 @@
     }
     function schedule() {
       clearTimeout(timer);
-      if (!autoplay || !visible || document.hidden || reducedMotion.matches || pointerDown) return;
+      if (!autoplay || !visible || document.hidden || reducedMotion.matches || pointerDown || lightbox.open) return;
       timer = setTimeout(function () {
         if (!autoplay.querySelector(':focus-visible')) {
           if (featureTrack) {
@@ -429,6 +433,7 @@
       }, { threshold: 0.25 }).observe(track);
       document.addEventListener('visibilitychange', schedule);
       reducedMotion.addEventListener('change', schedule);
+      lightbox.addEventListener('close', schedule);
     }
     update();
     return update;
@@ -508,6 +513,92 @@
       bar.style.left = (pos * (100 - w)) + '%';
     }, c);
   });
+
+  /* Drag the feature photos with a mouse. Touch keeps the browser's native swipe. */
+  document.querySelectorAll('.features__track').forEach(function (track) {
+    var pointerId = null;
+    var startX, startScroll;
+    var dragged = false;
+    track.addEventListener('pointerdown', function (e) {
+      if (!e.isPrimary || e.button !== 0) return;
+      dragged = false;
+      if (e.pointerType === 'touch') return;
+      pointerId = e.pointerId;
+      startX = e.clientX;
+      startScroll = track.scrollLeft;
+    });
+    window.addEventListener('pointermove', function (e) {
+      if (e.pointerId !== pointerId) return;
+      var delta = e.clientX - startX;
+      if (!dragged) {
+        if (Math.abs(delta) < 6) return;
+        dragged = true;
+        track.setPointerCapture(pointerId);
+        track.classList.add('is-dragging');
+      }
+      track.scrollLeft = startScroll - delta;
+    });
+    function finishDrag(e) {
+      if (e.pointerId !== pointerId) return;
+      pointerId = null;
+      track.classList.remove('is-dragging');
+    }
+    window.addEventListener('pointerup', finishDrag);
+    window.addEventListener('pointercancel', finishDrag);
+    track.addEventListener('lostpointercapture', finishDrag);
+    track.addEventListener('click', function (e) {
+      if (dragged && e.detail > 0) {
+        e.preventDefault();
+        e.stopPropagation();
+      }
+      dragged = false;
+    }, true);
+  });
+
+  var enlargedPhoto = lightbox.querySelector('img');
+  var openPhotos = [];
+  var photoIndex = 0;
+  function showPhoto(index) {
+    photoIndex = (index + openPhotos.length) % openPhotos.length;
+    var photo = openPhotos[photoIndex];
+    enlargedPhoto.alt = photo.alt;
+    enlargedPhoto.src = photo.currentSrc || photo.src;
+  }
+  document.querySelectorAll('.features__track, .suite__track').forEach(function (track) {
+    var photos = Array.from(track.querySelectorAll('img'));
+    photos.forEach(function (photo, index) {
+      var description = photo.alt;
+      photo.draggable = false;
+      photo.tabIndex = 0;
+      photo.setAttribute('role', 'button');
+      photo.setAttribute('aria-haspopup', 'dialog');
+      copyBindings.push(function () {
+        photo.setAttribute('aria-label', translate('Enlarge photo') + ' · ' + translate(description));
+      });
+      function openPhoto() {
+        openPhotos = photos;
+        showPhoto(index);
+        lightbox.showModal();
+        syncScrollLock();
+      }
+      photo.addEventListener('click', openPhoto);
+      photo.addEventListener('keydown', function (e) {
+        if (e.key !== 'Enter' && e.key !== ' ') return;
+        e.preventDefault();
+        openPhoto();
+      });
+    });
+  });
+  lightbox.querySelector('.photo-lightbox__close').addEventListener('click', function () { lightbox.close(); });
+  lightbox.querySelector('.arrow--prev').addEventListener('click', function () { showPhoto(photoIndex - 1); });
+  lightbox.querySelector('.arrow--next').addEventListener('click', function () { showPhoto(photoIndex + 1); });
+  lightbox.addEventListener('click', function (e) { if (e.target === lightbox) lightbox.close(); });
+  lightbox.addEventListener('keydown', function (e) {
+    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+    e.preventDefault();
+    showPhoto(photoIndex + (e.key === 'ArrowRight' ? 1 : -1));
+  });
+  lightbox.addEventListener('close', syncScrollLock);
 
   /* ---------- Suite tabs ---------- */
   var tabs = Array.prototype.slice.call(document.querySelectorAll('.tabs__btn'));
