@@ -699,7 +699,7 @@ h1, h2, h3 { margin: 0; font-weight: 400; }
 /* Hero: sticks under the header while the page slides over it */
 .hero {
   position: sticky;
-  top: var(--header-h);
+  top: var(--visible-header-h, var(--header-h));
   z-index: 0;
   overflow: hidden;
 }
@@ -863,14 +863,21 @@ main > .enquiries { background: var(--grey); }
 }
 
 
-/* Interactive header keeps its original layout slot to avoid scroll jumps. */
- .header-slot { height: var(--header-h); position: sticky; top: 0; z-index: 50; pointer-events: none; }
-.header-slot .site-header { pointer-events: auto; top: 0; position: absolute; width: 100%; }
-
-.site-header { height: var(--header-h); margin-bottom: 0; transition: height .35s var(--ease), margin-bottom .35s var(--ease), box-shadow .3s; }
-.site-header.is-compact { height: calc(var(--header-h) * .75); margin-bottom: 0; }
-.site-header.is-compact .nav__logo img { transform: scale(.75); }
-.nav__logo img { transform-origin: center; transition: transform .35s var(--ease); }
+/* The header and sticky hero share the same animated edge while the header's layout slot stays fixed. */
+@property --header-scale {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 1;
+}
+body {
+  --header-scale: 1;
+  --visible-header-h: calc(var(--header-h) * var(--header-scale));
+  transition: --header-scale .85s cubic-bezier(.25, .65, .3, 1);
+}
+body:has(.site-header.is-compact) { --header-scale: .75; }
+.header-slot { height: var(--header-h); position: sticky; top: 0; z-index: 50; pointer-events: none; }
+.header-slot .site-header { pointer-events: auto; top: 0; position: absolute; width: 100%; height: var(--visible-header-h); }
+.nav__logo img { transform: scale(var(--header-scale)); }
 /* Keep the thin visual rule, with 44px of pointer/touch space around it. */
 .progress { height: 44px; margin-top: calc(70 * var(--s) - 20px); background: transparent; cursor: grab; touch-action: pan-y; }
 .progress::before { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: max(3px, calc(5 * var(--s))); transform: translateY(-50%); background: var(--bar-track); }
