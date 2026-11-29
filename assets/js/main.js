@@ -162,6 +162,39 @@
     try { localStorage.setItem('hws-language', next); } catch (error) {}
     document.dispatchEvent(new Event('hws:language'));
   }
+  var languageFade = null;
+  async function changeLanguage(next) {
+    if (next === language || languageFade) return;
+    function apply() {
+      var url = new URL(window.location.href);
+      url.searchParams.set('lang', next);
+      history.replaceState(history.state, '', url);
+      setLanguage(next);
+    }
+    if (next === 'en' || reducedMotion.matches || !Element.prototype.animate) {
+      apply();
+      return;
+    }
+
+    var veil = document.createElement('div');
+    veil.className = 'language-fade';
+    veil.setAttribute('aria-hidden', 'true');
+    languageFade = veil;
+    document.body.append(veil);
+    try {
+      await veil.animate([{ opacity: 0 }, { opacity: 1 }], {
+        duration: 135, easing: 'ease-in', fill: 'forwards'
+      }).finished;
+      apply();
+      await veil.animate([{ opacity: 1 }, { opacity: 0 }], {
+        duration: 420, easing: 'ease-out', fill: 'forwards'
+      }).finished;
+    } finally {
+      veil.remove();
+      languageFade = null;
+    }
+  }
+
   languageSwitches.forEach(function (control) {
     var button = control.querySelector('.language-switch__toggle');
     function dismiss() {
@@ -174,11 +207,8 @@
     control.querySelector('.language-switch__options').addEventListener('click', function (event) {
       var option = event.target.closest('[data-language]');
       if (!option) return;
-      var url = new URL(window.location.href);
-      url.searchParams.set('lang', option.dataset.language);
-      history.replaceState(history.state, '', url);
-      setLanguage(option.dataset.language);
       dismiss();
+      changeLanguage(option.dataset.language);
     });
     control.addEventListener('keydown', function (event) {
       if (event.key !== 'Escape' || !control.classList.contains('is-open')) return;
