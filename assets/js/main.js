@@ -1,6 +1,202 @@
 (function () {
   'use strict';
 
+  /* ---------- Language copy and switcher ---------- */
+  var translations = new Map([
+    ["7 Hing Wan Street | Serviced Apartments in Wan Chai, Hong Kong",["興灣街7號｜香港灣仔服務式住宅","兴湾街7号｜香港湾仔服务式公寓"]],
+    ["7 Hing Wan Street – 16 fully fitted serviced apartments in the heritage heart of Wan Chai, Hong Kong. Flexible terms from 1 month.",["興灣街7號位於香港灣仔歷史街區，提供16間設備齊全的服務式住宅，租期靈活，一個月起租。","兴湾街7号位于香港湾仔历史街区，提供16间设施齐全的服务式公寓，租期灵活，一个月起租。"]],
+    ["Coming soon",["即將推出","即将推出"]],
+    ["Preview password",["預覽密碼","预览密码"]],
+    ["Password",["密碼","密码"]],
+    ["Wrong password",["密碼不正確","密码不正确"]],
+    ["Incorrect password.",["密碼不正確。","密码不正确。"]],
+    ["Enter",["進入","进入"]],
+    ["Language",["語言","语言"]],
+    ["Suite & Rates",["套房及租金","套房及租金"]],
+    ["Suites & Rates",["套房及租金","套房及租金"]],
+    ["Features & Provision",["特色及設備","特色及设施"]],
+    ["Amenities & Services",["設施及服務","设施及服务"]],
+    ["Locations",["地點","位置"]],
+    ["Leasing Enquires",["租務查詢","租赁咨询"]],
+    ["Leasing",["租務","租赁"]],
+    ["Enquires",["查詢","咨询"]],
+    ["Located at the heart of Wan Chai",["坐落灣仔核心地段","坐落湾仔核心地段"]],
+    ["7 Hing Wan Street a Chinese styled tenement block located within the heritage area and right opposite to a historical building. Within 3 minutes walk from the modern shopping and dining hub along Queen’s Road East, residents can access main office towers, parks, hotels and international conference and exhibition center in town through various means of public transport within stone’s throw.",["興灣街7號是一幢中式唐樓，位於歷史街區，正對一座歷史建築。步行約3分鐘即可抵達皇后大道東的購物及餐飲熱點。附近公共交通選擇多，住戶可輕鬆前往主要商廈、公園、酒店及香港會議展覽中心。","兴湾街7号是一栋中式唐楼，位于历史街区，正对一座历史建筑。步行约3分钟即可到达皇后大道东的购物及餐饮热点。附近公共交通选择丰富，住户可轻松前往主要写字楼、公园、酒店及香港会议展览中心。"]],
+    ["By exercising best practices in conservation and adaptive reuse, the building is refurbished into 16 spacious and fully fitted apartments with modern provisions and housekeeping services. Flexible term from 1 month is available.",["大樓按照文物保育與活化再用的良好做法翻新，改建成16間寬敞、設備齊全的住宅，配備現代化設施及提供客房清潔服務。租期靈活，一個月起租。","大楼按照建筑保护与适应性再利用的良好实践翻新，改建为16间宽敞、设施齐全的公寓，配备现代化设施并提供客房清洁服务。租期灵活，一个月起租。"]],
+    ["Reserve your suite today and enjoy curated, complimentary touches designed to make your stay effortless and memorable.",["立即預訂套房，享受精心準備的免費禮遇，讓住宿輕鬆而難忘。","立即预订套房，享受精心准备的免费礼遇，让住宿轻松而难忘。"]],
+    ["Standard Suite",["標準套房","标准套房"]],
+    ["Mini Suite",["迷你套房","迷你套房"]],
+    ["Terrace Suite",["露台套房","露台套房"]],
+    ["— of —",["／","／"]],
+    ["Approx.",["約","约"]],
+    ["square feet",["平方呎","平方英尺"]],
+    ["Thoughtfully designed with clean lines and warm textures, our Standard Suite is a quiet sanctuary above the bustling street. An efficient, light-filled layout pairs restful comfort with functional living, making it an effortless home base in the city.",["標準套房採用俐落線條與溫暖質感，在繁華街道之上營造一處寧靜居所。室內採光充足，佈局實用，兼顧休憩與日常起居，讓您自在享受城市生活。","标准套房采用利落线条与温暖质感，在繁华街道之上营造一处宁静居所。室内采光充足，布局实用，兼顾休憩与日常起居，让您自在享受城市生活。"]],
+    ["A compact, smartly planned retreat with everything you need for city living. Equipped with fridge and microwave oven, the Mini Suite offers comfort and convenience at the heart of Wan Chai.",["迷你套房佈局精巧，備妥城市生活所需，並配有雪櫃及微波爐，讓您在灣仔中心享受舒適便捷的住宿。","迷你套房布局精巧，满足城市生活所需，并配有冰箱及微波炉，让您在湾仔中心享受舒适便捷的住宿。"]],
+    ["Our Terrace Suite extends your living space outdoors, with a private terrace furnished with dining table and sunbed – a rare open-air escape above the city.",["露台套房將生活空間延伸至戶外，私人露台設有餐桌及日光躺椅，讓您在城市之上享受難得的戶外時光。","露台套房将生活空间延伸至户外，私人露台设有餐桌及日光躺椅，让您在城市之上享受难得的户外时光。"]],
+    ["Inclusive of",["租金包括","租金包括"]],
+    ["Electricity and water supply / Government rates / Management fee",["水電費／政府差餉／管理費","水电费／政府差饷／管理费"]],
+    ["Layout Plan Download",["下載平面圖","下载平面图"]],
+    ["The above rates are quoted per calendar month basis and",["以上租金按曆月計算，","以上租金按日历月计算，"]],
+    ["are subject to changes without prior notice.",["如有調整，恕不另行通知。","如有调整，恕不另行通知。"]],
+    ["From bespoke comforts to everyday essentials, every detail is curated to deliver the refined standards of hotel hospitality alongside the warmth and independence of home.",["從講究的舒適配置到日常所需，每個細節都經過悉心安排，兼具細緻的酒店款待與居家的溫暖自在。","从讲究的舒适配置到日常所需，每个细节都经过精心安排，兼具细致的酒店服务与居家的温暖自在。"]],
+    ["Electronic card access",["電子門卡","电子门卡"]],
+    ["Electronic safe",["電子保險箱","电子保险箱"]],
+    ["Entertainment system with DVD player",["影音娛樂系統及 DVD 播放器","影音娱乐系统及 DVD 播放器"]],
+    ["Frette bed linens",["Frette 床品","Frette 床品"]],
+    ["Fully-equipped kitchenette (except Mini Suites*)",["設備齊全的小廚房（迷你套房除外*）","设施齐全的小厨房（迷你套房除外*）"]],
+    ["In-suite washing & drying machine (except Mini suites)",["房內洗衣乾衣機（迷你套房除外）","房内洗烘一体机（迷你套房除外）"]],
+    ["Nespresso coffee machine",["Nespresso 咖啡機","Nespresso 咖啡机"]],
+    ["Rainforest shower",["雨淋式花灑","雨淋式淋浴"]],
+    ["Wireless internet access",["無線網絡","无线网络"]],
+    ["*Mini Suites are equipped with fridge & microwave oven",["*迷你套房配有雪櫃及微波爐","*迷你套房配有冰箱及微波炉"]],
+    ["Terrace Suite (in addition to the above)",["露台套房（另設以下設備）","露台套房（另设以下设施）"]],
+    ["Outdoor dining table and sunbed",["戶外餐桌及日光躺椅","户外餐桌及日光躺椅"]],
+    ["Enjoy effortless living with regular housekeeping, fresh linen changes, and attentive residential care.",["定期清潔、更換床品與貼心的住宿服務，讓日常生活更輕鬆。","定期清洁、更换床品与贴心的住宿服务，让日常生活更轻松。"]],
+    ["CCTV surveillance",["閉路電視監察","闭路电视监控"]],
+    ["Daily",["每日","每日"]],
+    ["Daily housekeeping service",["每日客房清潔服務","每日客房清洁服务"]],
+    ["for Standard Suites and Terrace Suites",["適用於標準套房及露台套房","适用于标准套房及露台套房"]],
+    ["(excluding Sundays & Public Holidays)",["（星期日及公眾假期除外）","（星期日及公众假期除外）"]],
+    ["Twice a week housekeeping service",["每週兩次客房清潔服務","每周两次客房清洁服务"]],
+    ["for Mini Suites",["適用於迷你套房","适用于迷你套房"]],
+    ["Linen change once a week",["每週更換床品一次","每周更换床品一次"]],
+    ["Towel change twice weekly",["每週更換毛巾兩次","每周更换毛巾两次"]],
+    ["Laundry & dry-cleaning services",["洗衣及乾洗服務","洗衣及干洗服务"]],
+    ["(at additional fees)",["（另收費用）","（另收费用）"]],
+    ["7 Hing Wan Street, Wan Chai, Hong Kong",["香港灣仔興灣街7號","香港湾仔兴湾街7号"]],
+    ["Leasing Hotline:",["租務熱線：","租赁热线："]],
+    ["Email:",["電郵：","电子邮箱："]],
+    ["Name",["姓名","姓名"]],
+    ["Email",["電郵","电子邮箱"]],
+    ["Message",["留言","留言"]],
+    ["Send",["送出","发送"]],
+    ["©2025 7 Hing Wan Street. All Rights Reserved.",["©2025 興灣街7號。版權所有。","©2025 兴湾街7号。版权所有。"]],
+    ["by",["由","由"]],
+    ["Please complete all fields with a valid email.",["請填寫所有欄位並輸入有效的電郵地址。","请填写所有字段并输入有效的电子邮箱地址。"]],
+    ["Thank you – your email app should now open to send the enquiry.",["謝謝。請在開啟的電郵程式中送出查詢。","谢谢。请在打开的电子邮件应用中发送咨询。"]],
+    ["Leasing enquiry",["租務查詢","租赁咨询"]],
+    ["7 Hing Wan Street",["興灣街7號","兴湾街7号"]],
+    ["Main",["主導覽","主导航"]],
+    ["7 Hing Wan Street – back to top",["興灣街7號，返回頁首","兴湾街7号，返回页首"]],
+    ["Open menu",["開啟選單","打开菜单"]],
+    ["Close menu",["關閉選單","关闭菜单"]],
+    ["7 Hing Wan Street facade",["興灣街7號外觀","兴湾街7号外观"]],
+    ["Facade of 7 Hing Wan Street, a refurbished Chinese tenement building in Wan Chai",["灣仔經翻新的中式唐樓興灣街7號外觀","湾仔经翻新的中式唐楼兴湾街7号外观"]],
+    ["Suite interior with bed, sofa and coffee table",["套房內的睡床、梳化及茶几","套房内的床、沙发及茶几"]],
+    ["Suite types",["套房類型","套房类型"]],
+    ["Standard Suite dining table",["標準套房餐桌","标准套房餐桌"]],
+    ["Standard Suite bedroom and lounge",["標準套房睡房及休息區","标准套房卧室及休息区"]],
+    ["Standard Suite living area and kitchenette",["標準套房起居區及小廚房","标准套房起居区及小厨房"]],
+    ["Standard Suite rainforest shower",["標準套房雨淋式花灑","标准套房雨淋式淋浴"]],
+    ["Previous photo",["上一張相片","上一张照片"]],
+    ["Next photo",["下一張相片","下一张照片"]],
+    ["Mini Suite bedroom",["迷你套房睡房","迷你套房卧室"]],
+    ["Mini Suite living area",["迷你套房起居區","迷你套房起居区"]],
+    ["Mini Suite interior",["迷你套房室內","迷你套房室内"]],
+    ["Mini Suite bathroom",["迷你套房浴室","迷你套房浴室"]],
+    ["Terrace Suite bedroom and lounge",["露台套房睡房及休息區","露台套房卧室及休息区"]],
+    ["Terrace Suite private terrace with sunbed and dining table",["露台套房私人露台，設有日光躺椅及餐桌","露台套房私人露台，设有日光躺椅及餐桌"]],
+    ["Terrace Suite interior",["露台套房室內","露台套房室内"]],
+    ["Terrace Suite outdoor terrace",["露台套房戶外露台","露台套房户外露台"]],
+    ["Stainless steel kitchenette",["不鏽鋼小廚房","不锈钢小厨房"]],
+    ["Living room with kitchenette and in-suite washing machine",["設有小廚房及洗衣機的客廳","设有小厨房及洗衣机的客厅"]],
+    ["Bathroom vanity with toiletries",["浴室洗手枱及洗漱用品","浴室洗手台及洗漱用品"]],
+    ["Bathroom",["浴室","浴室"]],
+    ["Wall clock detail",["掛牆時鐘細節","挂钟细节"]],
+    ["Open 7 Hing Wan Street in Google Maps",["在 Google 地圖開啟興灣街7號","在 Google 地图打开兴湾街7号"]],
+    ["Location map: 6 minutes walk to Wan Chai MTR, 15 minutes to Pacific Place; 5 minutes to Admiralty, 10 minutes to Central and Causeway Bay by transport",["位置地圖：步行6分鐘到港鐵灣仔站，15分鐘到太古廣場；乘車5分鐘到金鐘，10分鐘到中環及銅鑼灣。","位置地图：步行6分钟到港铁湾仔站，15分钟到太古广场；乘车5分钟到金钟，10分钟到中环及铜锣湾。"]],
+    ["Features photo gallery",["特色及設備相片集","特色及设施照片集"]]
+  ]);
+
+  var language = 'en';
+  var languageCodes = { en: 'EN', 'zh-Hant': '繁', 'zh-Hans': '简' };
+  function translate(english) {
+    var entry = translations.get(english);
+    return entry && language !== 'en' ? entry[language === 'zh-Hant' ? 0 : 1] : english;
+  }
+  window.hwsTranslate = translate;
+  var copyBindings = [];
+  function bindCopy(value, apply) {
+    var key = value.trim().replace(/\s+/g, ' ');
+    if (!translations.has(key)) return;
+    var prefix = value.match(/^\s*/)[0];
+    var suffix = value.match(/\s*$/)[0];
+    copyBindings.push(function () {
+      apply(language === 'en' ? value : prefix + translate(key) + suffix);
+    });
+  }
+  var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+    if (!node.parentElement.closest('script, style, svg, .language-switch, .reserve__text')) {
+      bindCopy(node.nodeValue, function (value) { node.nodeValue = value; });
+    }
+  }
+  bindCopy(document.title, function (value) { document.title = value; });
+  document.querySelectorAll('[alt], [aria-label], meta[name="description"]').forEach(function (element) {
+    if (element.closest('.language-switch') || element.matches('.nav-toggle')) return;
+    ['alt', 'aria-label', 'content'].forEach(function (attribute) {
+      if (element.hasAttribute(attribute)) {
+        bindCopy(element.getAttribute(attribute), function (value) { element.setAttribute(attribute, value); });
+      }
+    });
+  });
+
+  var languageSwitches = Array.from(document.querySelectorAll('.language-switch'));
+  function setDropdown(control, open) {
+    control.querySelector('.language-switch__toggle').setAttribute('aria-expanded', String(open));
+    control.querySelector('.language-switch__options').inert = !open;
+    control.classList.toggle('is-open', open);
+  }
+  function setLanguage(next) {
+    if (!Object.hasOwn(languageCodes, next)) return;
+    language = next;
+    document.documentElement.lang = next;
+    copyBindings.forEach(function (apply) { apply(); });
+    languageSwitches.forEach(function (control) {
+      control.querySelector('.language-switch__toggle').setAttribute('aria-label', translate('Language') + ' (' + languageCodes[next] + ')');
+      control.querySelector('.language-switch__code').textContent = languageCodes[next];
+      control.querySelectorAll('[data-language]').forEach(function (option) {
+        option.setAttribute('aria-pressed', String(option.dataset.language === next));
+      });
+    });
+    try { localStorage.setItem('hws-language', next); } catch (error) {}
+    document.dispatchEvent(new Event('hws:language'));
+  }
+  languageSwitches.forEach(function (control) {
+    var button = control.querySelector('.language-switch__toggle');
+    function dismiss() {
+      button.focus({ preventScroll: true });
+      setDropdown(control, false);
+    }
+    button.addEventListener('click', function () {
+      setDropdown(control, !control.classList.contains('is-open'));
+    });
+    control.querySelector('.language-switch__options').addEventListener('click', function (event) {
+      var option = event.target.closest('[data-language]');
+      if (!option) return;
+      var url = new URL(window.location.href);
+      url.searchParams.set('lang', option.dataset.language);
+      history.replaceState(history.state, '', url);
+      setLanguage(option.dataset.language);
+      dismiss();
+    });
+    control.addEventListener('keydown', function (event) {
+      if (event.key !== 'Escape' || !control.classList.contains('is-open')) return;
+      event.preventDefault();
+      event.stopPropagation();
+      dismiss();
+    });
+    control.addEventListener('focusout', function (event) {
+      if (!control.contains(event.relatedTarget)) setDropdown(control, false);
+    });
+  });
+  document.addEventListener('pointerdown', function (event) {
+    languageSwitches.forEach(function (control) {
+      if (!control.contains(event.target)) setDropdown(control, false);
+    });
+  });
+
+
   /* ---------- Compact header ---------- */
   var header = document.querySelector('.site-header');
   var headerHover = false;
@@ -50,7 +246,7 @@
   });
   function setMenu(open) {
     toggle.setAttribute('aria-expanded', String(open));
-    toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    toggle.setAttribute('aria-label', translate(open ? 'Close menu' : 'Open menu'));
     menu.hidden = !open;
     document.body.style.overflow = open ? 'hidden' : '';
     syncScrollLock();
@@ -225,7 +421,7 @@
     var dragging = false, grabOffset = 0;
     progress.tabIndex = 0;
     progress.setAttribute('role', 'scrollbar');
-    progress.setAttribute('aria-label', 'Features photo gallery');
+    copyBindings.push(function () { progress.setAttribute('aria-label', translate('Features photo gallery')); });
     progress.setAttribute('aria-orientation', 'horizontal');
     progress.setAttribute('aria-valuemin', '0');
     progress.setAttribute('aria-valuemax', '100');
@@ -314,26 +510,37 @@
     var slides = Array.from(reserve.querySelectorAll('img'));
     var caption = reserve.querySelector('figcaption');
     var captionText = caption.textContent.trim();
-    var readableCaption = document.createElement('span');
-    readableCaption.className = 'reserve__accessible';
-    readableCaption.textContent = captionText;
-    var animatedCaption = document.createElement('span');
-    animatedCaption.setAttribute('aria-hidden', 'true');
-    var letterIndex = 0;
-    captionText.split(/\s+/).forEach(function (word, wordIndex) {
-      if (wordIndex) animatedCaption.append(' ');
-      var group = document.createElement('span');
-      group.className = 'reserve__word';
-      Array.from(word).forEach(function (character) {
-        var letter = document.createElement('span');
-        letter.className = 'reserve__letter';
-        letter.style.setProperty('--letter', letterIndex++);
-        letter.textContent = character;
-        group.append(letter);
-      });
-      animatedCaption.append(group);
-    });
-    caption.replaceChildren(readableCaption, animatedCaption);
+    function renderCaption() {
+      var text = translate(captionText);
+      var readable = document.createElement('span');
+      readable.className = 'reserve__accessible';
+      readable.textContent = text;
+      var animated = document.createElement('span');
+      animated.setAttribute('aria-hidden', 'true');
+      var letterIndex = 0;
+      function appendLetters(word, parent) {
+        Array.from(word).forEach(function (character) {
+          var letter = document.createElement('span');
+          letter.className = 'reserve__letter';
+          letter.style.setProperty('--letter', letterIndex++);
+          letter.textContent = character;
+          parent.append(letter);
+        });
+      }
+      if (language === 'en') {
+        text.split(/\s+/).forEach(function (word, index) {
+          if (index) animated.append(' ');
+          var group = document.createElement('span');
+          group.className = 'reserve__word';
+          appendLetters(word, group);
+          animated.append(group);
+        });
+      } else {
+        appendLetters(text, animated);
+      }
+      caption.replaceChildren(readable, animated);
+    }
+    copyBindings.push(renderCaption);
 
     var active = 0;
     var reserveVisible = false;
@@ -490,6 +697,15 @@
   /* ---------- Enquiry form (opens mail client; swap for a backend endpoint later) ---------- */
   var form = document.getElementById('enquiry-form');
   var status = form.querySelector('.form__status');
+  var statusCopy = '';
+  function showStatus(english) {
+    statusCopy = english;
+    status.textContent = translate(english);
+  }
+  document.addEventListener('hws:language', function () {
+    toggle.setAttribute('aria-label', translate(menu.hidden ? 'Open menu' : 'Close menu'));
+    showStatus(statusCopy);
+  });
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     var ok = true;
@@ -498,11 +714,16 @@
       el.closest('.field').classList.toggle('is-invalid', !valid);
       if (!valid) ok = false;
     });
-    if (!ok) { status.textContent = 'Please complete all fields with a valid email.'; return; }
+    if (!ok) { showStatus('Please complete all fields with a valid email.'); return; }
     var d = new FormData(form);
-    var body = 'Name: ' + d.get('name') + '\nEmail: ' + d.get('email') + '\n\n' + d.get('message');
+    var body = translate('Name') + ': ' + d.get('name') + '\n' + translate('Email') + ': ' + d.get('email') + '\n\n' + d.get('message');
     window.location.href = 'mailto:enquiry@7hingwan.com?subject=' +
-      encodeURIComponent('Leasing enquiry – ' + d.get('name')) + '&body=' + encodeURIComponent(body);
-    status.textContent = 'Thank you – your email app should now open to send the enquiry.';
+      encodeURIComponent(translate('Leasing enquiry') + ' – ' + d.get('name')) + '&body=' + encodeURIComponent(body);
+    showStatus('Thank you – your email app should now open to send the enquiry.');
   });
+  var initialLanguage = new URLSearchParams(window.location.search).get('lang');
+  if (!Object.hasOwn(languageCodes, initialLanguage)) {
+    try { initialLanguage = localStorage.getItem('hws-language'); } catch (error) {}
+  }
+  setLanguage(Object.hasOwn(languageCodes, initialLanguage) ? initialLanguage : 'en');
 })();
