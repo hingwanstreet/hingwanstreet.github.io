@@ -37,7 +37,9 @@
     ["Our Terrace Suite extends your living space outdoors, with a private terrace furnished with dining table and sunbed – a rare open-air escape above the city.",["推開門，起居空間延伸到私人露台。早上可以把咖啡端到戶外，午後在躺椅上曬曬太陽。露台備有餐桌，也可以在這裡吃一頓晚飯。","推开门，起居空间延伸到私人露台。早上可以把咖啡端到户外，午后在躺椅上晒晒太阳。露台备有餐桌，也可以在这里吃一顿晚饭。"]],
     ["Inclusive of",["租金包括","租金包括"]],
     ["Electricity and water supply / Government rates / Management fee",["水電費／政府差餉／管理費","水电费／政府差饷／管理费"]],
-    ["Layout Plan Download",["下載平面圖","下载平面图"]],
+    ["View Layout Plan",["查看平面圖","查看平面图"]],
+    ["Download PDF",["下載 PDF","下载 PDF"]],
+    ["Close layout plan",["關閉平面圖","关闭平面图"]],
     ["The above rates are quoted per calendar month basis and are subject to changes without prior notice.",["以上租金按曆月計算，如有調整，恕不另行通知。","以上租金按日历月计算，如有调整，恕不另行通知。"]],
     ["From bespoke comforts to everyday essentials, every detail is curated to deliver the refined standards of hotel hospitality alongside the warmth and independence of home.",["從早上的 Nespresso 咖啡到夜裡的 Frette 床品，日常用得上的細節，都已備妥。","从早晨的 Nespresso 咖啡到夜晚的 Frette 床品，日常用得上的细节，都已备好。"]],
     ["Electronic card access",["電子門卡","电子门卡"]],
@@ -154,7 +156,7 @@
 
   var languageSwitches = Array.from(document.querySelectorAll('.language-switch'));
   var locationMap = document.querySelector('.locations__map img');
-  copyBindings.push(function () { locationMap.src = 'assets/img/location-map-building-labels-' + language + '.webp'; });
+  copyBindings.push(function () { locationMap.src = 'assets/img/location-map-aligned-roads-' + language + '.webp'; });
   function setDropdown(control, open) {
     control.querySelector('.language-switch__toggle').setAttribute('aria-expanded', String(open));
     control.querySelector('.language-switch__options').inert = !open;
@@ -258,6 +260,7 @@
   var toggle = document.querySelector('.nav-toggle');
   var menu = document.getElementById('mobile-menu');
   var lightbox = document.querySelector('.photo-lightbox');
+  var planLightbox = document.querySelector('.plan-lightbox');
   var page = document.documentElement;
   var lenis = window.Lenis ? new Lenis({
     autoRaf: true,
@@ -268,7 +271,7 @@
   var scrollLocked;
   function syncScrollLock() {
     if (!lenis) return;
-    var locked = page.classList.contains('locked') || page.classList.contains('is-intro') || !menu.hidden || lightbox.open;
+    var locked = page.classList.contains('locked') || page.classList.contains('is-intro') || !menu.hidden || lightbox.open || planLightbox.open;
     // Lenis updates its own classes while scrolling; only react to a change in the site's lock state.
     if (locked === scrollLocked) return;
     scrollLocked = locked;
@@ -634,6 +637,33 @@
     showPhoto(photoIndex + (e.key === 'ArrowRight' ? 1 : -1));
   });
   lightbox.addEventListener('close', syncScrollLock);
+
+  var planTitle = planLightbox.querySelector('h2');
+  var planDownload = planLightbox.querySelector('.plan-lightbox__download');
+  var planPages = planLightbox.querySelector('.plan-lightbox__pages');
+  document.querySelectorAll('.suite__plan').forEach(function (link) {
+    link.addEventListener('click', function (e) {
+      if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      planTitle.textContent = link.closest('.suite__info').querySelector('.suite__name').textContent;
+      planDownload.href = link.href;
+      var total = Number(link.dataset.planPages);
+      var previews = [];
+      for (var i = 1; i <= total; i++) {
+        var image = new Image();
+        image.alt = planTitle.textContent + (total > 1 ? ' (' + i + '/' + total + ')' : '');
+        image.src = link.href.replace(/\.pdf$/, '-' + i + '.webp');
+        previews.push(image);
+      }
+      planPages.replaceChildren(...previews);
+      planLightbox.showModal();
+      planPages.scrollTop = 0;
+      syncScrollLock();
+    });
+  });
+  planLightbox.querySelector('button').addEventListener('click', function () { planLightbox.close(); });
+  planLightbox.addEventListener('click', function (e) { if (e.target === planLightbox) planLightbox.close(); });
+  planLightbox.addEventListener('close', syncScrollLock);
 
   /* ---------- Suite tabs ---------- */
   var tabs = Array.prototype.slice.call(document.querySelectorAll('.tabs__btn'));
