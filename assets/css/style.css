@@ -268,7 +268,7 @@ h1, h2, h3 { margin: 0; font-weight: 400; }
 
 /* ---------- Suites ---------- */
 .suites { padding: calc(92 * var(--s)) var(--gutter) 0; }
-.suites__intro { text-align: center; margin: 0 auto clamp(32px, 4vw, 68px); }
+.suites__intro { text-align: center; margin: 0 auto clamp(52px, 6vw, 108px); }
 .tabs {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, clamp(140px, 15vw, 270px)));
