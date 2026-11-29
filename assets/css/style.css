@@ -239,9 +239,12 @@ h1, h2, h3 { margin: 0; font-weight: 400; }
   transform: translateY(-50%);
   text-align: center;
   color: var(--white);
-  font: 400 clamp(26px, 4vw, 76px)/1.1 "Aboreto", "Cinzel", serif;
+  font: 400 clamp(26px, 4vw, 76px)/1.1 var(--f-display);
   letter-spacing: .06em;
   text-shadow: 0 1px 5px rgb(0 0 0 / .55);
+}
+.hero__title:lang(zh) {
+  font-size: clamp(23px, 3.5vw, 67px);
 }
 
 /* ---------- Intro ---------- */
