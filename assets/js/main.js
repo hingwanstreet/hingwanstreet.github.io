@@ -312,8 +312,6 @@
   var reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   var galleryInterval = 5500;
   var galleryTravel = 1050;
-  var reserveInterval = 6000;
-  var reserveFade = 1400;
 
   /* ---------- Horizontal galleries ---------- */
   function scroller(track, prev, next, onUpdate, autoplay) {
@@ -573,33 +571,56 @@
     copyBindings.push(renderCaption);
 
     var active = 0;
-    var reserveVisible = false;
-    var reserveTimer;
-    function scheduleReserve() {
-      clearTimeout(reserveTimer);
-      if (!reserveVisible || document.hidden || reducedMotion.matches) return;
-      reserveTimer = setTimeout(function () {
-        var following = (active + 1) % slides.length;
-        if (slides[following].complete && slides[following].naturalWidth) {
-          var outgoing = slides[active];
-          outgoing.classList.replace('is-current', 'is-leaving');
-          slides[following].classList.add('is-current');
-          setTimeout(function () { outgoing.classList.remove('is-leaving'); }, reserveFade + 50);
-          active = following;
-        }
-        scheduleReserve();
-      }, reserveInterval);
+    var inView = false;
+    var preparing = false;
+    var ready = false;
+    function syncReservePlayback() {
+      var play = ready && inView && !document.hidden && !reducedMotion.matches;
+      reserve.classList.toggle('is-playing', play);
+      if (ready) reserve.classList.add('has-started');
     }
-    new IntersectionObserver(function (entries) {
-      reserveVisible = entries[0].intersectionRatio >= 0.25;
-      if (reserveVisible) {
-        reserve.classList.add('has-started');
-        slides.forEach(function (slide) { slide.loading = 'eager'; });
+    reserve.addEventListener('animationend', function (event) {
+      var outgoing = event.target;
+      if (event.animationName === 'reserve-fade-out') {
+        outgoing.classList.remove('is-leaving');
+        return;
       }
-      scheduleReserve();
-    }, { threshold: 0.25 }).observe(reserve);
-    document.addEventListener('visibilitychange', scheduleReserve);
-    reducedMotion.addEventListener('change', scheduleReserve);
+      if (event.animationName !== 'reserve-hold' || outgoing !== slides[active]) return;
+      var following = (active + 1) % slides.length;
+      slides[following].classList.add('is-current');
+      // Keep the outgoing zoom animation running above the incoming image.
+      outgoing.classList.replace('is-current', 'is-leaving');
+      active = following;
+    });
+    new IntersectionObserver(function (entries) {
+      var entry = entries[0];
+      inView = entry.isIntersecting;
+      if (!preparing && entry.intersectionRatio >= .25) {
+        preparing = true;
+        slides.forEach(function (slide) { slide.loading = 'eager'; });
+        Promise.all(slides.map(function (slide) {
+          return slide.decode().then(function () { return slide; }, function () { return null; });
+        })).then(function (decoded) {
+          slides = decoded.filter(Boolean);
+          if (slides.length < 2) return;
+          var first = reserve.querySelector('.is-current');
+          if (slides.indexOf(first) < 0) {
+            first.classList.remove('is-current');
+            slides[0].classList.add('is-current');
+          }
+          ready = true;
+          syncReservePlayback();
+        });
+      }
+      syncReservePlayback();
+    }, { threshold: [0, .25] }).observe(reserve);
+    document.addEventListener('visibilitychange', syncReservePlayback);
+    reducedMotion.addEventListener('change', function () {
+      if (reducedMotion.matches) {
+        reserve.querySelectorAll('.is-leaving').forEach(function (slide) { slide.classList.remove('is-leaving'); });
+      }
+      syncReservePlayback();
+    });
   }
 
   /* =========================================================
