@@ -256,7 +256,7 @@ h1, h2, h3 { margin: 0; font-weight: 400; }
 .intro__title-break { display: none; }
 @media (min-width: 960px) {
   .intro__title-break { display: inline; }
-  .intro__title:lang(zh), .intro__body p:lang(zh), .suites__intro:lang(zh), .locations__description:lang(zh) { white-space: pre-line; }
+  .intro__title:lang(zh), .intro__body p:lang(zh), .suites__intro:lang(zh) { white-space: pre-line; }
 }
 .intro__body { max-width: max(0px, calc(845 * var(--s))); margin: 0 auto; }
 
@@ -518,7 +518,7 @@ h1, h2, h3 { margin: 0; font-weight: 400; }
 }
 .amenities__grid li { display: flex; flex-direction: column; align-items: center; }
 .amen-icon {
-  width: max(96px, calc(153 * var(--s)));
+  width: max(86px, calc(138 * var(--s)));
   margin-bottom: calc(32 * var(--s));
 }
 .amenities__grid p { font-size: var(--fs-body); letter-spacing: .02em; }
@@ -533,7 +533,7 @@ h1, h2, h3 { margin: 0; font-weight: 400; }
 /* ---------- Locations ---------- */
 .locations { --locations-gap: calc(59.5 * var(--s)); padding: calc(80 * var(--s)) var(--gutter) 0; text-align: center; }
 .locations__address { font-size: var(--fs-address); margin-top: var(--locations-gap); }
-.locations__description { margin-top: var(--locations-gap); }
+.locations__address a { text-decoration-thickness: 1px; text-underline-offset: .18em; }
 .locations__map-viewport { width: 90%; margin: var(--locations-gap) auto calc(-7.5 * var(--s)); }
 .locations__map { display: block; }
 .locations__map-art { display: block; position: relative; }
