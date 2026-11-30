@@ -484,6 +484,10 @@ h1, h2, h3 { margin: 0; font-weight: 400; }
   object-fit: cover;
   scroll-snap-align: start;
 }
+.features__track img.features__living-photo {
+  width: calc(var(--feature-photo-height) * 955 / 626.5);
+  object-position: 38% center;
+}
 .features__track img.is-portrait { width: calc(var(--feature-photo-height) * 420.5 / 626.5); }
 .progress {
   position: relative;
@@ -519,6 +523,18 @@ h1, h2, h3 { margin: 0; font-weight: 400; }
 .amen-icon {
   width: max(86px, calc(138 * var(--s)));
   margin-bottom: calc(32 * var(--s));
+}
+.amen-icon--daily { position: relative; }
+.amen-icon--daily img { width: 100%; }
+.amen-icon__frequency {
+  position: absolute;
+  top: 16%;
+  left: 48%;
+  font-size: max(9px, calc(14 * var(--s)));
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: .02em;
+  text-transform: uppercase;
 }
 .amenities__grid p { font-size: var(--fs-body); letter-spacing: .02em; }
 .amenities__grid small {
