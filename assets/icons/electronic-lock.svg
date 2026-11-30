@@ -1,14 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"
-     fill="none" stroke="#231f20" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-  <path d="M71 61V11a7 7 0 0 0-7-7H36a7 7 0 0 0-7 7v78a7 7 0 0 0 7 7h28a7 7 0 0 0 7-7V68"/>
-  <rect x="35.5" y="11" width="29" height="23" rx="4"/>
-  <path d="m41 24 7.5-5 4.5 6.5-7.5 5Z
-           M52.5 18.5a7 7 0 0 1 4.5 6m-4-10a11 11 0 0 1 8 10"/>
-  <path d="M41 39h2m6 0h2m6 0h2
-           M41 44.5h2m6 0h2m6 0h2
-           M41 50h2m6 0h2m6 0h2"/>
-  <path d="M58.29 61a9 9 0 1 0 0 7"/>
-  <rect x="46" y="61" width="41" height="7" rx="3.5"/>
-  <circle cx="50" cy="84" r="4.5"/>
-  <path d="M50 82.75v2.5"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 1000 1000"
+     fill="none" stroke="#231f20" stroke-width="18" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M710 610V110a70 70 0 0 0 -70 -70H360a70 70 0 0 0 -70 70v780a70 70 0 0 0 70 70h280a70 70 0 0 0 70 -70V680"/>
+  <rect x="355" y="110" width="290" height="230" rx="40"/>
+  <path d="m410 240 75 -50 45 65 -75 50Z
+           M525 185a70 70 0 0 1 45 60m-40 -100a110 110 0 0 1 80 100"/>
+  <path d="M410 390h20m60 0h20m60 0h20
+           M410 445h20m60 0h20m60 0h20
+           M410 500h20m60 0h20m60 0h20"/>
+  <path d="M582.9 610a90 90 0 1 0 0 70"/>
+  <rect x="460" y="610" width="410" height="70" rx="35"/>
+  <circle cx="500" cy="840" r="45"/>
+  <path d="M500 827.5v25"/>
 </svg>
