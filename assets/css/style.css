@@ -1195,7 +1195,7 @@ html[lang^="zh"] .gate__form :is(input, button), html[lang^="zh"] .gate__soon { 
 .neighbourhood__grid article { display: inline-block; vertical-align: top; width: 100%; break-inside: avoid; margin-bottom: clamp(36px, 4vw, 70px); }
 .neighbourhood__grid img { width: 100%; aspect-ratio: var(--aspect); object-fit: cover; object-position: var(--focus); }
 .neighbourhood__category { margin: 1.25rem 0 .4rem; font-size: .76em; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; }
-.neighbourhood__grid h3 { font-size: clamp(19px, 1.55vw, 28px); line-height: 1.3; margin-bottom: .6rem; }
+.neighbourhood__grid h3 { font-size: clamp(17.1px, 1.395vw, 25.2px); line-height: 1.3; margin-bottom: .6rem; }
 :lang(en) .neighbourhood__grid h3 { font-family: var(--f-display); }
 .neighbourhood__grid a { text-decoration: none; }
 .neighbourhood__grid a:hover { text-decoration: underline; text-underline-offset: .2em; }
