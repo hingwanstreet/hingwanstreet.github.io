@@ -383,9 +383,9 @@
   }
 
   var reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-  var galleryInterval = 5500;
+  var galleryInterval = 4500;
   var galleryTravel = 1050;
-  var galleryArrowTravel = 850;
+  var galleryArrowTravel = 750;
 
   /* ---------- Horizontal galleries ---------- */
   function scroller(track, prev, next, onUpdate, autoplay) {
