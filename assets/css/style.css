@@ -518,7 +518,7 @@ h1, h2, h3 { margin: 0; font-weight: 400; }
 }
 .amenities__grid li { display: flex; flex-direction: column; align-items: center; }
 .amen-icon {
-  width: max(128px, calc(204 * var(--s)));
+  width: max(96px, calc(153 * var(--s)));
   margin-bottom: calc(32 * var(--s));
 }
 .amenities__grid p { font-size: var(--fs-body); letter-spacing: .02em; }
