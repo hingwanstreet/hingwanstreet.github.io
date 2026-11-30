@@ -196,7 +196,8 @@
 
   var languageSwitches = Array.from(document.querySelectorAll('.language-switch'));
   var locationMap = document.querySelector('.locations__map img');
-  copyBindings.push(function () { locationMap.src = 'assets/img/location-map-leaders-' + language + '.webp'; });
+  var locationMapVersion = new URL(locationMap.src).search;
+  copyBindings.push(function () { locationMap.src = 'assets/img/location-map-leaders-' + language + '.webp' + locationMapVersion; });
   var mapViewport = locationMap.closest('.locations__map-viewport');
   function frameWalkingRoute() {
     var width = mapViewport.clientWidth;
