@@ -349,7 +349,7 @@ h1, h2, h3 { margin: 0; font-weight: 400; }
   object-fit: cover;
   scroll-snap-align: start;
 }
-.suite__track.is-sliding { scroll-snap-type: none; }
+.suite__track:is(.is-sliding, .is-dragging) { scroll-snap-type: none; }
 .suite__count {
   margin: calc(11 * var(--s)) 0 0 1.5px;
   font-weight: 700;
@@ -971,9 +971,9 @@ body:has(.site-header.is-compact) { --header-scale: .75; }
 .arrow:focus-visible { filter: drop-shadow(0 0 3px #000) drop-shadow(0 0 4px var(--peach)); }
 .progress.is-dragging { cursor: grabbing; user-select: none; }
 .features__track { position: relative; scroll-snap-type: none; }
-.features__track.is-dragging { scroll-behavior: auto; cursor: grabbing; user-select: none; }
+:is(.features__track, .suite__track).is-dragging { scroll-behavior: auto; cursor: grabbing; user-select: none; }
 .features__track img, .suite__track img { cursor: zoom-in; }
-.features__track.is-dragging img { cursor: grabbing; }
+:is(.features__track, .suite__track).is-dragging img { cursor: grabbing; }
 .features__track img:focus-visible, .suite__track img:focus-visible {
   outline: 2px solid white;
   outline-offset: -4px;
@@ -1044,7 +1044,18 @@ html:has(.photo-lightbox[open]) { overflow: hidden; }
   padding-bottom: 12px;
 }
 .plan-lightbox__toolbar h2 { margin-right: auto; font-size: var(--fs-body); }
-.plan-lightbox__download { min-width: 0; height: 44px; padding-inline: 14px; font-size: var(--fs-micro); white-space: nowrap; }
+.plan-lightbox__download {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: var(--fs-micro);
+  font-weight: 700;
+  text-transform: uppercase;
+  white-space: nowrap;
+  text-decoration-line: none;
+  text-underline-offset: .18em;
+}
+.plan-lightbox__download:is(:hover, :focus-visible) { text-decoration-line: underline; }
 .plan-lightbox .photo-lightbox__close { position: static; flex: 0 0 44px; }
 .plan-lightbox__pages { min-height: 0; overflow: auto; overscroll-behavior: contain; }
 .plan-lightbox__pages img { width: 100%; max-height: none; background: #fff; }
