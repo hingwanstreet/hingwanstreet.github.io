@@ -191,7 +191,7 @@
 
   var languageSwitches = Array.from(document.querySelectorAll('.language-switch'));
   var locationMap = document.querySelector('.locations__map img');
-  copyBindings.push(function () { locationMap.src = 'assets/img/location-map-centred-labels-' + language + '.webp'; });
+  copyBindings.push(function () { locationMap.src = 'assets/img/location-map-leaders-' + language + '.webp'; });
   var mapViewport = locationMap.closest('.locations__map-viewport');
   function frameWalkingRoute() {
     var width = mapViewport.clientWidth;
