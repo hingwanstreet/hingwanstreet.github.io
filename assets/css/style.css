@@ -292,7 +292,6 @@ h1, h2, h3 { margin: 0; font-weight: 400; }
   bottom: calc(104 * var(--s));
   width: calc(850 * var(--s));
   color: #fff;
-  font-size: var(--fs-display);
 }
 
 /* ---------- Suites ---------- */
@@ -685,7 +684,7 @@ h1, h2, h3 { margin: 0; font-weight: 400; }
     background: linear-gradient(to bottom, transparent, rgba(0,0,0,.45));
     pointer-events: none;
   }
-  .reserve__text { z-index: 1; left: 16px; right: 16px; width: auto; bottom: 24px; font-size: calc(23px * var(--display-scale)); line-height: 1.25; }
+  .reserve__text { z-index: 1; left: 16px; right: 16px; width: auto; bottom: 24px; line-height: 1.25; }
 
   .suites { padding: 88px 0 0; }
   .suites__intro { margin-inline: var(--gutter); }
