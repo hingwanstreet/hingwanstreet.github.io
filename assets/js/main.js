@@ -289,7 +289,27 @@
   /* ---------- Compact header ---------- */
   var header = document.querySelector('.site-header');
   var headerHover = false;
+  var sectionLinks = document.querySelectorAll('.nav__link, .mobile-menu a[href^="#"]');
+  var navSections = Array.from(document.querySelectorAll('main > section[id]'));
+  var currentSection;
+  function updateCurrentSection() {
+    var guide = header.getBoundingClientRect().bottom + 24;
+    var section = navSections.find(function (el) {
+      var bounds = el.getBoundingClientRect();
+      return bounds.top <= guide && bounds.bottom > guide;
+    });
+    var id = section && (section.id === 'neighbourhood' ? 'locations' : section.id);
+    if (id === currentSection) return;
+    currentSection = id;
+    sectionLinks.forEach(function (link) {
+      if (link.hash === '#' + id) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    });
+  }
+  window.addEventListener('resize', updateCurrentSection);
+  window.addEventListener('pageshow', updateCurrentSection);
   function onScroll() {
+    updateCurrentSection();
     header.classList.toggle('is-scrolled', window.scrollY > 10);
     header.classList.toggle('is-compact', window.scrollY > 88 && !headerHover && !header.matches(':focus-within') && toggle.getAttribute('aria-expanded') !== 'true');
   }
