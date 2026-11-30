@@ -57,7 +57,7 @@
     ["Serviced Apartment in the heart of Wan Chai",["港島灣仔區\n標誌性服務式住宅","港岛湾仔区\n标志性服务式住宅"]],
     ["7 Hing Wan Street takes its character from the streets of Wan Chai. Our fully furnished suites offer the comfort and privacy of home, with the life of the neighbourhood just outside.",["慶雲街7號的套房備有傢俬及家電，讓人住得舒適自在。\n走出門外，便是灣仔熱鬧的街巷。","庆云街7号的套房配备家具和家电，住起来舒适自在。\n走出门外，便是湾仔热闹的街巷。"]],
     ["By exercising best practices in conservation and adaptive reuse, the building is refurbished into 16 spacious and fully fitted apartments with modern provisions and housekeeping services. Flexible term from 1 month is available.",["寓所設有16間服務式套房，由小巧的迷你套房，以至連私人露台的房型，各有特色。\n所有套房均備有傢俬及家電，並提供定期清潔服務。\n租期由一個月起。","公寓共有16套客房，可选择小巧的迷你套房，也可选择带私人露台的房型。\n所有套房均配备家具和家电，并提供定期清洁服务，一个月起租。"]],
-    ["Enjoy thoughtful, complimentary touches for an effortless stay.",["備好一室所需，讓你安心住下。","日常所需一应俱全，只等你入住。"]],
+    ["Enjoy thoughtful, complimentary touches for an effortless stay.",["備好一室所需，讓你安心入住。","日常所需一应俱全，让你安心入住。"]],
     ["Standard Suite",["標準套房","标准套房"]],
     ["Mini Suite",["迷你套房","迷你套房"]],
     ["Terrace Suite",["露台套房","露台套房"]],
