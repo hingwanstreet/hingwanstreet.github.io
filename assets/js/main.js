@@ -357,19 +357,6 @@
     }, { threshold: 0.15 }).observe(enq);
   }
 
-  /* Phone: tuck the round CTA away while scrolling down, bring it back on scroll-up / pause */
-  var phone = window.matchMedia('(max-width: 640px)');
-  var lastY = window.scrollY, idle;
-  window.addEventListener('scroll', function () {
-    if (!phone.matches) { cta.classList.remove('is-tucked'); return; }
-    var y = window.scrollY;
-    if (y > lastY + 4) cta.classList.add('is-tucked');
-    else if (y < lastY - 4) cta.classList.remove('is-tucked');
-    lastY = y;
-    clearTimeout(idle);
-    idle = setTimeout(function () { cta.classList.remove('is-tucked'); }, 1200);
-  }, { passive: true });
-
   var reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   var galleryInterval = 5500;
   var galleryTravel = 1050;
@@ -379,7 +366,6 @@
     var photos = Array.from(track.children);
     var targetIndex = null;
     var frameId = 0;
-    var autoDirection = 1;
     var visible = false;
     var timer;
     var pointerDown = false;
@@ -400,9 +386,8 @@
     }
     function update() {
       var max = scrollLimit();
-      var current = targetIndex === null ? nearest() : targetIndex;
-      prev.disabled = (featureTrack || current === 0) && track.scrollLeft <= 2;
-      next.disabled = (featureTrack || current === photos.length - 1) && track.scrollLeft >= max - 2;
+      prev.disabled = featureTrack && track.scrollLeft <= 2;
+      next.disabled = featureTrack && track.scrollLeft >= max - 2;
       if (onUpdate) onUpdate(max);
     }
     function cancelTravel() {
@@ -440,8 +425,8 @@
         if (nextIndex !== -1) goTo(nextIndex);
       } else {
         var current = targetIndex === null ? nearest() : targetIndex;
-        var index = Math.max(0, Math.min(photos.length - 1, current + direction));
-        if (index !== current) goTo(index);
+        var index = (current + direction + photos.length) % photos.length;
+        goTo(index, index !== current + direction);
       }
     }
     function schedule() {
@@ -453,10 +438,7 @@
             if (track.scrollLeft >= scrollLimit() - 2) goTo(0, true);
             else move(1);
           } else {
-            var current = nearest();
-            if (current === photos.length - 1) autoDirection = -1;
-            else if (current === 0) autoDirection = 1;
-            goTo(current + autoDirection);
+            move(1);
           }
         }
         schedule();
