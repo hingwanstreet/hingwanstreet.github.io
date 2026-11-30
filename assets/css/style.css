@@ -685,6 +685,7 @@ h1, h2, h3 { margin: 0; font-weight: 400; }
   .intro { padding: 80px var(--gutter); }
   .intro__title { margin-bottom: 24px; }
   .intro__body { text-align: left; }
+  .intro .intro__body { text-align: center; }
 
   .reserve { padding: 0; }
   .reserve__media { aspect-ratio: 4 / 5; }
@@ -1198,3 +1199,8 @@ html[lang^="zh"] .gate__form :is(input, button), html[lang^="zh"] .gate__soon { 
 .neighbourhood__grid p:last-child { line-height: 1.75; max-width: 43ch; }
 @media (max-width: 900px) { .neighbourhood__grid { columns: 2; column-gap: clamp(32px, 4.6vw, 88px); } }
 @media (max-width: 560px) { .neighbourhood__grid { columns: 2; column-gap: 16px; } #neighbourhood { padding-inline: var(--gutter); } }
+
+@media (max-width: 640px) {
+  .intro__body, .suite__desc, .features__lead, .amenities__lead { line-height: 1.48; }
+  .neighbourhood__grid p:last-child { line-height: 1.6; }
+}
