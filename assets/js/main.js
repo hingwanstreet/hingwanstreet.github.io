@@ -385,6 +385,7 @@
   var reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   var galleryInterval = 5500;
   var galleryTravel = 1050;
+  var galleryArrowTravel = 850;
 
   /* ---------- Horizontal galleries ---------- */
   function scroller(track, prev, next, onUpdate, autoplay) {
@@ -406,9 +407,9 @@
       var limit = scrollLimit();
       return index === photos.length - 1 ? limit : Math.min(photos[index].offsetLeft - photos[0].offsetLeft, limit);
     }
-    function nearest() {
+    function nearest(left) {
       return photos.reduce(function (best, photo, index) {
-        return Math.abs(position(index) - track.scrollLeft) < Math.abs(position(best) - track.scrollLeft) ? index : best;
+        return Math.abs(position(index) - left) < Math.abs(position(best) - left) ? index : best;
       }, 0);
     }
     function update() {
@@ -426,9 +427,9 @@
       targetIndex = null;
       track.classList.remove('is-sliding');
     }
-    function goTo(index, instant) {
+    function goTo(index, duration) {
       cancelTravel();
-      if (instant || reducedMotion.matches) {
+      if (reducedMotion.matches) {
         track.scrollLeft = position(index);
         update();
         return;
@@ -438,7 +439,7 @@
       var origin = track.scrollLeft;
       var start = performance.now();
       function advance(now) {
-        var fraction = Math.min(1, (now - start) / galleryTravel);
+        var fraction = Math.min(1, (now - start) / duration);
         var eased = (1 - Math.cos(Math.PI * fraction)) / 2;
         track.scrollLeft = origin + (position(index) - origin) * eased;
         if (fraction < 1) frameId = requestAnimationFrame(advance);
@@ -446,9 +447,9 @@
       }
       frameId = requestAnimationFrame(advance);
     }
-    function wrapTo(index, direction) {
+    function wrapTo(index, direction, duration) {
       cancelTravel();
-      if (reducedMotion.matches) { goTo(index, true); return; }
+      if (reducedMotion.matches) { goTo(index, duration); return; }
       // Keep the outgoing viewport visible while the real track slides in.
       outgoing = track.cloneNode(true);
       outgoing.removeAttribute('id');
@@ -459,7 +460,7 @@
       outgoing.scrollLeft = track.scrollLeft;
       track.scrollLeft = position(index);
       update();
-      var timing = { duration: galleryTravel, easing: 'ease-in-out' };
+      var timing = { duration: duration, easing: 'ease-in-out' };
       function slide(element, from, to) {
         return element.animate([{ transform: 'translateX(' + from + '%)' },
           { transform: 'translateX(' + to + '%)' }], timing);
@@ -467,19 +468,19 @@
       wrapAnimations = [slide(outgoing, 0, -100 * direction), slide(track, 100 * direction, 0)];
       wrapAnimations[1].onfinish = cancelTravel;
     }
-    function move(direction) {
+    function move(direction, duration = galleryTravel) {
       if (featureTrack) {
         var left = targetIndex === null ? track.scrollLeft : position(targetIndex);
         var nextIndex = direction > 0
           ? photos.findIndex(function (photo, index) { return position(index) > left + 2; })
           : photos.findLastIndex(function (photo, index) { return position(index) < left - 2; });
-        if (nextIndex !== -1) goTo(nextIndex);
-        else wrapTo(direction > 0 ? 0 : photos.length - 1, direction);
+        if (nextIndex !== -1) goTo(nextIndex, duration);
+        else wrapTo(direction > 0 ? 0 : photos.length - 1, direction, duration);
       } else {
-        var current = targetIndex === null ? nearest() : targetIndex;
+        var current = targetIndex === null ? nearest(track.scrollLeft) : targetIndex;
         var index = (current + direction + photos.length) % photos.length;
-        if (index !== current + direction) wrapTo(index, direction);
-        else goTo(index);
+        if (index !== current + direction) wrapTo(index, direction, duration);
+        else goTo(index, duration);
       }
     }
     function schedule() {
@@ -492,8 +493,8 @@
         schedule();
       }, galleryInterval);
     }
-    prev.addEventListener('click', function () { move(-1); schedule(); });
-    next.addEventListener('click', function () { move(1); schedule(); });
+    prev.addEventListener('click', function () { move(-1, galleryArrowTravel); schedule(); });
+    next.addEventListener('click', function () { move(1, galleryArrowTravel); schedule(); });
     track.addEventListener('scroll', update, { passive: true });
     track.addEventListener('wheel', function (event) {
       if (event.deltaX || event.shiftKey) { cancelTravel(); schedule(); }
@@ -521,6 +522,9 @@
       reducedMotion.addEventListener('change', schedule);
       lightbox.addEventListener('close', schedule);
     }
+    enablePhotoDrag(track, featureTrack ? null : function (momentum) {
+      goTo(nearest(track.scrollLeft + momentum), 360);
+    });
     update();
     return update;
   }
@@ -600,8 +604,8 @@
     }, c);
   });
 
-  /* Drag the feature photos with a mouse. Touch keeps the browser's native swipe. */
-  document.querySelectorAll('.features__track').forEach(function (track) {
+  /* Mouse and pen dragging. Touch keeps the browser's native swipe. */
+  function enablePhotoDrag(track, settle) {
     var pointerId = null;
     var startX, startScroll;
     var lastX, lastMove, velocity;
@@ -611,7 +615,7 @@
       cancelAnimationFrame(glideFrame);
       glideFrame = 0;
     }
-    track.closest('[data-carousel]').addEventListener('pointerdown', stopGlide, true);
+    track.closest('[data-carousel], [data-gallery]').addEventListener('pointerdown', stopGlide, true);
     track.addEventListener('wheel', stopGlide, { passive: true });
     track.addEventListener('pointerdown', function (e) {
       if (!e.isPrimary || e.button !== 0) return;
@@ -641,10 +645,12 @@
     function finishDrag(e) {
       if (e.pointerId !== pointerId) return;
       pointerId = null;
+      var flick = dragged && e.type === 'pointerup' && !reducedMotion.matches && e.timeStamp - lastMove <= 85;
+      var distance = flick ? Math.max(-180, Math.min(180, velocity * 150)) : 0;
+      if (dragged && settle) settle(distance);
       track.classList.remove('is-dragging');
-      if (!dragged || e.type !== 'pointerup' || reducedMotion.matches || e.timeStamp - lastMove > 85) return;
+      if (settle || !distance) return;
       var origin = track.scrollLeft;
-      var distance = Math.max(-180, Math.min(180, velocity * 150));
       var target = Math.max(0, Math.min(track.scrollWidth - track.clientWidth, origin + distance));
       if (Math.abs(target - origin) < 4) return;
       var start = performance.now();
@@ -665,7 +671,7 @@
       }
       dragged = false;
     }, true);
-  });
+  }
 
   var enlargedPhoto = lightbox.querySelector('img');
   var openPhotos = [];
