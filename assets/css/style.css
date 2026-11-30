@@ -1224,3 +1224,4 @@ html:lang(en) .credit-suffix, html:lang(zh) .credit-prefix { display: none; }
 .gallery-frame > .arrow::after { content: ""; position: absolute; inset: -9px -12px; }
 
 @media (max-width: 640px) { .equipment label { font-size: clamp(9px, 3vw, 12.075px); letter-spacing: .06em; } }
+.tabs__btn:not(.is-active), .equipment input:not(:checked) + label { color: #737373; }
