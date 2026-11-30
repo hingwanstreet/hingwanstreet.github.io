@@ -684,8 +684,7 @@ h1, h2, h3 { margin: 0; font-weight: 400; }
   .hero__title { top: min(81%, calc(100% - 124px - env(safe-area-inset-bottom))); }
   .intro { padding: 80px var(--gutter); }
   .intro__title { margin-bottom: 24px; }
-  .intro__body { text-align: left; }
-  .intro .intro__body { text-align: center; }
+  .intro__body { text-align: center; }
 
   .reserve { padding: 0; }
   .reserve__media { aspect-ratio: 4 / 5; }
