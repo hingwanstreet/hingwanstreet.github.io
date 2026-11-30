@@ -396,6 +396,8 @@
     var pointerDown = false;
     var featureTrack = track.classList.contains('features__track');
 
+    var wrapAnimations = [];
+    var outgoing;
     function scrollLimit() {
       return Math.max(0, track.scrollWidth - track.clientWidth);
     }
@@ -411,11 +413,14 @@
     }
     function update() {
       var max = scrollLimit();
-      prev.disabled = featureTrack && track.scrollLeft <= 2;
-      next.disabled = featureTrack && track.scrollLeft >= max - 2;
+      prev.disabled = max <= 2;
+      next.disabled = max <= 2;
       if (onUpdate) onUpdate(max);
     }
     function cancelTravel() {
+      wrapAnimations.forEach(function (animation) { animation.cancel(); });
+      wrapAnimations = [];
+      if (outgoing) { outgoing.remove(); outgoing = null; }
       cancelAnimationFrame(frameId);
       frameId = 0;
       targetIndex = null;
@@ -441,6 +446,27 @@
       }
       frameId = requestAnimationFrame(advance);
     }
+    function wrapTo(index, direction) {
+      cancelTravel();
+      if (reducedMotion.matches) { goTo(index, true); return; }
+      // Keep the outgoing viewport visible while the real track slides in.
+      outgoing = track.cloneNode(true);
+      outgoing.removeAttribute('id');
+      outgoing.inert = true;
+      outgoing.setAttribute('aria-hidden', 'true');
+      outgoing.classList.add('gallery-outgoing', 'is-sliding');
+      track.after(outgoing);
+      outgoing.scrollLeft = track.scrollLeft;
+      track.scrollLeft = position(index);
+      update();
+      var timing = { duration: galleryTravel, easing: 'ease-in-out' };
+      function slide(element, from, to) {
+        return element.animate([{ transform: 'translateX(' + from + '%)' },
+          { transform: 'translateX(' + to + '%)' }], timing);
+      }
+      wrapAnimations = [slide(outgoing, 0, -100 * direction), slide(track, 100 * direction, 0)];
+      wrapAnimations[1].onfinish = cancelTravel;
+    }
     function move(direction) {
       if (featureTrack) {
         var left = targetIndex === null ? track.scrollLeft : position(targetIndex);
@@ -448,10 +474,12 @@
           ? photos.findIndex(function (photo, index) { return position(index) > left + 2; })
           : photos.findLastIndex(function (photo, index) { return position(index) < left - 2; });
         if (nextIndex !== -1) goTo(nextIndex);
+        else wrapTo(direction > 0 ? 0 : photos.length - 1, direction);
       } else {
         var current = targetIndex === null ? nearest() : targetIndex;
         var index = (current + direction + photos.length) % photos.length;
-        goTo(index, index !== current + direction);
+        if (index !== current + direction) wrapTo(index, direction);
+        else goTo(index);
       }
     }
     function schedule() {
@@ -459,12 +487,7 @@
       if (!autoplay || !visible || document.hidden || reducedMotion.matches || pointerDown || lightbox.open) return;
       timer = setTimeout(function () {
         if (!autoplay.querySelector(':focus-visible')) {
-          if (featureTrack) {
-            if (track.scrollLeft >= scrollLimit() - 2) goTo(0, true);
-            else move(1);
-          } else {
-            move(1);
-          }
+          move(1);
         }
         schedule();
       }, galleryInterval);
