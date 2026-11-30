@@ -340,7 +340,7 @@ h1, h2, h3 { margin: 0; font-weight: 400; }
   overflow-x: auto;
   scroll-snap-type: x mandatory;
   scrollbar-width: none;
-  aspect-ratio: 935.5 / 852;
+  aspect-ratio: 935.5 / 809.4;
 }
 .suite__track::-webkit-scrollbar { display: none; }
 .suite__track img {
@@ -662,6 +662,7 @@ h1, h2, h3 { margin: 0; font-weight: 400; }
   :root { --s: min(1px, 100vw / 1280); }
 
   .suite { grid-template-columns: 1fr; }
+  .suite__track { aspect-ratio: 935.5 / 852; }
   .suite__info { padding: 40px var(--gutter) 8px; }
 
   .features__grid { grid-template-columns: 1fr; row-gap: 40px; }
