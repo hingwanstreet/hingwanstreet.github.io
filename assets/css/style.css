@@ -1209,3 +1209,6 @@ html[lang^="zh"] .gate__form :is(input, button), html[lang^="zh"] .gate__soon { 
 .equipment .mini-only, .equipment .terrace-only, #eq-mini:checked ~ ul .full-suite { display: none; }
 #eq-mini:checked ~ ul .mini-only, #eq-terrace:checked ~ ul .terrace-only { display: list-item; }
 html:lang(en) .credit-suffix, html:lang(zh) .credit-prefix { display: none; }
+@media (width < 1920px) {
+  .locations__map-viewport { width: auto; margin-inline: calc(-1 * var(--gutter)); }
+}
