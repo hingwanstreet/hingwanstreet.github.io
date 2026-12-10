@@ -142,6 +142,10 @@
     ["Terrace Suite bathroom vanity",["露台套房浴室洗手枱","露台套房浴室洗手台"]],
     ["Terrace Suite living area and kitchenette",["露台套房起居區及小廚房","露台套房起居区及小厨房"]],
     ["Terrace Suite outdoor terrace",["露台套房戶外露台","露台套房户外露台"]],
+    ["Standard Suite kitchenette and coffee corner", ["標準套房小廚房及咖啡角", "标准套房小厨房及咖啡角"]],
+    ["Standard Suite dining area and kitchenette", ["標準套房用餐區及小廚房", "标准套房用餐区及小厨房"]],
+    ["Mini Suite refrigerator and microwave oven", ["迷你套房雪櫃及微波爐", "迷你套房冰箱和微波炉"]],
+    ["Terrace Suite kitchenette and in-suite laundry machine", ["露台套房小廚房及室內洗衣乾衣機", "露台套房小厨房和室内洗烘一体机"]],
     ["Stainless steel kitchenette",["不鏽鋼小廚房","不锈钢小厨房"]],
     ["Living room with kitchenette and in-suite washing machine",["設有小廚房及洗衣機的客廳","设有小厨房及洗衣机的客厅"]],
     ["Bathroom vanity with toiletries",["浴室洗手枱及洗漱用品","浴室洗手台及洗漱用品"]],
@@ -498,6 +502,11 @@
     prev.addEventListener('click', function () { move(-1, galleryArrowTravel); schedule(); });
     next.addEventListener('click', function () { move(1, galleryArrowTravel); schedule(); });
     track.addEventListener('scroll', update, { passive: true });
+    track.addEventListener('galleryhide', function () {
+      cancelTravel();
+      visible = false;
+      schedule();
+    });
     track.addEventListener('wheel', function (event) {
       if (event.deltaX || event.shiftKey) { cancelTravel(); schedule(); }
     }, { passive: true });
@@ -540,6 +549,28 @@
     }, g));
   });
 
+  var equipmentChoices = document.querySelectorAll('input[name="equipment-suite"]');
+  var equipmentGalleries = document.querySelectorAll('[data-equipment-gallery]');
+  function showEquipmentGallery() {
+    var active = document.querySelector('input[name="equipment-suite"]:checked');
+    equipmentGalleries.forEach(function (gallery) {
+      var show = gallery.dataset.equipmentGallery === active.id;
+      if (!gallery.hidden === show) return;
+      var track = gallery.querySelector('.features__track');
+      if (show) {
+        gallery.hidden = false;
+        track.scrollLeft = 0;
+      } else {
+        track.dispatchEvent(new Event('galleryhide'));
+        gallery.hidden = true;
+      }
+    });
+  }
+  equipmentChoices.forEach(function (choice) {
+    choice.addEventListener('change', showEquipmentGallery);
+  });
+  if (equipmentGalleries.length) showEquipmentGallery();
+
   /* Features carousel (progress bar) */
   document.querySelectorAll('[data-carousel]').forEach(function (c) {
     var track = c.querySelector('.features__track');
@@ -552,7 +583,7 @@
     progress.setAttribute('aria-orientation', 'horizontal');
     progress.setAttribute('aria-valuemin', '0');
     progress.setAttribute('aria-valuemax', '100');
-    track.id = track.id || 'features-photo-track';
+    track.id = track.id || (c.id ? c.id + '-track' : 'features-photo-track');
     progress.setAttribute('aria-controls', track.id);
     function movePointer(e) {
       var rect = progress.getBoundingClientRect();
@@ -619,6 +650,7 @@
     }
     track.closest('[data-carousel], [data-gallery]').addEventListener('pointerdown', stopGlide, true);
     track.addEventListener('wheel', stopGlide, { passive: true });
+    track.addEventListener('galleryhide', stopGlide);
     track.addEventListener('pointerdown', function (e) {
       if (!e.isPrimary || e.button !== 0) return;
       dragged = false;
