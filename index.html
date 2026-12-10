@@ -435,9 +435,9 @@ html.locked .gate {
         <p class="features__lead">From bespoke comforts to everyday essentials, every detail is curated to deliver the refined standards of hotel hospitality alongside the warmth and independence of home.</p>
         <fieldset class="equipment">
           <legend>Suite equipment</legend>
-          <input type="radio" name="equipment-suite" id="eq-standard" checked><label for="eq-standard">Standard Suite</label>
-          <input type="radio" name="equipment-suite" id="eq-mini"><label for="eq-mini">Mini Suite</label>
-          <input type="radio" name="equipment-suite" id="eq-terrace"><label for="eq-terrace">Terrace Suite</label>
+          <input type="radio" name="equipment-suite" id="eq-standard" aria-controls="features-photos-standard" checked><label for="eq-standard">Standard Suite</label>
+          <input type="radio" name="equipment-suite" id="eq-mini" aria-controls="features-photos-mini"><label for="eq-mini">Mini Suite</label>
+          <input type="radio" name="equipment-suite" id="eq-terrace" aria-controls="features-photos-terrace"><label for="eq-terrace">Terrace Suite</label>
         <ul class="dash-list">
           <li>Electronic door lock</li>
           <li>Electronic safe</li>
@@ -450,15 +450,34 @@ html.locked .gate {
           <p class="features__note"><small>*Mini Suites are equipped with a refrigerator &amp; microwave oven</small></p>
         </fieldset>
       </div>
-      <div class="features__gallery" data-carousel>
+      <div class="features__gallery" id="features-photos-standard" data-carousel data-equipment-gallery="eq-standard">
         <div class="gallery-frame">
           <div class="features__track" data-lenis-prevent-horizontal>
-            <img class="features__living-photo" src="assets/img/feature-living.jpg" alt="Living room with kitchenette and in-suite washing machine" loading="lazy">
-            <img src="assets/img/feature-clock.jpg" alt="Wall clock detail" loading="lazy">
-            <img class="is-portrait" src="assets/img/feature-kitchen.jpg" alt="Stainless steel kitchenette" loading="lazy">
-            <img src="assets/img/feature-nespresso.jpg" alt="Nespresso coffee machine" loading="lazy">
-            <img src="assets/img/feature-wc.jpg" alt="Bathroom" loading="lazy">
-            <img src="assets/img/feature-bath.jpg" alt="Bathroom vanity with toiletries" loading="lazy">
+            <img src="assets/img/feature-standard-kitchen-detail.webp" alt="Standard Suite kitchenette and coffee corner" loading="lazy">
+            <img class="features__living-photo" src="assets/img/feature-standard-kitchen-wide.webp" alt="Standard Suite dining area and kitchenette" loading="lazy">
+          </div>
+          <button class="arrow arrow--prev" aria-label="Previous photo"></button>
+          <button class="arrow arrow--next" aria-label="Next photo"></button>
+        </div>
+        <div class="progress"><span class="progress__bar"></span></div>
+      </div>
+      <div class="features__gallery" id="features-photos-mini" data-carousel data-equipment-gallery="eq-mini" hidden>
+        <div class="gallery-frame">
+          <div class="features__track" data-lenis-prevent-horizontal>
+            <img class="is-portrait" src="assets/img/feature-mini-refrigerator-microwave.webp" alt="Mini Suite refrigerator and microwave oven" loading="lazy">
+            <img src="assets/img/mini-suite-01-bedroom.webp" alt="Mini Suite bedroom" loading="lazy">
+          </div>
+          <button class="arrow arrow--prev" aria-label="Previous photo"></button>
+          <button class="arrow arrow--next" aria-label="Next photo"></button>
+        </div>
+        <div class="progress"><span class="progress__bar"></span></div>
+      </div>
+      <div class="features__gallery" id="features-photos-terrace" data-carousel data-equipment-gallery="eq-terrace" hidden>
+        <div class="gallery-frame">
+          <div class="features__track" data-lenis-prevent-horizontal>
+            <img src="assets/img/feature-terrace-kitchen-laundry.webp" alt="Terrace Suite kitchenette and in-suite laundry machine" loading="lazy">
+            <img class="features__living-photo" src="assets/img/terrace-suite-03-living.webp" alt="Terrace Suite living area and kitchenette" loading="lazy">
+            <img class="is-portrait" src="assets/img/terrace-suite-04-outdoor.webp" alt="Terrace Suite outdoor terrace" loading="lazy">
           </div>
           <button class="arrow arrow--prev" aria-label="Previous photo"></button>
           <button class="arrow arrow--next" aria-label="Next photo"></button>
@@ -655,6 +674,6 @@ html.locked .gate {
 </dialog>
 
 <script src="https://unpkg.com/lenis@1.3.29/dist/lenis.min.js"></script>
-<script src="assets/js/main.js?v=65"></script>
+<script src="assets/js/main.js?v=66"></script>
 </body>
 </html>
