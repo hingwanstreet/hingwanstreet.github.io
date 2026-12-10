@@ -1067,8 +1067,18 @@ html:has(.photo-lightbox[open]) { overflow: hidden; }
 .plan-lightbox__download:is(:hover, :focus-visible) { text-decoration-line: underline; }
 .plan-lightbox .photo-lightbox__close { position: static; flex: 0 0 44px; }
 .plan-lightbox__pages { min-height: 0; overflow: auto; overscroll-behavior: contain; }
-.plan-lightbox__pages img { width: 100%; max-height: none; background: #fff; }
-.plan-lightbox__pages.is-zoomed img { width: 175%; max-width: none; }
+.plan-lightbox__pages img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: calc(100dvh - clamp(24px, 6vw, 72px) - 88px);
+}
+.plan-lightbox__pages.is-zoomed img { width: 175%; max-width: none; max-height: none; }
+.plan-lightbox__note {
+  margin: 8px 0 0;
+  text-align: center;
+  font-size: var(--fs-micro);
+}
 .plan-lightbox__pages img + img { margin-top: 12px; }
 @media (max-width: 640px) { .progress { margin-top: 4px; } }
 /* Lenis and the native galleries have independent scroll handling. */
