@@ -1038,7 +1038,7 @@ html:has(.photo-lightbox[open]) { overflow: hidden; }
 .plan-lightbox__content {
   display: flex;
   flex-direction: column;
-  width: min(100%, 860px);
+  width: min(100%, 1280px);
   max-height: 100%;
   min-height: 0;
 }
@@ -1048,8 +1048,12 @@ html:has(.photo-lightbox[open]) { overflow: hidden; }
   gap: 10px;
   padding-bottom: 12px;
 }
-.plan-lightbox__toolbar h2 { margin-right: auto; font-size: var(--fs-body); }
-.plan-lightbox__download {
+.plan-lightbox__toolbar h2 { margin-right: auto; min-width: 0; font-size: var(--fs-body); }
+.plan-lightbox__zoom {
+  border: 0; padding: 0 4px; background: transparent; color: inherit; cursor: pointer;
+}
+.plan-lightbox__zoom[aria-pressed="true"] { text-decoration: underline; }
+.plan-lightbox__zoom, .plan-lightbox__download {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
@@ -1064,6 +1068,7 @@ html:has(.photo-lightbox[open]) { overflow: hidden; }
 .plan-lightbox .photo-lightbox__close { position: static; flex: 0 0 44px; }
 .plan-lightbox__pages { min-height: 0; overflow: auto; overscroll-behavior: contain; }
 .plan-lightbox__pages img { width: 100%; max-height: none; background: #fff; }
+.plan-lightbox__pages.is-zoomed img { width: 175%; max-width: none; }
 .plan-lightbox__pages img + img { margin-top: 12px; }
 @media (max-width: 640px) { .progress { margin-top: 4px; } }
 /* Lenis and the native galleries have independent scroll handling. */
