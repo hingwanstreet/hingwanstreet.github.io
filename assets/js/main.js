@@ -86,7 +86,7 @@
     ["Nespresso coffee machine",["Nespresso 咖啡機","Nespresso 咖啡机"]],
     ["Rainforest shower",["雨淋花灑","雨淋花洒"]],
     ["Complimentary Wi-Fi access",["免費 Wi-Fi","免费 Wi-Fi"]],
-    ["*Mini Suites are equipped with fridge & microwave oven",["* 迷你套房設雪櫃及微波爐。","* 迷你套房配有冰箱和微波炉。"]],
+    ["*Mini Suites are equipped with a refrigerator & microwave oven",["* 迷你套房設雪櫃及微波爐。","* 迷你套房配有冰箱和微波炉。"]],
     ["Terrace Suite (in addition to the above)",["露台套房另備","露台套房另配"]],
     ["Outdoor dining table and sunbed",["戶外餐桌及躺椅","户外餐桌和躺椅"]],
     ["Enjoy effortless living with regular housekeeping, fresh linen changes, and attentive residential care.",["我們會定期打掃套房，換上潔淨的床單和毛巾。各類套房的清潔安排如下。","我们会定期打扫房间，更换干净的床单和毛巾。不同房型的清洁安排如下。"]],
