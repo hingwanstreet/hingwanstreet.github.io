@@ -74,6 +74,7 @@
     ["View Floor Plan",["查看平面圖","查看平面图"]],
     ["Zoom plan",["放大平面圖","放大平面图"]],
     ["Download PDF",["下載 PDF","下载 PDF"]],
+    ["For reference only. Not to scale.",["僅供參考，並非按比例繪製。","仅供参考，并非按比例绘制。"]],
     ["Close floor plan",["關閉平面圖","关闭平面图"]],
     ["The above rates are quoted per calendar month basis and are subject to changes without prior notice.",["租金按曆月計算。如有調整，恕不另行通知。","租金按自然月计算。如有调整，恕不另行通知。"]],
     ["From bespoke comforts to everyday essentials, every detail is curated to deliver the refined standards of hotel hospitality alongside the warmth and independence of home.",["套房備有日常所需設備，讓你住得自在。","套房备有日常所需设备，让你住得自在。"]],
@@ -772,7 +773,7 @@
       for (var i = 1; i <= total; i++) {
         var image = new Image();
         image.alt = planTitle.textContent + (total > 1 ? ' (' + i + '/' + total + ')' : '');
-        image.src = link.href.replace(/\.pdf$/, '-' + i + '.webp');
+        image.src = link.href.replace(/\.pdf$/, '-' + i + '-detail.svg');
         previews.push(image);
       }
       planZoom.setAttribute('aria-pressed', 'false');
