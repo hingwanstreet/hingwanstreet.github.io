@@ -71,11 +71,12 @@
     ["Our Terrace Suite extends your living space outdoors, with a private terrace furnished with dining table and sunbed – a rare open-air escape above the city.",["套房連接私人露台，擺放了餐桌和躺椅。天氣晴好時，可以在戶外吃早餐，餐後倚在躺椅上，享受片刻寧靜。","套房连着一处私人露台，设有餐桌和躺椅。天气晴好时，可以在露台上吃早餐，饭后躺下来晒晒太阳。"]],
     ["Inclusive of",["租金包括","租金包括"]],
     ["Electricity and water supply / Government rates / Management fee",["水電費、差餉及管理費","水电费、差饷及管理费"]],
-    ["View Layout Plan",["查看平面圖","查看平面图"]],
+    ["View Floor Plan",["查看平面圖","查看平面图"]],
+    ["Zoom plan",["放大平面圖","放大平面图"]],
     ["Download PDF",["下載 PDF","下载 PDF"]],
-    ["Close layout plan",["關閉平面圖","关闭平面图"]],
+    ["Close floor plan",["關閉平面圖","关闭平面图"]],
     ["The above rates are quoted per calendar month basis and are subject to changes without prior notice.",["租金按曆月計算。如有調整，恕不另行通知。","租金按自然月计算。如有调整，恕不另行通知。"]],
-    ["From bespoke comforts to everyday essentials, every detail is curated to deliver the refined standards of hotel hospitality alongside the warmth and independence of home.",["清晨可用房內的 Nespresso 咖啡機沖杯咖啡，夜裡則有柔軟的 Frette 寢具伴你入眠。","房内备有 Nespresso 咖啡机和 Frette 床上用品。清早冲杯咖啡，晚上舒舒服服睡一觉，在外也能延续平日的生活习惯。"]],
+    ["From bespoke comforts to everyday essentials, every detail is curated to deliver the refined standards of hotel hospitality alongside the warmth and independence of home.",["套房備有日常所需設備，讓你住得自在。","套房备有日常所需设备，让你住得自在。"]],
     ["Electronic card access",["房卡門禁系統","房卡门禁系统"]],
     ["Electronic safe",["電子保險箱","电子保险箱"]],
     ["Entertainment system",["影音組合","影音组合"]],
@@ -84,14 +85,14 @@
     ["In-suite washing & drying machine (except Mini suites)",["套房內設洗衣乾衣機（迷你套房除外）","房内配有洗烘一体机（迷你套房除外）"]],
     ["Nespresso coffee machine",["Nespresso 咖啡機","Nespresso 咖啡机"]],
     ["Rainforest shower",["雨淋花灑","雨淋花洒"]],
-    ["Wireless internet access",["無線WIFI網絡","无线WIFI网络"]],
+    ["Complimentary Wi-Fi access",["免費 Wi-Fi","免费 Wi-Fi"]],
     ["*Mini Suites are equipped with fridge & microwave oven",["* 迷你套房設雪櫃及微波爐。","* 迷你套房配有冰箱和微波炉。"]],
     ["Terrace Suite (in addition to the above)",["露台套房另備","露台套房另配"]],
     ["Outdoor dining table and sunbed",["戶外餐桌及躺椅","户外餐桌和躺椅"]],
     ["Enjoy effortless living with regular housekeeping, fresh linen changes, and attentive residential care.",["我們會定期打掃套房，換上潔淨的床單和毛巾。各類套房的清潔安排如下。","我们会定期打扫房间，更换干净的床单和毛巾。不同房型的清洁安排如下。"]],
     ["Suite equipment",["套房設備","套房设备"]],
-    ["Fridge and microwave",["雪櫃及微波爐","冰箱和微波炉"]],
-    ["In-suite washer-dryer",["套房內設洗衣乾衣機","房内配有洗烘一体机"]],
+    ["Refrigerator and microwave oven",["雪櫃及微波爐","冰箱和微波炉"]],
+    ["In-suite 2-in-1 washer/dryer",["套房內設洗衣乾衣機","房内配有洗烘一体机"]],
     ["Fully equipped kitchenette",["小廚房連全套煮食設備","配备全套厨具的小厨房"]],
     ["Electronic door lock",["電子鎖","电子锁"]],
     ["Daily",["每日","每日"]],
@@ -147,7 +148,7 @@
     ["Bathroom",["浴室","浴室"]],
     ["Wall clock detail",["掛牆時鐘細節","挂钟细节"]],
     ["Open 7 Hing Wan Street in Google Maps",["在 Google 地圖開啟慶雲街7號","在 Google 地图打开庆云街7号"]],
-    ["Map of 7 Hing Wan Street, Hopewell Centre II and Victoria Harbour. Walk 6 minutes to Wan Chai MTR or 15 minutes to Pacific Place. By transport, 5 minutes to Admiralty and 10 minutes to Central or Causeway Bay.",["由慶雲街7號步行約6分鐘可到灣仔站，往太古廣場約15分鐘。乘車往金鐘約5分鐘，往中環或銅鑼灣約10分鐘。圖中亦標示了合和中心二期及維多利亞港。","从庆云街7号步行至湾仔站约6分钟，至太古广场约15分钟。乘车至金钟约5分钟，至中环或铜锣湾约10分钟。图中还标有合和中心二期和维多利亚港。"]],
+    ["Map of 7 Hing Wan Street, Hopewell Centre II and Victoria Harbour. Walk via Lee Tung Avenue to Wan Chai MTR Exit A3 in approximately 6 minutes or 15 minutes to Pacific Place. By transport, 5 minutes to Admiralty and 10 minutes to Central or Causeway Bay.",["由慶雲街7號經利東街步行約6分鐘可到灣仔站 A3 出口，往太古廣場約15分鐘。乘車往金鐘約5分鐘，往中環或銅鑼灣約10分鐘。圖中亦標示了合和中心二期及維多利亞港。","从庆云街7号经利东街步行至湾仔站 A3 出口约6分钟，至太古广场约15分钟。乘车至金钟约5分钟，至中环或铜锣湾约10分钟。图中还标有合和中心二期和维多利亚港。"]],
     ["Features photo gallery",["套房設備相片","房内设施照片"]]
   ]);
 
@@ -197,7 +198,7 @@
   var languageSwitches = Array.from(document.querySelectorAll('.language-switch'));
   var locationMap = document.querySelector('.locations__map img');
   var locationMapVersion = new URL(locationMap.src).search;
-  copyBindings.push(function () { locationMap.src = 'assets/img/location-map-leaders-' + language + '.webp' + locationMapVersion; });
+  copyBindings.push(function () { locationMap.src = 'assets/img/location-map-a3-' + language + '.webp' + locationMapVersion; });
   var mapViewport = locationMap.closest('.locations__map-viewport');
   function frameWalkingRoute() {
     var width = mapViewport.clientWidth;
@@ -722,6 +723,12 @@
   var planTitle = planLightbox.querySelector('h2');
   var planDownload = planLightbox.querySelector('.plan-lightbox__download');
   var planPages = planLightbox.querySelector('.plan-lightbox__pages');
+  var planZoom = planLightbox.querySelector('.plan-lightbox__zoom');
+  planZoom.addEventListener('click', function () {
+    var zoomed = planPages.classList.toggle('is-zoomed');
+    planZoom.setAttribute('aria-pressed', String(zoomed));
+    if (!zoomed) planPages.scrollLeft = 0;
+  });
   document.querySelectorAll('.suite__plan').forEach(function (link) {
     link.addEventListener('click', function (e) {
       if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
@@ -736,13 +743,16 @@
         image.src = link.href.replace(/\.pdf$/, '-' + i + '.webp');
         previews.push(image);
       }
+      planZoom.setAttribute('aria-pressed', 'false');
+      planPages.classList.remove('is-zoomed');
       planPages.replaceChildren(...previews);
+      planPages.scrollLeft = 0;
       planLightbox.showModal();
       planPages.scrollTop = 0;
       syncScrollLock();
     });
   });
-  planLightbox.querySelector('button').addEventListener('click', function () { planLightbox.close(); });
+  planLightbox.querySelector('.photo-lightbox__close').addEventListener('click', function () { planLightbox.close(); });
   planLightbox.addEventListener('click', function (e) { if (e.target === planLightbox) planLightbox.close(); });
   planLightbox.addEventListener('close', syncScrollLock);
 
