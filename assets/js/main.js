@@ -72,9 +72,7 @@
     ["Inclusive of",["租金包括","租金包括"]],
     ["Electricity and water supply / Government rates / Management fee",["水電費、差餉及管理費","水电费、差饷及管理费"]],
     ["View Floor Plan",["查看平面圖","查看平面图"]],
-    ["Zoom plan",["放大平面圖","放大平面图"]],
     ["Download PDF",["下載 PDF","下载 PDF"]],
-    ["For reference only. Not to scale.",["僅供參考，並非按比例繪製。","仅供参考，并非按比例绘制。"]],
     ["Close floor plan",["關閉平面圖","关闭平面图"]],
     ["The above rates are quoted per calendar month basis and are subject to changes without prior notice.",["租金按曆月計算。如有調整，恕不另行通知。","租金按自然月计算。如有调整，恕不另行通知。"]],
     ["From bespoke comforts to everyday essentials, every detail is curated to deliver the refined standards of hotel hospitality alongside the warmth and independence of home.",["套房備有日常所需設備，讓你住得自在。","套房备有日常所需设备，让你住得自在。"]],
@@ -756,12 +754,6 @@
   var planTitle = planLightbox.querySelector('h2');
   var planDownload = planLightbox.querySelector('.plan-lightbox__download');
   var planPages = planLightbox.querySelector('.plan-lightbox__pages');
-  var planZoom = planLightbox.querySelector('.plan-lightbox__zoom');
-  planZoom.addEventListener('click', function () {
-    var zoomed = planPages.classList.toggle('is-zoomed');
-    planZoom.setAttribute('aria-pressed', String(zoomed));
-    if (!zoomed) planPages.scrollLeft = 0;
-  });
   document.querySelectorAll('.suite__plan').forEach(function (link) {
     link.addEventListener('click', function (e) {
       if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
@@ -773,11 +765,10 @@
       for (var i = 1; i <= total; i++) {
         var image = new Image();
         image.alt = planTitle.textContent + (total > 1 ? ' (' + i + '/' + total + ')' : '');
-        image.src = link.href.replace(/\.pdf$/, '-' + i + '-detail.svg');
+        image.src = link.dataset.planPreview || link.href.replace(/\.pdf$/, '-' + i + '.webp');
+        if (link.dataset.planPreview) image.className = 'plan-lightbox__preview--fit';
         previews.push(image);
       }
-      planZoom.setAttribute('aria-pressed', 'false');
-      planPages.classList.remove('is-zoomed');
       planPages.replaceChildren(...previews);
       planPages.scrollLeft = 0;
       planLightbox.showModal();
