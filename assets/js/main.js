@@ -5,6 +5,10 @@
   var translations = new Map([
     ["The Neighbourhood", ["漫遊灣仔", "漫游湾仔"]],
     ["Shopping", ["購物", "购物"]],
+    ["QRE Plaza and the footbridge over Queen’s Road East", ["QRE Plaza 及橫跨皇后大道東的行人天橋", "QRE Plaza 及横跨皇后大道东的人行天桥"]],
+    ["Shopping & dining", ["購物與餐飲", "购物与餐饮"]],
+    ["Resized and converted to WebP", ["已縮放及轉為 WebP", "已缩放并转为 WebP"]],
+    ["Across Queen’s Road East from Hopewell Centre, QRE Plaza brings restaurants and small shops together under one roof. Take the footbridge across for lunch.", ["QRE Plaza 位於皇后大道東，與合和中心隔街相望。沿天橋走到對面，便可挑間餐廳吃午飯，再逛逛小店。", "QRE Plaza 位于皇后大道东，与合和中心隔街相望。沿天桥走到对面，就能挑家餐厅吃午饭，再逛逛小店。"]],
     ["Hopewell Mall", ["合和商場", "合和商场"]],
     ["Head in from Queen’s Road East to browse homeware and lifestyle shops, then stop for lunch under the light-filled atrium.", ["從皇后大道東走進合和商場，可以逛逛家品店和生活選物店。挑好心頭好，再找間餐廳坐下來吃午飯。", "从皇后大道东走进合和商场，先逛逛家居和生活用品店，再找家餐厅坐下来吃午饭。"]],
     ["Thai kitchen", ["泰國菜", "泰国菜"]],
@@ -77,6 +81,7 @@
     ["The above rates are quoted per calendar month basis and are subject to changes without prior notice.",["租金按曆月計算。如有調整，恕不另行通知。","租金按自然月计算。如有调整，恕不另行通知。"]],
     ["From bespoke comforts to everyday essentials, every detail is curated to deliver the refined standards of hotel hospitality alongside the warmth and independence of home.",["套房備有日常所需設備，讓你住得自在。","套房备有日常所需设备，让你住得自在。"]],
     ["Electronic card access",["房卡門禁系統","房卡门禁系统"]],
+    ["Queen Size Bed",["加大雙人床（Queen Size）","大号双人床（Queen Size）"]],
     ["Electronic safe",["電子保險箱","电子保险箱"]],
     ["Entertainment system",["影音組合","影音组合"]],
     ["Frette bed linens",["Frette 寢具","Frette 床上用品"]],
@@ -133,7 +138,6 @@
     ["Previous photo",["上一張相片","上一张照片"]],
     ["Next photo",["下一張相片","下一张照片"]],
     ["Mini Suite bedroom",["迷你套房睡房","迷你套房卧室"]],
-    ["Mini Suite kitchenette",["迷你套房茶水區","迷你套房茶水区"]],
     ["Mini Suite wall clock",["迷你套房掛牆時鐘","迷你套房挂钟"]],
     ["Mini Suite bathroom",["迷你套房浴室","迷你套房浴室"]],
     ["Terrace Suite bathroom",["露台套房浴室","露台套房浴室"]],
@@ -149,7 +153,7 @@
     ["Bathroom",["浴室","浴室"]],
     ["Wall clock detail",["掛牆時鐘細節","挂钟细节"]],
     ["Open 7 Hing Wan Street in Google Maps",["在 Google 地圖開啟慶雲街7號","在 Google 地图打开庆云街7号"]],
-    ["Map of 7 Hing Wan Street, Hopewell Centre II and Victoria Harbour. Walk via Lee Tung Avenue to Wan Chai MTR Exit A3 in approximately 6 minutes or 15 minutes to Pacific Place. By transport, 5 minutes to Admiralty and 10 minutes to Central or Causeway Bay.",["由慶雲街7號經利東街步行約6分鐘可到灣仔站 A3 出口，往太古廣場約15分鐘。乘車往金鐘約5分鐘，往中環或銅鑼灣約10分鐘。圖中亦標示了合和中心二期及維多利亞港。","从庆云街7号经利东街步行至湾仔站 A3 出口约6分钟，至太古广场约15分钟。乘车至金钟约5分钟，至中环或铜锣湾约10分钟。图中还标有合和中心二期和维多利亚港。"]],
+    ["Map of 7 Hing Wan Street, Hopewell Centre II and Victoria Harbour. Walk via Stone Nullah Lane, Queen’s Road East and Tai Yuen Street to Wan Chai MTR Exit A3 in approximately 6 minutes or 15 minutes to Pacific Place. By transport, 5 minutes to Admiralty and 10 minutes to Central or Causeway Bay.",["由慶雲街7號經石水渠街、皇后大道東及太原街步行約6分鐘可到灣仔站 A3 出口，往太古廣場約15分鐘。乘車往金鐘約5分鐘，往中環或銅鑼灣約10分鐘。圖中亦標示了合和中心二期及維多利亞港。","从庆云街7号经石水渠街、皇后大道东及太原街步行至湾仔站 A3 出口约6分钟，至太古广场约15分钟。乘车至金钟约5分钟，至中环或铜锣湾约10分钟。图中还标有合和中心二期和维多利亚港。"]],
     ["Features photo gallery",["套房設備相片","房内设施照片"]]
   ]);
 
@@ -199,14 +203,14 @@
   var languageSwitches = Array.from(document.querySelectorAll('.language-switch'));
   var locationMap = document.querySelector('.locations__map img');
   var locationMapVersion = new URL(locationMap.src).search;
-  copyBindings.push(function () { locationMap.src = 'assets/img/location-map-a3-' + language + '.webp' + locationMapVersion; });
+  copyBindings.push(function () { locationMap.src = 'assets/img/wan-chai-' + language + '.svg' + locationMapVersion; });
   var mapViewport = locationMap.closest('.locations__map-viewport');
   function frameWalkingRoute() {
     var width = mapViewport.clientWidth;
     var artWidth = mapViewport.scrollWidth;
     if (!width || artWidth <= width) return;
     // The property sits at x=837 in the 1600-unit artwork. Leave the legend to its right.
-    mapViewport.scrollLeft = artWidth * (837 / 1600) - width * .35;
+    mapViewport.scrollLeft = artWidth * (837 / 1600) - width * .38;
   }
   new ResizeObserver(frameWalkingRoute).observe(mapViewport);
   function setDropdown(control, open) {
