@@ -482,6 +482,11 @@ h1, h2, h3 { margin: 0; font-weight: 400; }
   height: calc(1.2 * var(--feature-photo-height));
 }
 .features__track::-webkit-scrollbar { display: none; }
+.features__track.is-static { overflow: clip; }
+/* Fit the Mini Suite pair side by side without stretching either photo. */
+@media (min-width: 901px) {
+  #features-photos-mini .features__track img { flex-shrink: 1; min-width: 0; }
+}
 .features__track img {
   flex: 0 0 auto;
   height: 100%;
