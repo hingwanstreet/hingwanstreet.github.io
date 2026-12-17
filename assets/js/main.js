@@ -403,11 +403,15 @@
     var timer;
     var pointerDown = false;
     var featureTrack = track.classList.contains('features__track');
+    var canScroll = false;
 
     var wrapAnimations = [];
     var outgoing;
     function scrollLimit() {
-      return Math.max(0, track.scrollWidth - track.clientWidth);
+      // Measure the laid-out photos before the entrance animation translates them.
+      var last = photos[photos.length - 1];
+      var width = featureTrack ? last.offsetLeft + last.offsetWidth : track.scrollWidth;
+      return Math.max(0, width - track.clientWidth);
     }
     function position(index) {
       if (!featureTrack) return index * track.clientWidth;
@@ -421,9 +425,15 @@
     }
     function update() {
       var max = scrollLimit();
-      prev.disabled = max <= 2;
-      next.disabled = max <= 2;
-      if (onUpdate) onUpdate(max);
+      var changed = canScroll !== (max > 2);
+      canScroll = max > 2;
+      prev.disabled = next.disabled = !canScroll;
+      if (featureTrack) track.classList.toggle('is-static', !canScroll);
+      if (changed) {
+        if (!canScroll) cancelTravel();
+        schedule();
+      }
+      if (onUpdate) onUpdate(max, canScroll);
     }
     function cancelTravel() {
       wrapAnimations.forEach(function (animation) { animation.cancel(); });
@@ -492,7 +502,7 @@
     }
     function schedule() {
       clearTimeout(timer);
-      if (!autoplay || !visible || document.hidden || reducedMotion.matches || pointerDown || lightbox.open) return;
+      if (!canScroll || !autoplay || !visible || document.hidden || reducedMotion.matches || pointerDown || lightbox.open) return;
       timer = setTimeout(function () {
         if (!autoplay.querySelector(':focus-visible')) {
           move(1);
@@ -628,8 +638,10 @@
       track.dispatchEvent(new Event('gallerydragend'));
       track.scrollTo({ left: target, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
     });
-    scroller(track, c.querySelector('.arrow--prev'), c.querySelector('.arrow--next'), function (max) {
-      var ratio = track.clientWidth / Math.max(track.scrollWidth, 1);
+    scroller(track, c.querySelector('.arrow--prev'), c.querySelector('.arrow--next'), function (max, canScroll) {
+      progress.hidden = !canScroll;
+      if (!canScroll) return;
+      var ratio = track.clientWidth / (track.clientWidth + max);
       var w = Math.max(ratio * 100, 12);
       var pos = max > 0 ? track.scrollLeft / max : 0;
       progress.setAttribute('aria-valuenow', String(Math.round(pos * 100)));
@@ -655,7 +667,7 @@
     track.addEventListener('pointerdown', function (e) {
       if (!e.isPrimary || e.button !== 0) return;
       dragged = false;
-      if (e.pointerType === 'touch') return;
+      if (e.pointerType === 'touch' || track.classList.contains('is-static')) return;
       pointerId = e.pointerId;
       startX = lastX = e.clientX;
       startScroll = track.scrollLeft;
