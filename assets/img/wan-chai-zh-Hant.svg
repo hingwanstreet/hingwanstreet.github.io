@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1140" viewBox="0 0 1600 1140" font-family="Arial, Microsoft JhengHei, PingFang HK, sans-serif" fill="#383739" text-anchor="middle">
 <rect width="1600" height="1140" fill="white"/>
 <path fill="#c2dbe5" d="M123 4H1518L1472 47 1345 54 1187 82 986 90 913 77 899 36 857 18 745 18 695 38 672 100 569 111 277 98 93 72Z"/>
-<g fill="#f0f0ee" stroke="white" stroke-width="8" stroke-linejoin="round">
+<g fill="#f0f0ee" stroke="white" stroke-width="8" stroke-linejoin="miter">
 <!-- Harbourfront, Gloucester Road and Hennessy Road -->
-<path d="M109 92L303 116 288 207 94 187Z M303 116L464 122 451 224 288 207Z M464 122L578 126 569 235 451 224Z M585 126L667 118 681 168 736 177 738 249 569 235Z"/>
-<path fill="#f3eeea" d="M683 107L710 45 753 30 851 30 885 48 900 104 901 176 683 176Z M605 186H769L776 250 601 236Z M776 181L905 177 912 233 783 251Z"/>
+<path d="M109 92L303 116 288 207 94 187Z M303 116L464 122 451 224 288 207Z M464 122L578 126 569 235 451 224Z M585 126L667 118 683 176V184H605L601 236 569 235Z"/>
+<path fill="#f3eeea" d="M683 107L710 45 753 30 851 30 885 48 900 104 901 176 683 176Z M605 184H769L776 250 601 236Z M776 181L905 177 912 233 783 251Z"/>
 <path d="M916 105L1097 102 1118 205 926 230Z M1110 100L1237 90 1258 166 1131 202Z M1251 87L1474 62 1280 159Z"/>
 <path d="M96 203L321 227 302 307 80 286Z M80 286L302 307 289 383 71 364Z M321 227L472 244 464 294 307 276Z M307 276L464 294 457 346 299 328Z M299 328L457 346 451 398 289 383Z"/>
 <path d="M472 244L594 257 589 309 464 294Z M464 294L589 309 585 360 457 346Z M457 346L585 360 580 412 451 398Z M594 257L723 271 728 317 589 309Z M589 309L728 317 733 371 585 360Z M585 360L733 371 738 423 580 412Z"/>
@@ -15,13 +15,12 @@
 <path fill="#bac6a8" d="M575 428L674 438 680 523 570 532Z"/>
 <path d="M674 438L739 443 747 515 680 523Z M752 442L927 420 934 461 755 480Z M755 480L934 461 860 505 760 515Z M944 418L1073 402 936 461Z"/>
 <!-- West of Tai Yuen Street -->
-<path fill="#f3eeea" d="M73 386L194 399 271 447 201 529 62 471Z M201 529L271 447 372 511 310 589Z"/>
+<path fill="#f3eeea" d="M73 386L174 397 263 458 201 529 62 471Z M201 529L263 458 361 525 310 589Z"/>
 <path d="M211 400L299 408 362 446 325 476Z M325 476L362 446 443 495 409 534Z M409 534L443 495 508 533 479 581Z M479 581L508 533 558 557 526 612Z"/>
 <path d="M560 557L615 552 561 636 526 612Z M629 551L665 548 645 608 603 663 573 644Z M671 547L690 544 696 646 637 680 608 667 652 608Z M697 543L726 540 737 647 696 650Z M698 658L737 655 746 731 654 700Z"/>
 <path fill="#f3eeea" d="M364 532L480 606 423 724 303 662Z M594 685L656 718 605 805 550 756Z"/>
 <!-- Circular tower opposite the southern end of Lee Tung Avenue -->
-<circle cx="512" cy="688" r="51" fill="#eee6df"/>
-<circle cx="512" cy="688" r="46" fill="none" stroke="#c4b6a9" stroke-width="1.5"/>
+<circle cx="512" cy="688" r="47" fill="#f3eeea" stroke="none"/>
 <path d="M147 530L290 596 261 676 119 619Z M275 682L437 743 398 794 244 721Z M449 742L552 769 517 812 412 795Z"/>
 <!-- Tai Yuen Street, Cross Street and Wan Chai Road -->
 <path d="M751 538L774 535 784 640 761 643Z M784 534L820 530 833 635 793 639Z M830 529L916 522 839 629Z M762 659L806 654 812 737 771 734Z M815 653L839 650 833 737 821 737Z"/>
@@ -32,20 +31,21 @@
 <!-- West of Stone Nullah Lane -->
 <path d="M663 728L738 754 727 810 627 782Z M626 788L726 816 743 855 696 874 639 866 608 839Z M748 757L776 757 798 810 765 814 738 808Z M765 819L796 815 757 908 708 879 755 860Z"/>
 <!-- Queen's Road East to King Sing Street -->
-<g stroke-width="3" stroke-linejoin="miter">
-<path d="M793 758H829L833 779H802Z M832 758H884V779H836Z M887 758H926V779H887Z M805 782H846V802H813Z M849 782H884V802H849Z M887 782H926V802H887Z"/>
+<g stroke-width="3">
+<path d="M793 758H926V802H813Z"/>
 <path d="M938 758L958 753 951 802H938Z M937 817L949 817 928 904 912 897Z"/>
 <!-- Blue House faces Stone Nullah Lane, between King Sing and Hing Wan -->
-<path fill="#93bdcf" d="M812 822H842L825 866 797 855Z"/>
+<path fill="#dde6e9" d="M812 822H842L825 866 797 855Z"/>
 <path d="M845 822H874L853 877 828 867Z M877 822H923L900 895 856 878Z"/>
 <!-- South frontage of Hing Wan Street. No. 7 is raised in the route overlay. -->
-<path d="M785 874L802 881 786 922 769 915Z M804 882L815 886 799 927 788 923Z M862 904L879 911 863 952 846 945Z M881 912L898 919 882 959 865 953Z M900 920L911 924 890 957 885 959Z"/>
-<path d="M763 928L806 945 795 973 759 962 755 949Z M809 946L850 962 841 986 798 974Z M853 963L878 973 867 989 844 986Z"/>
+<path d="M785 874L815 886 799 927 769 915Z M867 906L911 924 886 961 851 947Z"/>
+<path d="M763 928L806 945 797 970 759 960 759 948Z M809 946L850 962 842 981 800 971Z M853 963L876 972 866 987 845 982Z"/>
 </g>
 </g>
-<g fill="none" stroke="#3b3a3d" stroke-width="15" stroke-linejoin="round">
-<path d="M84 195L726 262 1103 215 1500 91M68 372L738 433 1101 388 1496 272M324 395L563 542 926 513 1101 388M912 98L949 407M1440 112L1498 271 1492 543 1309 710 1381 1017"/>
-<path d="M204 402L556 644 658 711 752 746 937 746 1141 689 1309 710M109 625L216 681 247 738 414 808 521 825 557 800 632 875 694 884 744 920 747 970 872 1001 934 918 960 808 971 737"/>
+<!-- The diagonal at Pacific Place starts on the Hennessy Road centreline. -->
+<g fill="none" stroke="#3b3a3d" stroke-width="15" stroke-linejoin="miter" stroke-linecap="butt">
+<path d="M84 195L726 262 1103 215 1500 91M68 372L738 433 1101 388 1498 271M324 395L563 542 926 513 1101 388M912 98L949 407M1440 112L1498 271 1492 543 1309 710 1381 1017"/>
+<path d="M174.46 381.69L556 644 658 711 752 746 937 746 1141 689 1309 710M109 625L216 681 247 738 414 808 521 825 557 800 632 875 694 884 744 920 747 970 872 1001 934 918 960 808 971 737"/>
 </g>
 <text transform="translate(554 55) rotate(0)" y="5.44" font-size="16" font-weight="700" fill="#476874" text-anchor="middle">維多利亞港</text>
 <text transform="translate(794 106) rotate(0)" y="-2.66" font-size="14" font-weight="700" fill="#3b3a3d" text-anchor="middle">香港會議</text>
@@ -72,8 +72,8 @@
 <path d="M702 939H720L788 824M702 968H733L804 872" stroke="#827f7b" stroke-width="1" fill="none"/>
 <text transform="translate(756 648) rotate(84.5)" y="4.42" font-size="13" font-weight="700" fill="#3b3a3d" text-anchor="middle">太原街</text>
 <text transform="translate(871 812) rotate(0)" y="4.42" font-size="13" font-weight="700" fill="#3b3a3d" text-anchor="middle">景星街</text>
-<path d="M822 841H965" stroke="#557f91" stroke-width="1" fill="none"/><circle cx="822" cy="841" r="2.3" fill="#436c7e"/>
-<text transform="translate(973 841) rotate(0)" y="4.42" font-size="13" font-weight="700" fill="#436c7e" text-anchor="start">藍屋</text>
+<path d="M822 841H965" stroke="#827f7b" stroke-width="1" fill="none"/>
+<text transform="translate(973 841) rotate(0)" y="4.42" font-size="13" font-weight="700" fill="#3b3a3d" text-anchor="start">藍屋</text>
 <text transform="translate(695 939) rotate(0)" y="4.42" font-size="13" font-weight="700" fill="#3b3a3d" text-anchor="end">石水渠街</text>
 <text transform="translate(695 968) rotate(0)" y="4.42" font-size="13" font-weight="700" fill="#3b3a3d" text-anchor="end">慶雲街</text>
 <ellipse cx="739" cy="501" rx="12" ry="10.5" fill="#b11942"/>
