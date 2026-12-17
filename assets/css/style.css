@@ -570,7 +570,7 @@ h1, h2, h3 { margin: 0; font-weight: 400; }
 @media (prefers-reduced-motion: no-preference) {
   .locations__route path { animation: route-dots .65s linear infinite; }
 }
-@keyframes route-dots { to { stroke-dashoffset: -8px; } }
+@keyframes route-dots { to { stroke-dashoffset: var(--route-offset, -8px); } }
 
 /* ---------- Enquiries ---------- */
 .enquiries {
@@ -748,10 +748,11 @@ h1, h2, h3 { margin: 0; font-weight: 400; }
     scrollbar-width: none;
   }
   .locations__map-viewport::-webkit-scrollbar { display: none; }
+  .locations__route path { stroke-width: 2px; stroke-dasharray: 1px 5px; --route-offset: -6px; }
   .locations__map {
-    /* Keep both the station and the travel times in the opening view on tall phones. */
-    width: clamp(100%, calc((100vh - var(--header-h)) * 1600 / 1112), 225vw);
-    width: clamp(100%, calc((100svh - var(--header-h)) * 1600 / 1112), 225vw);
+    /* Frame the circular Hopewell Centre and the complete travel times on phones. */
+    width: clamp(100%, calc((100vh - var(--header-h)) * 1600 / 1140), 190%);
+    width: clamp(100%, calc((100svh - var(--header-h)) * 1600 / 1140), 190%);
   }
 
   .enquiries { padding: 56px var(--gutter) 64px; }
@@ -1067,7 +1068,6 @@ html:has(.photo-lightbox[open]) { overflow: hidden; }
 .plan-lightbox__pages .plan-lightbox__preview--fit {
   display: block;
   max-height: calc(100dvh - clamp(24px, 6vw, 72px) - 56px);
-  background: transparent;
 }
 .plan-lightbox__pages img + img { margin-top: 12px; }
 @media (max-width: 640px) { .progress { margin-top: 4px; } }
