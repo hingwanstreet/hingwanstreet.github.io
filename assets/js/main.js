@@ -7,7 +7,7 @@
     ["Shopping", ["購物", "购物"]],
     ["QRE Plaza and the footbridge over Queen’s Road East", ["QRE Plaza 及橫跨皇后大道東的行人天橋", "QRE Plaza 及横跨皇后大道东的人行天桥"]],
     ["Shopping & dining", ["購物與餐飲", "购物与餐饮"]],
-    ["Resized and converted to WebP", ["已縮放及轉為 WebP", "已缩放并转为 WebP"]],
+    ["© H220 BONAEIRBONUSHON · CC BY-SA 4.0 · Resized and converted to WebP", ["© H220 BONAEIRBONUSHON · CC BY-SA 4.0 · 已縮放及轉為 WebP", "© H220 BONAEIRBONUSHON · CC BY-SA 4.0 · 已缩放并转为 WebP"]],
     ["Across Queen’s Road East from Hopewell Centre, QRE Plaza brings restaurants and small shops together under one roof. Take the footbridge across for lunch.", ["QRE Plaza 位於皇后大道東，與合和中心隔街相望。沿天橋走到對面，便可挑間餐廳吃午飯，再逛逛小店。", "QRE Plaza 位于皇后大道东，与合和中心隔街相望。沿天桥走到对面，就能挑家餐厅吃午饭，再逛逛小店。"]],
     ["Hopewell Mall", ["合和商場", "合和商场"]],
     ["Head in from Queen’s Road East to browse homeware and lifestyle shops, then stop for lunch under the light-filled atrium.", ["從皇后大道東走進合和商場，可以逛逛家品店和生活選物店。挑好心頭好，再找間餐廳坐下來吃午飯。", "从皇后大道东走进合和商场，先逛逛家居和生活用品店，再找家餐厅坐下来吃午饭。"]],
@@ -153,7 +153,7 @@
     ["Bathroom",["浴室","浴室"]],
     ["Wall clock detail",["掛牆時鐘細節","挂钟细节"]],
     ["Open 7 Hing Wan Street in Google Maps",["在 Google 地圖開啟慶雲街7號","在 Google 地图打开庆云街7号"]],
-    ["Map of 7 Hing Wan Street, Hopewell Centre II and Victoria Harbour. Walk via Stone Nullah Lane, Queen’s Road East and Tai Yuen Street to Wan Chai MTR Exit A3 in approximately 6 minutes or 15 minutes to Pacific Place. By transport, 5 minutes to Admiralty and 10 minutes to Central or Causeway Bay.",["由慶雲街7號經石水渠街、皇后大道東及太原街步行約6分鐘可到灣仔站 A3 出口，往太古廣場約15分鐘。乘車往金鐘約5分鐘，往中環或銅鑼灣約10分鐘。圖中亦標示了合和中心二期及維多利亞港。","从庆云街7号经石水渠街、皇后大道东及太原街步行至湾仔站 A3 出口约6分钟，至太古广场约15分钟。乘车至金钟约5分钟，至中环或铜锣湾约10分钟。图中还标有合和中心二期和维多利亚港。"]],
+    ["From Wan Chai MTR Exit A3, follow Tai Yuen Street and cross Queen’s Road East. Turn left, then right into Stone Nullah Lane. Pass King Sing Street and the Blue House, then turn left into Hing Wan Street. No. 7 is on the right, about a 6-minute walk from the station. Pacific Place is 15 minutes away on foot. By transport, allow 5 minutes to Admiralty or 10 minutes to Central or Causeway Bay.",["由灣仔站 A3 出口沿太原街直行，過皇后大道東後左轉，再右轉入石水渠街。經過景星街及藍屋後左轉入慶雲街，7 號在右邊。由車站步行約 6 分鐘。由慶雲街 7 號步行至太古廣場約 15 分鐘，乘車至金鐘約 5 分鐘，至中環或銅鑼灣約 10 分鐘。","从湾仔站 A3 出口沿太原街直行，过皇后大道东后左转，再右转入石水渠街。经过景星街及蓝屋后左转进入庆云街，7 号在右边。从车站步行约 6 分钟。从庆云街 7 号步行至太古广场约 15 分钟，乘车至金钟约 5 分钟，至中环或铜锣湾约 10 分钟。"]],
     ["Features photo gallery",["套房設備相片","房内设施照片"]]
   ]);
 
@@ -191,9 +191,9 @@
     else introTitle.textContent = value;
   });
   bindCopy(document.title, function (value) { document.title = value; });
-  document.querySelectorAll('[alt], [aria-label], meta[name="description"]').forEach(function (element) {
+  document.querySelectorAll('[alt], [aria-label], [title], meta[name="description"]').forEach(function (element) {
     if (element.closest('.language-switch') || element.matches('.nav-toggle')) return;
-    ['alt', 'aria-label', 'content'].forEach(function (attribute) {
+    ['alt', 'aria-label', 'title', 'content'].forEach(function (attribute) {
       if (element.hasAttribute(attribute)) {
         bindCopy(element.getAttribute(attribute), function (value) { element.setAttribute(attribute, value); });
       }
@@ -209,8 +209,8 @@
     var width = mapViewport.clientWidth;
     var artWidth = mapViewport.scrollWidth;
     if (!width || artWidth <= width) return;
-    // The property sits at x=837 in the 1600-unit artwork. Leave the legend to its right.
-    mapViewport.scrollLeft = artWidth * (837 / 1600) - width * .38;
+    // Centre the opening view between Hopewell Centre (x=461) and the legend (x=1259).
+    mapViewport.scrollLeft = artWidth * (860 / 1600) - width / 2;
   }
   new ResizeObserver(frameWalkingRoute).observe(mapViewport);
   function setDropdown(control, open) {
